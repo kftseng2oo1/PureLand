@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>極樂國土</title>
-<meta name="claude:search" content="依《佛說阿彌陀經》經文描繪的西方極樂世界 3D 互動場景。可拖曳旋轉、縮放，點選阿彌陀佛說法、七寶池、蓮花、七重行樹與羅網、欄楯、樓閣、眾鳥、天雨曼陀羅華與無量光，閱讀對應經文與白話說明。附有天樂音效、經文全段閱讀與念佛計數器。淨土、佛教、念佛、阿彌陀佛。">
+<meta name="claude:search" content="依《佛說阿彌陀經》經文描繪的西方極樂世界 3D 互動場景。可拖曳旋轉、縮放，點選阿彌陀佛說法、觀音勢至、天樂歌舞（反彈琵琶舞伎與樂隊）、蓮花化生童子、唐風樓閣、七寶池、蓮花、七重行樹與羅網、欄楯、樓閣、眾鳥、天雨曼陀羅華與無量光，閱讀對應經文與白話說明。附有天樂音效、經文全段閱讀與念佛計數器。淨土、佛教、念佛、阿彌陀佛。">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#14275a">
 <link rel="manifest" href="manifest.json">
@@ -99,7 +99,7 @@ button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 <section class="sheet" id="sutra" aria-label="經文"><div class="in">
   <h2>佛說阿彌陀經</h2><p class="sub">姚秦三藏法師鳩摩羅什 譯 · 依正報莊嚴段落</p>
   <div id="sutraBody"></div>
-  <p class="note">場景為依經文意象所作的示意。佛像、台座與兩側寶塔的造形參考佛陀紀念館；眾鳥造形參考敦煌壁畫。佛前流出的法音以三十七道品中的五根、五力、七菩提分、八聖道分呈現（經中為眾鳥所演法音）。六方諸佛讚歎段及流通分從略。</p>
+  <p class="note">場景為依經文意象所作的示意。整體構圖依敦煌淨土變：七寶池居中下方，主尊坐仰覆蓮座，兩側觀音、勢至與聖眾坐小蓮台，左右對稱唐風樓閣，佛前露台天樂歌舞，池中蓮花化生。觀音、勢至名號、「不鼓自鳴」與九品化生出自《觀無量壽佛經》。佛像與寶塔造形參考佛陀紀念館，眾鳥造形參考敦煌壁畫。佛前流出的法音以三十七道品中的五根、五力、七菩提分、八聖道分呈現（經中為眾鳥所演法音）。六方諸佛讚歎段及流通分從略。</p>
 </div></section>
 <section class="sheet" id="nf" aria-label="念佛"><div class="in">
   <h2>執持名號</h2><p class="sub">若一日、若二日……若七日，一心不亂</p>
@@ -117,17 +117,20 @@ button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 {
 // ---------- 經文與景點 ----------
 const H={
- amita:{n:'阿彌陀佛說法',s:'從是西方，過十萬億佛土，有世界名曰極樂。其土有佛，號阿彌陀，今現在說法。',p:'阿彌陀佛此刻正在極樂國土說法，無量聲聞弟子與諸菩薩圍繞聽聞。佛前流出的法音，以經中眾鳥所演的五根、五力、七菩提分、八聖道分示意。',v:[0,20,-76,0,.25,95]},
- pagoda:{n:'七層寶塔',s:'上有樓閣，亦以金、銀、琉璃、玻璃、硨磲、赤珠、瑪瑙而嚴飾之。',p:'通往佛前的大道兩側各有四座七層寶塔，佛座兩旁另有白色覆缽塔。造形參考佛陀紀念館的八塔與塔剎；《阿彌陀經》並未記載佛塔，這裡是示意。',v:[-14,12,-44,-.7,.18,62]},
- pond:{n:'七寶池',s:'極樂國土有七寶池，八功德水充滿其中，池底純以金沙布地。四邊階道，金、銀、琉璃、玻璃合成。',p:'寶池由七寶所成，池水具八種功德：澄淨、清冷、甘美、輕軟、潤澤、安和、除饑渴、長養諸根。池底鋪滿金沙，四面台階以四寶合成。',v:[0,.5,0,.35,.62,24]},
- lotus:{n:'四色蓮花',s:'池中蓮花，大如車輪，青色青光，黃色黃光，赤色赤光，白色白光，微妙香潔。',p:'蓮花大如車輪，每一種顏色都放出同色光明，清香而潔淨。',v:[2,1,1,.5,.42,11]},
- pav:{n:'寶池樓閣',s:'上有樓閣，亦以金、銀、琉璃、玻璃、硨磲、赤珠、瑪瑙而嚴飾之。',p:'池上的樓閣同樣以七寶莊嚴：金、銀、琉璃、玻璃、硨磲、赤珠、瑪瑙。',v:[0,5,-15,.55,.28,24]},
- trees:{n:'七重行樹・羅網',s:'彼佛國土，微風吹動，諸寶行樹及寶羅網，出微妙音，譬如百千種樂同時俱作。',p:'一行行寶樹之間懸著寶網，微風吹過便發出妙音，像百千種樂器同時合奏；聽到的人，自然生起念佛、念法、念僧之心。',v:[0,4,-35,0,.22,16]},
- rail:{n:'七重欄楯',s:'極樂國土，七重欄楯，七重羅網，七重行樹，皆是四寶周匝圍繞，是故彼國名為極樂。',p:'七層欄杆、七層寶網、七層行樹，都以金、銀、琉璃、玻璃四寶製成，層層環繞整個國土。',v:[21,1.2,21,.79,.35,12]},
- birds:{n:'種種奇妙雜色之鳥',s:'彼國常有種種奇妙雜色之鳥：白鶴、孔雀、鸚鵡、舍利、迦陵頻伽、共命之鳥。是諸眾鳥，晝夜六時出和雅音。',p:'鳥聲演說五根、五力、七菩提分、八聖道分。彼土沒有三惡道，這些鳥都是阿彌陀佛為使法音宣流而變化所作。',v:[-4.8,2.4,7.5,.15,.14,18]},
- flower:{n:'天雨曼陀羅華',s:'彼佛國土，常作天樂，黃金為地，晝夜六時，天雨曼陀羅華。',p:'天樂常鳴，晝夜六時天降曼陀羅華。眾生每天清晨以衣祴盛花，供養他方十萬億佛，到用餐時便回到本國，飯食經行。',v:[0,10,4,-.3,.08,18]},
- light:{n:'無量光・無量壽',s:'彼佛光明無量，照十方國無所障礙，是故號為阿彌陀。',p:'「阿彌陀」意為無量光、無量壽。佛的光明遍照十方，毫無障礙；佛與國中人民的壽命，無量無邊阿僧祇劫。成佛至今已經十劫。',v:[0,36,-80,0,.12,90]},
- ground:{n:'黃金為地',s:'其國眾生，無有眾苦，但受諸樂，故名極樂。',p:'國土大地純以黃金鋪成。生在此土的眾生沒有種種苦，只受諸樂，所以名為「極樂」。',v:[0,0,12,-.4,.9,16]}
+ amita:{n:'阿彌陀佛說法',s:'從是西方，過十萬億佛土，有世界名曰極樂。其土有佛，號阿彌陀，今現在說法。',p:'阿彌陀佛坐在池中高台的仰覆蓮座上說法，蓮瓣以石青、石綠、朱砂、土紅交錯。佛前流出的法音，以經中眾鳥所演的五根、五力、七菩提分、八聖道分示意。',v:[0,15,-52,0,.18,60]},
+ bodhi:{n:'觀音勢至・聖眾',s:'彼佛有無量無邊聲聞弟子，皆阿羅漢，非是算數之所能知；諸菩薩眾，亦復如是。',p:'主尊兩側是觀世音菩薩與大勢至菩薩，各坐小蓮台；左右台上諸大菩薩與聲聞弟子依遠近錯落排列，都坐在小蓮座上。兩位菩薩的名號見《觀無量壽佛經》。',v:[13.5,6,-50,.55,.14,24]},
+ dance:{n:'天樂歌舞',s:'彼佛國土，常作天樂。',p:'佛前水中露台上，兩位舞伎披帛飛舞，一作反彈琵琶，一作舉臂旋身；兩側樂隊奏琵琶、箜篌、橫笛、排簫、腰鼓、鈸、笙、阮咸；空中繫著飄帶的樂器不鼓自鳴（語出《觀無量壽佛經》）。',v:[0,3,-22,.3,.3,26]},
+ children:{n:'蓮花化生',s:'若有眾生聞是說者，應當發願，生彼國土。',p:'池面的蓮花有含苞、半開與盛開，花中坐著化生童子，有的合掌禮佛，有的探身嬉戲，表現往生者在蓮花中化生。九品往生之說見《觀無量壽佛經》。',v:[0,1.5,0,.3,.35,11]},
+ pond:{n:'七寶池',s:'極樂國土有七寶池，八功德水充滿其中，池底純以金沙布地。四邊階道，金、銀、琉璃、玻璃合成。',p:'寶池佔據國土中下方，池岸以四寶砌成折線形，朱紅勾欄圍繞，橋道與露台橫越水面。八功德水以魚鱗波紋表現，水上浮著寶珠、散花與鴛鴦。',v:[0,1,-10,.35,.62,60]},
+ lotus:{n:'四色蓮花',s:'池中蓮花，大如車輪，青色青光，黃色黃光，赤色赤光，白色白光，微妙香潔。',p:'蓮花大如車輪，每一種顏色都放出同色光明，清香而潔淨。',v:[0,1,0,.5,.42,12]},
+ pav:{n:'亭台樓閣',s:'上有樓閣，亦以金、銀、琉璃、玻璃、硨磲、赤珠、瑪瑙而嚴飾之。',p:'左右對稱的廊廡、方亭與重樓，用唐代建築語彙：高台基、赤柱、斗拱、鴟尾屋脊、垂帳流蘇與石青石綠琉璃瓦；兩側迴廊向後收攏，引導視線聚向中央的阿彌陀佛。',v:[-36,6,-26,-.55,.22,42]},
+ pagoda:{n:'七層寶塔',s:'上有樓閣，亦以金、銀、琉璃、玻璃、硨磲、赤珠、瑪瑙而嚴飾之。',p:'迴廊外兩側各有四座七層寶塔，造形參考佛陀紀念館的八塔；《阿彌陀經》並未記載佛塔，這裡是示意。',v:[-48,14,-31,-.5,.2,55]},
+ birds:{n:'種種奇妙雜色之鳥',s:'彼國常有種種奇妙雜色之鳥：白鶴、孔雀、鸚鵡、舍利、迦陵頻伽、共命之鳥。是諸眾鳥，晝夜六時出和雅音。',p:'鳥聲演說五根、五力、七菩提分、八聖道分。彼土沒有三惡道，這些鳥都是阿彌陀佛為使法音宣流而變化所作。',v:[-11,2.4,21,.15,.14,18]},
+ trees:{n:'七重行樹・羅網',s:'彼佛國土，微風吹動，諸寶行樹及寶羅網，出微妙音，譬如百千種樂同時俱作。',p:'一行行寶樹之間懸著寶網，微風吹過便發出妙音，像百千種樂器同時合奏；聽到的人，自然生起念佛、念法、念僧之心。',v:[90,4,0,1.57,.22,18]},
+ rail:{n:'七重欄楯',s:'極樂國土，七重欄楯，七重羅網，七重行樹，皆是四寶周匝圍繞，是故彼國名為極樂。',p:'七層欄杆、七層寶網、七層行樹，都以金、銀、琉璃、玻璃四寶製成，層層環繞整個國土。',v:[62.2,1.2,62.2,.79,.35,14]},
+ flower:{n:'天雨曼陀羅華',s:'彼佛國土，常作天樂，黃金為地，晝夜六時，天雨曼陀羅華。',p:'天樂常鳴，晝夜六時天降曼陀羅華。眾生每天清晨以衣祴盛花，供養他方十萬億佛，到用餐時便回到本國，飯食經行。',v:[0,12,0,-.3,.08,20]},
+ light:{n:'無量光・無量壽',s:'彼佛光明無量，照十方國無所障礙，是故號為阿彌陀。',p:'「阿彌陀」意為無量光、無量壽。佛的光明遍照十方，毫無障礙；佛與國中人民的壽命，無量無邊阿僧祇劫。成佛至今已經十劫。',v:[0,28,-62,0,.12,90]},
+ ground:{n:'黃金為地',s:'其國眾生，無有眾苦，但受諸樂，故名極樂。',p:'國土大地純以黃金鋪成。生在此土的眾生沒有種種苦，只受諸樂，所以名為「極樂」。',v:[0,0,34,-.4,.9,16]}
 };
 const SUTRA=[
  ['緣起','如是我聞：一時，佛在舍衛國祇樹給孤獨園，與大比丘僧千二百五十人俱，皆是大阿羅漢，眾所知識。'],
@@ -138,12 +141,12 @@ const SUTRA=[
  ['眾鳥說法','復次舍利弗！彼國常有種種奇妙雜色之鳥：白鶴、孔雀、鸚鵡、舍利、迦陵頻伽、共命之鳥。是諸眾鳥，晝夜六時出和雅音，其音演暢五根、五力、七菩提分、八聖道分，如是等法。其土眾生聞是音已，皆悉念佛、念法、念僧。舍利弗！汝勿謂此鳥實是罪報所生。所以者何？彼佛國土無三惡趣。舍利弗！其佛國土尚無惡道之名，何況有實？是諸眾鳥，皆是阿彌陀佛欲令法音宣流，變化所作。','birds'],
  ['風樹妙音','舍利弗！彼佛國土，微風吹動，諸寶行樹及寶羅網，出微妙音，譬如百千種樂同時俱作。聞是音者，皆自然生念佛、念法、念僧之心。舍利弗！其佛國土成就如是功德莊嚴。','trees'],
  ['名號之義','舍利弗！於汝意云何？彼佛何故號阿彌陀？舍利弗！彼佛光明無量，照十方國無所障礙，是故號為阿彌陀。又舍利弗！彼佛壽命及其人民，無量無邊阿僧祇劫，故名阿彌陀。舍利弗！阿彌陀佛成佛已來，於今十劫。又舍利弗！彼佛有無量無邊聲聞弟子，皆阿羅漢，非是算數之所能知；諸菩薩眾，亦復如是。舍利弗！彼佛國土成就如是功德莊嚴。','light'],
- ['聖眾・發願','又舍利弗！極樂國土眾生生者，皆是阿鞞跋致，其中多有一生補處，其數甚多，非是算數所能知之，但可以無量無邊阿僧祇說。舍利弗！眾生聞者，應當發願，願生彼國。所以者何？得與如是諸上善人俱會一處。舍利弗！不可以少善根福德因緣得生彼國。'],
- ['執持名號','舍利弗！若有善男子、善女人，聞說阿彌陀佛，執持名號，若一日、若二日、若三日、若四日、若五日、若六日、若七日，一心不亂，其人臨命終時，阿彌陀佛與諸聖眾現在其前。是人終時，心不顛倒，即得往生阿彌陀佛極樂國土。舍利弗！我見是利，故說此言。若有眾生聞是說者，應當發願，生彼國土。']
+ ['聖眾・發願','又舍利弗！極樂國土眾生生者，皆是阿鞞跋致，其中多有一生補處，其數甚多，非是算數所能知之，但可以無量無邊阿僧祇說。舍利弗！眾生聞者，應當發願，願生彼國。所以者何？得與如是諸上善人俱會一處。舍利弗！不可以少善根福德因緣得生彼國。','bodhi'],
+ ['執持名號','舍利弗！若有善男子、善女人，聞說阿彌陀佛，執持名號，若一日、若二日、若三日、若四日、若五日、若六日、若七日，一心不亂，其人臨命終時，阿彌陀佛與諸聖眾現在其前。是人終時，心不顛倒，即得往生阿彌陀佛極樂國土。舍利弗！我見是利，故說此言。若有眾生聞是說者，應當發願，生彼國土。','children']
 ];
 const $=id=>document.getElementById(id);
 $('sutraBody').innerHTML=SUTRA.map(([h,t,k])=>`<div class="sec"><h3>${h}</h3><p>${t}</p>${k?`<button class="btn go" data-k="${k}">到景中看看</button>`:''}</div>`).join('');
-const CH=['amita','pagoda','pond','lotus','pav','trees','rail','birds','flower','light','ground'];
+const CH=['amita','bodhi','dance','children','pond','lotus','pav','pagoda','birds','trees','rail','flower','light','ground'];
 $('chips').innerHTML=CH.map(k=>`<button data-k="${k}">${H[k].n}</button>`).join('');
 
 // 晝夜六時
@@ -201,77 +204,104 @@ const GOLD=M(0xf2c14e,{metalness:.6,roughness:.3,emissive:0x5a3a00,emissiveInten
 const FOUR=[GOLD,SILV,LAPIS,CRYS];
 const ground=new T.Mesh(new T.CircleGeometry(160,64),M(0xffffff,{map:goldT,metalness:.3,roughness:.45,emissive:0x3a2400,emissiveIntensity:.25}));ground.rotation.x=-Math.PI/2;S.add(tag(ground,'ground'));
 
-// 七寶池
-const PW=22,PD=14,pond=new T.Group();S.add(pond);
-const sevenC=[0xf2c14e,0xe3e7ef,0x2f5fd0,0xc8f3ff,0xf4efe4,0xc0272d,0x7a2f8f];
-for(let i=0;i<2*(PW+PD);i++){const side=i<PW?0:i<PW+PD?1:i<2*PW+PD?2:3,j=side==0?i:side==1?i-PW:side==2?i-PW-PD:i-2*PW-PD;
- const b=new T.Mesh(new T.BoxGeometry(1,.8,1),M(sevenC[i%7],{metalness:.5,roughness:.2,emissive:sevenC[i%7],emissiveIntensity:.08}));
- const x=side==0?-PW/2+j+.5:side==2?PW/2-j-.5:side==1?PW/2+.5:-PW/2-.5,z=side==0?PD/2+.5:side==2?-PD/2-.5:side==1?PD/2-j-.5:-PD/2+j+.5;
- b.position.set(x,.4,z);pond.add(tag(b,'pond'))}
-const water=new T.Mesh(new T.PlaneGeometry(PW,PD),new T.MeshStandardMaterial({color:0x7fe3ee,metalness:.1,roughness:.05,transparent:true,opacity:.5,emissive:0x2aa6c0,emissiveIntensity:.15}));
-water.rotation.x=-Math.PI/2;water.position.y=.55;pond.add(tag(water,'pond'));
-const sand=new T.Points(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(Array.from({length:900},(_, i)=>i%3==0?(Math.random()-.5)*PW:i%3==1?.08:(Math.random()-.5)*PD),3)),new T.PointsMaterial({color:0xffe9a0,size:.12,map:glowT,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));pond.add(sand);
-[[0,PD/2+1,0],[PW/2+1,0,Math.PI/2],[0,-PD/2-1,Math.PI],[-PW/2-1,0,-Math.PI/2]].forEach(([x,z,r],si)=>{for(let s=0;s<4;s++){const st=new T.Mesh(new T.BoxGeometry(3,.2*(4-s),.7),FOUR[(s+si)%4]);
- st.position.set(x+Math.sin(r)*s*.7,.1*(4-s),z+Math.cos(r)*s*.7);st.rotation.y=r;pond.add(tag(st,'pond'))}});
-// 蓮花
-const LC=[0x3d7bff,0xffd23f,0xff4a4a,0xfff8ea],pG=new T.SphereGeometry(1,10,8),pad=new T.CircleGeometry(1.3,20),padM=M(0x3f9a5a,{metalness:.1,roughness:.6}),lotus=[];
-for(let i=0;i<22;i++){const c=LC[i%4],g=new T.Group(),m=M(c,{metalness:.1,roughness:.35,emissive:c,emissiveIntensity:.35});
- for(let L=0;L<2;L++)for(let p=0;p<8;p++){const pe=new T.Mesh(pG,m),a=p/8*Math.PI*2+L*.39,piv=new T.Group();pe.scale.set(.32,.08,.75);pe.position.z=.62-L*.12;piv.rotation.y=a;piv.rotation.order='YXZ';piv.rotation.x=-(.45+L*.5);piv.add(tag(pe,'lotus'));g.add(piv)}
+// ===== 敦煌淨土變構圖：七寶池居中下方 =====
+const dummy=new T.Object3D(),pG=new T.SphereGeometry(1,10,8);
+const POND=[[-20,18],[-6,18],[-6,21],[6,21],[6,18],[20,18],[20,8],[26,8],[26,-20],[32,-20],[32,-56],[24,-56],[24,-70],[-24,-70],[-24,-56],[-32,-56],[-32,-20],[-26,-20],[-26,8],[-20,8]];
+const inPoly=(x,z,P)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [xi,zi]=P[i],[xj,zj]=P[j];if((zi>z)!=(zj>z)&&x<(xj-xi)*(z-zi)/(zj-zi)+xi)c=!c}return c};
+const waterT=canvasTex(256,256,g=>{g.fillStyle='#3fa9b8';g.fillRect(0,0,256,256);g.strokeStyle='rgba(220,250,246,.7)';g.lineWidth=2;
+ for(let r=0;r<=16;r++)for(let c=-1;c<=8;c++){const x=c*32+(r%2)*16,y=r*16;g.beginPath();g.arc(x,y,16,.15,Math.PI-.15);g.stroke();g.beginPath();g.arc(x,y,9,.3,Math.PI-.3);g.stroke()}});
+waterT.wrapS=waterT.wrapT=T.RepeatWrapping;waterT.repeat.set(.1,.1);
+const sh=new T.Shape();POND.forEach(([x,z],i)=>i?sh.lineTo(x,-z):sh.moveTo(x,-z));
+const water=new T.Mesh(new T.ShapeGeometry(sh),new T.MeshStandardMaterial({map:waterT,metalness:.15,roughness:.2,transparent:true,opacity:.88,emissive:0x1a6a80,emissiveIntensity:.15}));
+water.rotation.x=-Math.PI/2;water.position.y=.5;S.add(tag(water,'pond'));
+// 池岸、勾欄
+const RED=M(0xb8322a,{metalness:.2,roughness:.5,emissive:0x3a0a05}),JADE=M(0xf4efe4,{metalness:.1,roughness:.5}),SHILV=M(0x3f9a7a,{roughness:.45,emissive:0x0a2a20}),postList=[];
+function seg(p1,p2,y,k,wall,m){const dx=p2[0]-p1[0],dz=p2[1]-p1[1],L=Math.hypot(dx,dz),cx=(p1[0]+p2[0])/2,cz=(p1[1]+p2[1])/2,ry=Math.atan2(dx,dz);
+ if(wall){const w=new T.Mesh(new T.BoxGeometry(1.2,y,L+1.2),m);w.position.set(cx,y/2,cz);w.rotation.y=ry;S.add(tag(w,k))}
+ [.45,.9].forEach(h=>{const r=new T.Mesh(new T.BoxGeometry(.12,.1,L),RED);r.position.set(cx,y+h,cz);r.rotation.y=ry;S.add(tag(r,k))});
+ const n=Math.max(1,Math.round(L/1.7));for(let i=0;i<=n;i++)postList.push([p1[0]+dx*i/n,y,p1[1]+dz*i/n])}
+POND.forEach((p,i)=>seg(p,POND[(i+1)%POND.length],.9,'pond',true,FOUR[i%4]));
+function plat(cx,cz,w,d,h,k,open){const b=new T.Mesh(new T.BoxGeometry(w,h,d),JADE);b.position.set(cx,h/2,cz);S.add(tag(b,k));
+ const band=new T.Mesh(new T.BoxGeometry(w+.1,h*.35,d+.1),SHILV);band.position.set(cx,h*.55,cz);S.add(tag(band,k));
+ const top=new T.Mesh(new T.BoxGeometry(w+.4,.18,d+.4),M(0xd8a040,{metalness:.5,roughness:.35}));top.position.set(cx,h,cz);S.add(tag(top,k));
+ const P=[[cx-w/2,cz+d/2],[cx+w/2,cz+d/2],[cx+w/2,cz-d/2],[cx-w/2,cz-d/2]];P.forEach((p,i)=>{if(!(open||[]).includes(i))seg(p,P[(i+1)%4],h+.09,k,false)})}
+function bridge(z1,z2,w,h,k){const L=Math.abs(z2-z1),cz=(z1+z2)/2,b=new T.Mesh(new T.BoxGeometry(w,.5,L),JADE);b.position.set(0,h-.25,cz);S.add(tag(b,k));
+ const sp=new T.Mesh(new T.BoxGeometry(w*.6,h,L*.94),SHILV);sp.position.set(0,h/2-.25,cz);S.add(sp);seg([-w/2,z1],[-w/2,z2],h,k,false);seg([w/2,z1],[w/2,z2],h,k,false)}
+plat(0,-51.5,36,23,2.4,'amita',[0]);
+plat(0,-22,16,12,1.4,'dance',[0,1,2,3]);
+[-1,1].forEach(sx=>{plat(sx*13.5,-22,11,10,1.4,'dance',[sx<0?1:3]);plat(sx*25,-46,10,14,1.6,'bodhi',[sx<0?1:3])});
+bridge(-16,24,4,1.1,'pond');bridge(-40,-28,6,1.4,'dance');
+for(let i=0;i<3;i++){const st=new T.Mesh(new T.BoxGeometry(6,.35*(3-i),1),JADE);st.position.set(0,.175*(3-i),24.5+i);S.add(tag(st,'pond'))}
+// 蓮花（含苞・半開・盛開）與化生童子
+const LC=[0x3d7bff,0xffd23f,0xff4a4a,0xfff8ea],pad=new T.CircleGeometry(1.3,20),padM=M(0x3f9a5a,{metalness:.1,roughness:.6}),lotus=[],kids=[];
+const AVR=[[0,-51.5,40,27],[0,-22,42,15],[0,4,8,44],[0,-34,9,14],[-25,-46,13,17],[25,-46,13,17]];
+const free=(x,z,r)=>[[r,0],[-r,0],[0,r],[0,-r]].every(([a,b])=>inPoly(x+a,z+b,POND))&&!AVR.some(([cx,cz,w,d])=>Math.abs(x-cx)<w/2&&Math.abs(z-cz)<d/2)&&!lotus.some(l=>Math.hypot(l.position.x-x,l.position.z-z)<3.4);
+const kidM=M(0xf8e2cc,{roughness:.6,emissive:0x3a2010,emissiveIntensity:.2});
+function child(p,pose){const c=new T.Group();c.position.y=.15;p.add(c);const P=(s,pos,m)=>{const o=new T.Mesh(pG,m||kidM);o.scale.set(...s);o.position.set(...pos);c.add(tag(o,'children'));return o};
+ P([.28,.34,.24],[0,.38,0]);P([.24,.24,.24],[0,.86,0]);P([.09,.07,.09],[0,1.1,.02],M(0x1a1410));P([.05,.06,.05],[.18,1.05,0],M(0x1a1410));P([.05,.06,.05],[-.18,1.05,0],M(0x1a1410));P([.035,.035,.02],[.08,.9,.22],M(0x1a1410));P([.035,.035,.02],[-.08,.9,.22],M(0x1a1410));P([.05,.025,.02],[0,.78,.23],M(0xd0402a));
+ const sc=new T.Mesh(new T.TorusGeometry(.32,.04,6,20),M(0xd0402a,{side:T.DoubleSide}));sc.position.y=.58;sc.rotation.x=Math.PI/2+.4;c.add(sc);
+ if(pose)P([.07,.15,.07],[0,.62,.25]);else{P([.06,.06,.22],[.22,.7,.22]);P([.06,.06,.22],[-.22,.7,.22]);c.rotation.x=.25}
+ c.userData={pose,ph:Math.random()*6};kids.push(c);return c}
+let tries=0;while(lotus.length<46&&tries++<6000){const x=(Math.random()-.5)*64,z=-70+Math.random()*90;if(!free(x,z,1.7))continue;
+ const n=lotus.length,st=n%5==0?0:n%5<3?2:1,c=LC[n%4],g=new T.Group(),m=M(c,{metalness:.1,roughness:.35,emissive:c,emissiveIntensity:.35});
+ const tilt=[[1.3,1.42],[.85,1.15],[.45,.95]][st];
+ for(let L=0;L<2;L++)for(let p=0;p<8;p++){const pe=new T.Mesh(pG,m),piv=new T.Group();pe.scale.set(.32,.08,.75);pe.position.z=(st?.62:.5)-L*.12;piv.rotation.order='YXZ';piv.rotation.y=p/8*Math.PI*2+L*.39;piv.rotation.x=-tilt[L];piv.add(tag(pe,'lotus'));g.add(piv)}
  const pd=new T.Mesh(pad,padM);pd.rotation.x=-Math.PI/2;pd.position.y=-.05;g.add(pd);
- const gl=new T.Sprite(new T.SpriteMaterial({map:glowT,color:c,transparent:true,opacity:.4,blending:T.AdditiveBlending,depthWrite:false,fog:false}));gl.scale.set(3.4,3.4,1);gl.position.y=.3;g.add(gl);
- g.position.set(-PW/2+2+(i%6)*3.6+(Math.floor(i/6)%2)*1.6,.62,-PD/2+2+Math.floor(i/6)*3.4);g.userData.ph=Math.random()*6;g.userData.gl=gl;pond.add(g);lotus.push(g)}
-// 樓閣
-const pav=new T.Group();pav.position.set(0,0,-15);S.add(pav);
-const plat=new T.Mesh(new T.BoxGeometry(12,1.2,9),M(0xf4efe4,{metalness:.2,roughness:.4}));plat.position.y=.6;pav.add(tag(plat,'pav'));
-const pill=M(0xc0272d,{metalness:.4,roughness:.3,emissive:0x400000});
-for(let i=0;i<8;i++){const a=i/8*Math.PI*2+Math.PI/8,p=new T.Mesh(new T.CylinderGeometry(.25,.25,5,10),pill);p.position.set(Math.cos(a)*4,3.7,Math.sin(a)*3.4);pav.add(tag(p,'pav'))}
-[[6.8,3,6.4,LAPIS],[5,2.6,9.3,GOLD],[3.4,2.4,11.7,LAPIS],[1.8,2.4,13.9,GOLD]].forEach(([r,h,y,mt])=>{const rf=new T.Mesh(new T.ConeGeometry(r,h,8),mt);rf.position.y=y;pav.add(tag(rf,'pav'))});
-const fin=new T.Mesh(new T.SphereGeometry(.6,16,12),M(0xfff6e0,{emissive:0xffe2a0,emissiveIntensity:.9}));fin.position.y=15.6;pav.add(tag(fin,'pav'));
-// 七重欄楯・行樹・羅網
+ let gl=null;if(st){gl=new T.Sprite(new T.SpriteMaterial({map:glowT,color:c,transparent:true,opacity:.35,blending:T.AdditiveBlending,depthWrite:false,fog:false}));gl.scale.set(3.2,3.2,1);gl.position.y=.3;g.add(gl)}
+ if(st==2&&kids.length<14)child(g,kids.length%2);
+ g.position.set(x,.55,z);g.scale.setScalar(1.25);g.userData={ph:Math.random()*6,gl,y0:.55};S.add(g);lotus.push(g)}
+// 水面：寶珠、散花、鴛鴦
+const jewels=[];for(let i=0;i<22;i++){let x,z,k=0;do{x=(Math.random()-.5)*60;z=-68+Math.random()*86}while(!free(x,z,1)&&k++<200);
+ const s=new T.Sprite(new T.SpriteMaterial({map:glowT,color:[0xfff2c0,0x9fe0ff,0xffb0d0][i%3],transparent:true,blending:T.AdditiveBlending,depthWrite:false,fog:false}));s.position.set(x,1,z);s.scale.set(1.3,1.3,1);s.userData.ph=Math.random()*6;S.add(s);jewels.push(s)}
+const wp=[];for(let i=0;i<180;i++){const x=(Math.random()-.5)*64,z=-70+Math.random()*90;if(inPoly(x,z,POND))wp.push(x,.56,z)}
+const wpG=new T.BufferGeometry();wpG.setAttribute('position',new T.Float32BufferAttribute(wp,3));S.add(new T.Points(wpG,new T.PointsMaterial({size:.5,map:petalT,color:0xffd6e0,transparent:true,alphaTest:.1,depthWrite:false})));
+const ducks=[];for(let i=0;i<6;i++){const d=new T.Group(),mal=i%2;const P=(c,s,pos)=>{const o=new T.Mesh(pG,M(c,{roughness:.5}));o.scale.set(...s);o.position.set(...pos);d.add(tag(o,'pond'));return o};
+ P(mal?0xc86a2a:0x8a6a4a,[.35,.26,.6],[0,0,0]);P(mal?0x2a7a5a:0x7a5a3a,[.2,.2,.2],[0,.32,.45]);if(mal){P(0xf0e0c0,[.05,.12,.16],[0,.46,.36]);P(0xe08a3a,[.2,.12,.18],[.2,.1,-.1]);P(0xe08a3a,[.2,.12,.18],[-.2,.1,-.1])}
+ const bk=new T.Mesh(new T.ConeGeometry(.06,.2,6),M(0xd83a2a));bk.rotation.x=Math.PI/2;bk.position.set(0,.3,.68);d.add(bk);
+ d.scale.setScalar(1.5);d.userData={cx:(i<3?-1:1)*(13+(i%3)*3),cz:-6+(i%3)*5,r:2.4+(i%2)*.5,ph:Math.floor(i/2)*2.1+(i%2)*.5,sp:.18*(i<3?1:-1)};S.add(d);ducks.push(d)}
+// 七重欄楯・行樹・羅網（移至池外，環繞國土）
 const gems=[0x46e0c8,0xff7aa8,0x7fa8ff,0xffd65a,0xb48cff,0x8cf07a,0xffffff].map(c=>new T.Color(c));
 const crownG=new T.IcosahedronGeometry(1.5,0),trunkG=new T.CylinderGeometry(.18,.28,3.4,6),postG=new T.BoxGeometry(.25,1.5,.25);
 const crownM=new T.MeshStandardMaterial({metalness:.2,roughness:.2,emissive:0x333333}),beadPos=[],beadCol=[],netPos=[];
-const dummy=new T.Object3D();
-const PAG=[];[-1,1].forEach(sx=>[-26,-38,-50].forEach((z,i)=>PAG.push([sx*(15+i*1.5),z])));PAG.push([-17,-62],[17,-62]);
-const AV=[...PAG.map(([x,z])=>[x,z,5]),[0,-76,0]];const hideAt=(x,z)=>AV.some(([ax,az,r])=>r?Math.hypot(x-ax,z-az)<r:(Math.abs(x)<22&&z<-57&&z>-95));
-for(let L=0;L<7;L++){const rr=30+L*5.5,mat=FOUR[L%4];
- [.65,1.3].forEach(h=>{const t=new T.Mesh(new T.TorusGeometry(rr,.08,6,160),mat);t.rotation.x=Math.PI/2;t.position.y=h;S.add(tag(t,'rail'))});
- const np=Math.floor(rr*Math.PI*2/2.4),posts=new T.InstancedMesh(postG,mat,np);
- for(let i=0;i<np;i++){const a=i/np*Math.PI*2;dummy.position.set(Math.cos(a)*rr,.75,Math.sin(a)*rr);dummy.rotation.set(0,-a,0);dummy.updateMatrix();posts.setMatrixAt(i,dummy.matrix)}S.add(tag(posts,'rail'));
- const tr=rr+2.6,nt=Math.floor(tr*Math.PI*2/3.4),trunks=new T.InstancedMesh(trunkG,GOLD,nt),crowns=new T.InstancedMesh(crownG,crownM,nt);
- for(let i=0;i<nt;i++){const a=(i+L*.5)/nt*Math.PI*2,x=Math.cos(a)*tr,z=Math.sin(a)*tr,hd=hideAt(x,z),a3=(i+L*.5+1)/nt*Math.PI*2,hn=hideAt(Math.cos(a3)*tr,Math.sin(a3)*tr);
-  dummy.position.set(x,1.7,z);dummy.rotation.set(0,0,0);dummy.scale.setScalar(hd?0:1);dummy.updateMatrix();trunks.setMatrixAt(i,dummy.matrix);
-  dummy.position.set(x,4.3,z);dummy.rotation.set(Math.random(),Math.random()*3,0);dummy.scale.set(hd?0:1,hd?0:1.25,hd?0:1);dummy.updateMatrix();crowns.setMatrixAt(i,dummy.matrix);crowns.setColorAt(i,gems[(i+L)%7]);
+for(let L=0;L<7;L++){const rr=88+L*5,mat=FOUR[L%4];
+ [.65,1.3].forEach(h=>{const t=new T.Mesh(new T.TorusGeometry(rr,.08,6,200),mat);t.rotation.x=Math.PI/2;t.position.y=h;S.add(tag(t,'rail'))});
+ const np=Math.floor(rr*Math.PI*2/2.6),posts=new T.InstancedMesh(postG,mat,np);
+ for(let i=0;i<np;i++){const a=i/np*Math.PI*2;dummy.position.set(Math.cos(a)*rr,.75,Math.sin(a)*rr);dummy.rotation.set(0,-a,0);dummy.scale.set(1,1,1);dummy.updateMatrix();posts.setMatrixAt(i,dummy.matrix)}S.add(tag(posts,'rail'));
+ const tr=rr+2.5,nt=Math.floor(tr*Math.PI*2/3.6),trunks=new T.InstancedMesh(trunkG,GOLD,nt),crowns=new T.InstancedMesh(crownG,crownM,nt);
+ for(let i=0;i<nt;i++){const a=(i+L*.5)/nt*Math.PI*2,x=Math.cos(a)*tr,z=Math.sin(a)*tr;
+  dummy.position.set(x,1.7,z);dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);dummy.updateMatrix();trunks.setMatrixAt(i,dummy.matrix);
+  dummy.position.set(x,4.3,z);dummy.rotation.set(Math.random(),Math.random()*3,0);dummy.scale.set(1,1.25,1);dummy.updateMatrix();crowns.setMatrixAt(i,dummy.matrix);crowns.setColorAt(i,gems[(i+L)%7]);
   const a2=(i+L*.5+1)/nt*Math.PI*2,am=(a+a2)/2,x2=Math.cos(a2)*tr,z2=Math.sin(a2)*tr,xm=Math.cos(am)*tr,zm=Math.sin(am)*tr;
-  if(hd||hn)continue;netPos.push(x,6,z,xm,5,zm,xm,5,zm,x2,6,z2);beadPos.push(xm,4.85,zm);const bc=gems[(i*3+L)%7];beadCol.push(bc.r,bc.g,bc.b)}
+  netPos.push(x,6,z,xm,5,zm,xm,5,zm,x2,6,z2);beadPos.push(xm,4.85,zm);const bc=gems[(i*3+L)%7];beadCol.push(bc.r,bc.g,bc.b)}
  S.add(tag(trunks,'trees'));S.add(tag(crowns,'trees'))}
 const net=new T.LineSegments(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(netPos,3)),new T.LineBasicMaterial({color:0xffe08a,transparent:true,opacity:.7}));S.add(net);
 const beadG=new T.BufferGeometry();beadG.setAttribute('position',new T.Float32BufferAttribute(beadPos,3));beadG.setAttribute('color',new T.Float32BufferAttribute(beadCol,3));
 const beadM=new T.PointsMaterial({size:.9,map:glowT,vertexColors:true,transparent:true,depthWrite:false,blending:T.AdditiveBlending});S.add(new T.Points(beadG,beadM));
 // 無量光
 const assembly=[];
-const lightG=new T.Group();lightG.position.set(0,0,-80);S.add(lightG);
+const lightG=new T.Group();lightG.position.set(0,0,-62);S.add(lightG);
 const add=(c,o)=>new T.MeshBasicMaterial(Object.assign({color:c,transparent:true,blending:T.AdditiveBlending,depthWrite:false,fog:false,side:T.DoubleSide},o));
-const pillar=new T.Mesh(new T.CylinderGeometry(4,7,140,32,1,true),add(0xffe6a8,{opacity:.28}));pillar.position.set(0,70,-8);lightG.add(tag(pillar,'light'));
-const halo=new T.Sprite(new T.SpriteMaterial({map:glowT,color:0xfff0c0,transparent:true,opacity:.95,blending:T.AdditiveBlending,depthWrite:false,fog:false}));halo.scale.set(80,80,1);halo.position.y=35;lightG.add(halo);
-const rings=[];for(let i=0;i<4;i++){const r=new T.Mesh(new T.RingGeometry(10+i*7,10.6+i*7,96),add([0xffe28a,0x9fd0ff,0xffb0b0,0xffffff][i],{opacity:.5}));r.position.y=35;lightG.add(tag(r,'light'));rings.push(r)}
-for(let i=0;i<24;i++){const ray=new T.Mesh(new T.PlaneGeometry(1.2,120),add(0xfff2c8,{opacity:.08}));ray.position.y=35;ray.rotation.z=i/24*Math.PI*2;ray.translateY(60);lightG.add(ray)}
-// 阿彌陀佛與聖眾
-const amita=new T.Group();amita.position.set(0,0,-76);amita.scale.setScalar(1.15);S.add(amita);
+const pillar=new T.Mesh(new T.CylinderGeometry(4,7,140,32,1,true),add(0xffe6a8,{opacity:.24}));pillar.position.set(0,70,-10);lightG.add(tag(pillar,'light'));
+const halo=new T.Sprite(new T.SpriteMaterial({map:glowT,color:0xfff0c0,transparent:true,opacity:.7,blending:T.AdditiveBlending,depthWrite:false,fog:false}));halo.scale.set(58,58,1);halo.position.y=22;lightG.add(halo);
+const rings=[];for(let i=0;i<4;i++){const r=new T.Mesh(new T.RingGeometry(10+i*6,10.6+i*6,96),add([0xffe28a,0x9fd0ff,0xffb0b0,0xffffff][i],{opacity:.45}));r.position.y=22;lightG.add(tag(r,'light'));rings.push(r)}
+for(let i=0;i<24;i++){const ray=new T.Mesh(new T.PlaneGeometry(1.2,110),add(0xfff2c8,{opacity:.07}));ray.position.y=22;ray.rotation.z=i/24*Math.PI*2;ray.translateY(55);lightG.add(ray)}
+// 阿彌陀佛：池中高台・仰覆蓮座
+const amita=new T.Group();amita.position.set(0,2.4,-52);amita.scale.setScalar(.95);S.add(amita);
 const A=(m,k)=>{amita.add(tag(m,k||'amita'));return m};
-const stone=M(0xd9c8a6,{metalness:.05,roughness:.75}),dark=M(0x18223a,{metalness:.3,roughness:.4});
 const lath=(pts,m,seg)=>new T.Mesh(new T.LatheGeometry(pts.map(([x,y])=>new T.Vector2(x,y)),seg||48),m);
-// 石台（參考佛館大佛台座）
-A(new T.Mesh(new T.BoxGeometry(30,4,24),stone)).position.y=2;
-A(new T.Mesh(new T.BoxGeometry(30.4,.5,24.4),M(0xeee3cc,{roughness:.6}))).position.y=4.25;
-const band=A(new T.Mesh(new T.BoxGeometry(30.2,1.6,24.2),dark));band.position.y=2;
-A(new T.Mesh(new T.BoxGeometry(21,4,17),stone)).position.y=6.5;
-const band2=A(new T.Mesh(new T.BoxGeometry(21.2,1.2,17.2),dark));band2.position.y=6.6;
-const bowl=A(lath([[0,8.5],[7.5,8.5],[8,9.4],[11.5,10.6],[12.6,11.6],[12.4,12.3],[0,12.3]],stone));bowl.scale.z=.82;
-// 深藍亮面寶座
-const thr=A(lath([[0,12.3],[9.4,12.3],[10.3,12.8],[10.4,13.7],[9.6,14.3],[0,14.3]],M(0x16244a,{metalness:.7,roughness:.12,emissive:0x050a1a})));thr.scale.z=.8;
+const QC=[0x2f6fb8,0x3f9a7a,0xd0402a,0x9a4a2a],QM=QC.map(c=>M(c,{roughness:.45,metalness:.15,emissive:c,emissiveIntensity:.15}));
+function lotusSeat(p,R,layers,n,y0,k,down){
+ if(down)for(let i=0;i<n;i++){const piv=new T.Group(),pe=new T.Mesh(pG,QM[i%4]);pe.scale.set(R*.15,R*.04,R*.26);pe.position.z=R*.82;piv.rotation.order='YXZ';piv.rotation.y=i/n*Math.PI*2;piv.rotation.x=.38;piv.position.y=y0+R*.16;piv.add(tag(pe,k));p.add(piv)}
+ const u0=down?y0+R*.5:y0;
+ for(let L=0;L<layers;L++){const m=n-L*3;for(let i=0;i<m;i++){const piv=new T.Group(),pe=new T.Mesh(pG,QM[(i+L)%4]);pe.scale.set(R*(.17-L*.015),R*.035,R*(.29-L*.03));pe.position.z=R*(.92-L*.2);
+  piv.rotation.order='YXZ';piv.rotation.y=i/m*Math.PI*2+L*.3;piv.rotation.x=-(.25+L*.38);piv.position.y=u0+L*R*.08;piv.add(tag(pe,k));p.add(piv)}}}
+A(lath([[0,0],[8.6,0],[8.8,.6],[0,.6]],GOLD));
+lotusSeat(amita,9,0,20,0,'amita',true);
+const waist=A(new T.Mesh(new T.CylinderGeometry(4.8,5.6,2.2,24),SHILV));waist.position.y=2.6;
+[1.6,3.6].forEach(y=>{const tr=A(new T.Mesh(new T.TorusGeometry(5.2,.18,8,40),GOLD));tr.position.y=y;tr.rotation.x=Math.PI/2});
+lotusSeat(amita,9,3,20,3.8,'amita',false);
 // 金身
-const B0=14.3,G1=M(0xdcaa48,{metalness:.75,roughness:.32,emissive:0x5a3a08,emissiveIntensity:.5}),skin=M(0xe8bb55,{metalness:.7,roughness:.28,emissive:0x7a5010,emissiveIntensity:.55});
+const B0=6.2,G1=M(0xdcaa48,{metalness:.75,roughness:.32,emissive:0x5a3a08,emissiveIntensity:.5}),skin=M(0xe8bb55,{metalness:.7,roughness:.28,emissive:0x7a5010,emissiveIntensity:.55});
 const robe=G1;
 const body=A(lath([[0,0],[9,0],[9.4,.9],[8.2,2.4],[5.6,3.1],[4.9,4.8],[5.2,7.8],[4.9,10.2],[3.8,11.8],[1.6,12.6],[0,12.7]],G1,40));body.position.y=B0;body.scale.z=.85;
 const sash=A(new T.Mesh(new T.TorusGeometry(4.6,.28,8,48),G1));sash.position.set(0,B0+8,0);sash.rotation.set(Math.PI/2,.55,0);sash.scale.y=.85;
@@ -302,17 +332,38 @@ const mouth=A(new T.Mesh(new T.SphereGeometry(1,10,6),M(0x8a3a1a,{roughness:.5})
 const hHalo=new T.Mesh(new T.PlaneGeometry(14,14),add(0xffe2a0,{map:glowT,opacity:.9}));hHalo.position.set(0,HY,-3);amita.add(hHalo);
 const hRing=new T.Mesh(new T.RingGeometry(4.8,5.2,64),add(0xfff0c0,{opacity:.7}));hRing.position.set(0,HY,-2.9);amita.add(hRing);
 const mand=new T.Mesh(new T.PlaneGeometry(32,40),add(0xffd890,{map:glowT,opacity:.6}));mand.position.set(0,B0+9,-4.5);amita.add(mand);
-// 兩側白色覆缽塔
-[-1,1].forEach(sx=>{const st=new T.Group();st.position.set(sx*19,0,4);amita.add(st);const w=M(0xf2ede2,{roughness:.6});
- const sb=new T.Mesh(new T.BoxGeometry(4,2.4,4),w);sb.position.y=1.2;st.add(tag(sb,'pagoda'));const sb2=new T.Mesh(new T.CylinderGeometry(1.8,2,1.6,16),w);sb2.position.y=3.2;st.add(tag(sb2,'pagoda'));
- const dm=new T.Mesh(new T.SphereGeometry(1.9,20,14,0,Math.PI*2,0,Math.PI/2),w);dm.position.y=4;st.add(tag(dm,'pagoda'));
- for(let k=0;k<7;k++){const ring=new T.Mesh(new T.CylinderGeometry(.75-k*.08,.8-k*.08,.32,14),GOLD);ring.position.y=6.1+k*.4;st.add(ring)}
- const tip=new T.Mesh(new T.SphereGeometry(.35,12,8),GOLD);tip.position.y=9.1;st.add(tip)});
-for(let r=0;r<3;r++){const n=12+r*4,rad=14+r*4.5;for(let i=0;i<n;i++){const a=-1.25+2.5*i/(n-1),f=new T.Group(),c=r==0?0xfff2d0:r==1?0xf0c060:0xd88a4a,mm=M(c,{metalness:.3,roughness:.4,emissive:c,emissiveIntensity:.3});
- const bd=new T.Mesh(new T.ConeGeometry(.95,1.9,12),mm);bd.position.y=.95;f.add(tag(bd,'amita'));const hd2=new T.Mesh(new T.SphereGeometry(.45,12,8),mm);hd2.position.y=2.2;f.add(hd2);
- const cl=new T.Sprite(new T.SpriteMaterial({map:glowT,color:0xffffff,transparent:true,opacity:.8,depthWrite:false,blending:T.AdditiveBlending,fog:false}));cl.scale.set(3.4,1.5,1);cl.position.y=.1;f.add(cl);
- const hl=new T.Sprite(new T.SpriteMaterial({map:glowT,color:0xffe6a0,transparent:true,opacity:.6,depthWrite:false,blending:T.AdditiveBlending,fog:false}));hl.scale.set(1.8,1.8,1);hl.position.set(0,2.3,-.3);f.add(hl);
- f.position.set(Math.sin(a)*(rad+6),6+r*2.6,Math.cos(a)*(rad+6)*.75+4);f.lookAt(0,f.position.y,0);f.rotateY(Math.PI);f.rotation.y+=Math.PI;f.userData.ph=Math.random()*6;amita.add(f);assembly.push(f)}}
+// 唐風建築：廊廡、方亭、重樓（左右對稱，向中軸收攏）
+const COL=M(0xb8322a,{roughness:.5,emissive:0x2a0505}),TILE=M(0x2a6a9e,{metalness:.2,roughness:.4,emissive:0x0a1a30}),TILE2=M(0x2f8a6e,{metalness:.2,roughness:.4,emissive:0x0a2a20}),DOU=M(0x3f9a7a,{roughness:.5}),BASE=M(0xece2cc,{roughness:.6}),WALL=M(0xf6f0e2,{roughness:.6});
+const drapeT=canvasTex(128,64,g=>{g.fillStyle='#d8a040';g.fillRect(0,0,128,7);for(let i=0;i<4;i++){g.fillStyle=i%2?'#b8322a':'#2f8a6e';g.beginPath();g.moveTo(i*32,6);g.quadraticCurveTo(i*32+16,44,i*32+32,6);g.fill();g.strokeStyle='#d8a040';g.lineWidth=2;g.beginPath();g.moveTo(i*32+16,30);g.lineTo(i*32+16,58);g.stroke();g.fillStyle='#d8a040';g.beginPath();g.arc(i*32+16,58,3,0,7);g.fill()}});
+const drapeM=new T.MeshBasicMaterial({map:drapeT,transparent:true,alphaTest:.3,side:T.DoubleSide});
+const hipG=new T.CylinderGeometry(.12,1,1,4,1);hipG.rotateY(Math.PI/4);hipG.translate(0,.5,0);
+const eaveG=new T.CylinderGeometry(.78,1,1,4,1);eaveG.rotateY(Math.PI/4);eaveG.translate(0,.5,0);
+const colG=new T.CylinderGeometry(.22,.26,1,10),douG=new T.BoxGeometry(.7,.35,.7),barG=new T.BoxGeometry(1.4,.2,.3);
+const gableS=new T.Shape();gableS.moveTo(-3.4,0);gableS.lineTo(3.4,0);gableS.lineTo(0,1.7);gableS.lineTo(-3.4,0);
+function chiwei(g,x,y,z,m,ry){const c=new T.Mesh(new T.TorusGeometry(.4,.13,6,10,Math.PI*.9),m);c.position.set(x,y,z);c.rotation.y=ry||0;g.add(c)}
+function hall(x,z,w,d,st,k,tile){const g=new T.Group();g.position.set(x,0,z);S.add(g);
+ const b=new T.Mesh(new T.BoxGeometry(w+2,1.4,d+2),BASE);b.position.y=.7;g.add(tag(b,k));const tm=new T.Mesh(new T.BoxGeometry(w+2.1,.3,d+2.1),COL);tm.position.y=1.25;g.add(tm);
+ let y=1.4;
+ for(let s=0;s<st;s++){const W=w-s*1.8,D=d-s*1.6,H=3.1-s*.35,nx=Math.max(1,Math.round(W/2.6)),nz=Math.max(1,Math.round(D/2.6));
+  for(let i=0;i<=nx;i++)for(let j=0;j<=nz;j++){if(i>0&&i<nx&&j>0&&j<nz)continue;const cx=-W/2+W*i/nx,cz=-D/2+D*j/nz;
+   const c=new T.Mesh(colG,COL);c.scale.y=H;c.position.set(cx,y+H/2,cz);g.add(tag(c,k));const dg=new T.Mesh(douG,DOU);dg.position.set(cx,y+H+.17,cz);g.add(dg);const br=new T.Mesh(barG,DOU);br.position.set(cx,y+H+.42,cz);br.rotation.y=j==0||j==nz?0:Math.PI/2;g.add(br)}
+  const wl=new T.Mesh(new T.BoxGeometry(W-1.1,H*.92,D-1.1),WALL);wl.position.y=y+H*.46;g.add(tag(wl,k));
+  const bm=new T.Mesh(new T.BoxGeometry(W+.35,.3,D+.35),COL);bm.position.y=y+H-.1;g.add(bm);
+  [1,-1].forEach(sz=>{const dr=new T.Mesh(new T.PlaneGeometry(W,.95),drapeM);dr.position.set(0,y+H-.7,sz*(D/2+.3));g.add(dr)});
+  const top=s==st-1,rf=new T.Mesh(top?hipG:eaveG,tile);rf.scale.set((W+2.6)/1.414,top?2.2:.9,(D+2.6)/1.414);rf.position.y=y+H+.5;g.add(tag(rf,k));
+  if(top){const ry=y+H+.5+2.2*.92,rl=Math.max(.6,(W+2.6)-(D+2.6))*.95;const rd=new T.Mesh(new T.BoxGeometry(rl+.4,.35,.35),tile);rd.position.y=ry;g.add(rd);chiwei(g,-rl/2-.1,ry+.25,0,TILE2,Math.PI/2);chiwei(g,rl/2+.1,ry+.25,0,TILE2,Math.PI/2)}
+  else{const bal=new T.Mesh(new T.BoxGeometry(W-1.2,.5,D-1.2),COL);bal.position.y=y+H+1.15;g.add(bal)}
+  y+=H+1.4}
+ return g}
+function corridor(x1,z1,x2,z2,k){const dx=x2-x1,dz=z2-z1,L=Math.hypot(dx,dz),g=new T.Group();g.position.set((x1+x2)/2,0,(z1+z2)/2);g.rotation.y=Math.atan2(dx,dz);S.add(g);
+ const b=new T.Mesh(new T.BoxGeometry(5.4,1,L),BASE);b.position.y=.5;g.add(tag(b,k));
+ const n=Math.round(L/3);for(let i=0;i<=n;i++)[-1.9,1.9].forEach(x=>{const zz=-L/2+L*i/n,c=new T.Mesh(colG,COL);c.scale.y=3;c.position.set(x,2.5,zz);g.add(tag(c,k));const dg=new T.Mesh(douG,DOU);dg.position.set(x,4.17,zz);g.add(dg)});
+ const bm=new T.Mesh(new T.BoxGeometry(4.3,.3,L+.4),COL);bm.position.y=4.05;g.add(bm);
+ [1,-1].forEach(sx=>{const dr=new T.Mesh(new T.PlaneGeometry(L,.9),drapeM);dr.rotation.y=Math.PI/2;dr.position.set(sx*2,3.5,0);g.add(dr)});
+ const rg=new T.ExtrudeGeometry(gableS,{depth:L+1.4,bevelEnabled:false});rg.translate(0,0,-(L+1.4)/2);const rf=new T.Mesh(rg,TILE2);rf.position.y=4.3;g.add(tag(rf,k));
+ const rd=new T.Mesh(new T.BoxGeometry(.35,.3,L+1.4),TILE);rd.position.y=6;g.add(rd);return g}
+[-1,1].forEach(sx=>{corridor(sx*40,14,sx*36,-66,'pav');hall(sx*40,19,6,6,1,'pav',TILE);hall(sx*38,-26,8,7,2,'pav',TILE);hall(sx*31,-75,11,8,3,'pav',TILE)});
+corridor(-25,-76,25,-76,'pav');hall(0,-84,22,9,2,'pav',TILE);
 // 七層寶塔
 const wallM=M(0xdcc9a2,{metalness:.05,roughness:.7}),roofM=M(0x9a3a16,{metalness:.1,roughness:.6}),winM=M(0x2a2218,{roughness:.6}),railM=M(0xf3ead6,{roughness:.6});
 function pagoda(){const g=new T.Group(),P=(geo,m,y)=>{const o=new T.Mesh(geo,m);o.position.y=y;g.add(tag(o,'pagoda'));return o};
@@ -323,6 +374,7 @@ function pagoda(){const g=new T.Group(),P=(geo,m,y)=>{const o=new T.Mesh(geo,m);
  const top=P(new T.ConeGeometry(2.4,2.4,4),roofM,y+1.1);top.rotation.y=Math.PI/4;
  [[.55,y+2.6],[.4,y+3.3],[.3,y+3.9]].forEach(([r,yy])=>P(new T.SphereGeometry(r,12,8),GOLD,yy));P(new T.CylinderGeometry(.08,.12,1.6,6),GOLD,y+4.6);
  return g}
+const PAG=[];[-1,1].forEach(sx=>[-4,-22,-40,-58].forEach(z=>PAG.push([sx*48,z])));
 PAG.forEach(([x,z])=>{const g=pagoda();g.position.set(x,0,z);g.scale.setScalar(1.25);S.add(g)});
 // 說法：法音流出
 const DH=[['五根','信根','精進根','念根','定根','慧根'],['五力','信力','精進力','念力','定力','慧力'],['七菩提分','擇法覺分','精進覺分','喜覺分','輕安覺分','念覺分','定覺分','捨覺分'],['八聖道分','正見','正思惟','正語','正業','正命','正精進','正念','正定'],['三寶','念佛','念法','念僧']];
@@ -332,7 +384,7 @@ const txC={};function txt(w,big){const k=w+(big?1:0);if(txC[k])return txC[k];con
  const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return txC[k]=t}
 const words=[];let preach=false,pi=0,pAcc=9;
 function emitWord(){const it=SEQ[pi%SEQ.length];pi++;const sp=new T.Sprite(new T.SpriteMaterial({map:txt(it.w,it.big),transparent:true,opacity:0,depthWrite:false,fog:false}));
- sp.scale.set(it.big?15:12,(it.big?15:12)/4,1);sp.position.set(0,32,-67);sp.userData={t:0,vx:(Math.random()-.5)*2.4,vy:.9+Math.random()*.6};S.add(sp);words.push(sp);
+ sp.scale.set(it.big?15:12,(it.big?15:12)/4,1);sp.position.set(0,20,-46);sp.userData={t:0,vx:(Math.random()-.5)*2.4,vy:.9+Math.random()*.6};S.add(sp);words.push(sp);
  const f=$('cF');f.hidden=false;f.textContent=it.big?`${it.g}`:`${it.g}・${it.w}`;
  if(ac){if(it.big)[0,2,4].forEach((n,i)=>bell(PENTA[n],.12,5,i*.12));else bell(PENTA[pi%5]*2,.09,3.5)}}
 function setPreach(on){preach=on;$('cPreach').textContent=on?'暫停說法':'聽佛說法';if(on){audio();pAcc=9}}
@@ -387,11 +439,66 @@ function mkBird(name,fly){const [b,ws,cols,tip]=SPEC[name](fly),wl=wing(ws,cols,
  const hb=new T.Mesh(new T.SphereGeometry(1.4,6,6),new T.MeshBasicMaterial({visible:false}));hb.userData.sp=name;b.add(tag(hb,'birds'));b.userData={wl,wr};return b}
 const birds=[];
 [['白鶴',3],['孔雀',2],['鸚鵡',3],['舍利',3],['迦陵頻伽',2],['共命鳥',2]].forEach(([n,c])=>{for(let i=0;i<c;i++){const b=mkBird(n,true);b.scale.setScalar(1.5);
- Object.assign(b.userData,{r:8+Math.random()*16,h:6+Math.random()*7,ph:Math.random()*6.28,sp:(.1+Math.random()*.08)*(i%2?1:-1)});S.add(b);birds.push(b)}});
-const crane=mkBird('白鶴',false);crane.scale.setScalar(1.6);crane.position.set(-6.2,.8+1.8*1.6,7.5);crane.rotation.y=.55;crane.userData.perch=1;crane.userData.ph=0;
-const kala=mkBird('迦陵頻伽',false);kala.scale.setScalar(1.9);kala.position.set(-3.4,.8+.95*1.9,7.5);kala.rotation.y=-.35;kala.userData.perch=1;kala.userData.ph=1.5;
-const pea=mkBird('孔雀',false);pea.scale.setScalar(1.5);pea.position.set(7,1.4,10.5);pea.rotation.y=-1.2;pea.userData.perch=1;pea.userData.ph=3;
+ Object.assign(b.userData,{r:10+Math.random()*24,h:10+Math.random()*10,ph:Math.random()*6.28,sp:(.1+Math.random()*.08)*(i%2?1:-1)});S.add(b);birds.push(b)}});
+const crane=mkBird('白鶴',false);crane.scale.setScalar(1.6);crane.position.set(-12.6,1.8*1.6,21.2);crane.rotation.y=.55;crane.userData.perch=1;crane.userData.ph=0;
+const kala=mkBird('迦陵頻伽',false);kala.scale.setScalar(1.9);kala.position.set(-9.8,.95*1.9,21.2);kala.rotation.y=-.35;kala.userData.perch=1;kala.userData.ph=1.5;
+const pea=mkBird('孔雀',false);pea.scale.setScalar(1.5);pea.position.set(11.5,1.5,22.5);pea.rotation.y=-1.2;pea.userData.perch=1;pea.userData.ph=3;
 [crane,kala,pea].forEach(b=>{S.add(b);birds.push(b)});
+// 觀音・勢至與聖眾小蓮台
+function tagAll(g,k){g.traverse(o=>{if(o.isMesh&&!o.userData.k)tag(o,k)})}
+[-1,1].forEach(sx=>{const g=new T.Group();g.position.set(sx*13.5,2.4,-50);S.add(g);g.lookAt(0,2.4,-30);
+ lotusSeat(g,2.8,2,14,0,'bodhi',true);
+ const robe=lath([[0,0],[2.5,0],[2.6,.35],[2.1,.8],[1.3,1.1],[1,2],[.9,2.4],[0,2.5]],M(sx<0?0x3f9a7a:0x2f6fb8,{roughness:.5,emissive:0x0a1a20}));robe.position.y=2.1;g.add(robe);
+ human(g,0,3.9,0,2.6,false);
+ const hh=new T.Mesh(new T.PlaneGeometry(4.5,4.5),add(0xfff0c0,{map:glowT,opacity:.9}));hh.position.set(0,6.1,-.8);g.add(hh);
+ const rr=new T.Mesh(new T.RingGeometry(1.3,1.42,48),add(0xffe2a0,{opacity:.8}));rr.position.set(0,6.1,-.7);g.add(rr);
+ if(sx>0){stick(g,[.5,4.7,.75],[.5,5.5,.75],.05,0x3f9a7a);ell(g,0xffb0c0,[.18,.28,.18],[.5,5.65,.75])}else{ell(g,0xf2c14e,[.22,.3,.22],[0,4.85,.85])}
+ tagAll(g,'bodhi')});
+for(const sx of[-1,1])for(let r=0;r<4;r++)for(let c=0;c<3;c++){const f=new T.Group(),col=[0xfff2d0,0xf0c060,0xd88a4a,0xe8a0a0][(r+c)%4],mm=M(col,{metalness:.2,roughness:.45,emissive:col,emissiveIntensity:.2});
+ f.position.set(sx*25+(c-1)*3,1.6,-46+(r-1.5)*3.3);S.add(f);f.lookAt(0,1.6,-52);
+ lotusSeat(f,.9,1,10,0,'bodhi',false);const bd=new T.Mesh(new T.ConeGeometry(.65,1.4,12),mm);bd.position.y=.95;f.add(tag(bd,'bodhi'));const hd=new T.Mesh(new T.SphereGeometry(.32,12,8),mm);hd.position.y=1.85;f.add(tag(hd,'bodhi'));
+ const hl=new T.Sprite(new T.SpriteMaterial({map:glowT,color:0xffe6a0,transparent:true,opacity:.6,depthWrite:false,blending:T.AdditiveBlending,fog:false}));hl.scale.set(1.4,1.4,1);hl.position.set(0,1.9,-.3);f.add(hl);f.userData.ph=Math.random()*6;assembly.push(f)}
+// 天樂歌舞：露台舞伎、披帛、樂隊、不鼓自鳴
+const RIB=[];
+function ribbon(g,c,side,len,mode){const n=40,geo=new T.BufferGeometry(),pos=new Float32Array(n*6),idx=[];for(let i=0;i<n-1;i++){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}
+ geo.setAttribute('position',new T.BufferAttribute(pos,3));geo.setIndex(idx);const m=new T.Mesh(geo,new T.MeshBasicMaterial({color:c,side:T.DoubleSide}));m.frustumCulled=false;g.add(m);RIB.push({m,pos,n,side,len,mode,ph:Math.random()*6})}
+function updRib(r,t){for(let i=0;i<r.n;i++){const s=i/(r.n-1);let x,y,z;
+  if(r.mode){x=Math.sin(s*5+t*2+r.ph)*.35*s;y=-s*r.len;z=Math.cos(s*4+t*1.6+r.ph)*.25*s}
+  else{const ang=r.side*(1.1+s*4.6)+t*1.4+r.ph,R=.3+s*r.len;x=Math.cos(ang)*R;z=Math.sin(ang)*R;y=1.95-s*1.75+Math.sin(s*7+t*3+r.ph)*.18}
+  r.pos.set([x,y+.07,z,x,y-.07,z],i*6)}r.m.geometry.attributes.position.needsUpdate=true}
+function pipa(p,pos,rot,s){const g=new T.Group();g.position.set(...pos);g.rotation.set(...rot);g.scale.setScalar(s||1);p.add(g);
+ ell(g,0x9a5a2a,[.24,.34,.07],[0,0,0]);ell(g,0xd8b070,[.08,.06,.02],[0,-.1,.06]);stick(g,[0,.28,0],[0,.82,0],.045,0x6a3a1a);stick(g,[0,.82,0],[0,.98,-.1],.045,0x6a3a1a);
+ [-.06,.06].forEach(dx=>stick(g,[0,.9,-.05],[dx*2,.9,-.05],.015,0xd8b070));return g}
+const dancers=[];
+[[-2.6,true],[2.6,false]].forEach(([x,pp],i)=>{const g=new T.Group();g.position.set(x,1.4,-22);g.scale.setScalar(1.7);S.add(g);
+ const sk=new T.Mesh(new T.ConeGeometry(.55,1.3,18,1,true),mc(0x3f9a7a));sk.position.y=.65;g.add(sk);
+ const bd=new T.Mesh(new T.CylinderGeometry(.24,.5,.2,18),mc(0xd0402a));bd.position.y=.25;g.add(bd);
+ stick(g,[.12,.3,.05],[.15,.02,.12],.06,SK);stick(g,[-.12,.45,0],[-.25,.62,-.35],.06,SK);
+ human(g,0,1.2,0,1,false);
+ if(pp){stick(g,[.2,1.75,0],[.38,2.15,-.2],.05,SK);stick(g,[.38,2.15,-.2],[.15,2.35,-.35],.045,SK);pipa(g,[0,1.85,-.38],[.25,0,2.6],1.1)}
+ else{stick(g,[.2,1.75,0],[.5,2.3,.05],.05,SK);stick(g,[.5,2.3,.05],[.42,2.75,.1],.045,SK);stick(g,[-.2,1.75,0],[-.55,2.1,.1],.05,SK);stick(g,[-.55,2.1,.1],[-.75,2.4,.15],.045,SK)}
+ ribbon(g,i?0xe0503a:0xd0402a,1,1.2,0);ribbon(g,i?0x3fa07a:0x2f6fb8,-1,1.1,0);
+ g.userData.ph=i*Math.PI;tagAll(g,'dance');dancers.push(g)});
+function instrument(name,p){const g=new T.Group();p.add(g);
+ if(name=='琵琶')pipa(g,[.05,.78,.3],[0,0,-.6],.9);
+ else if(name=='阮咸'){const b=new T.Mesh(new T.CylinderGeometry(.26,.26,.07,20),mc(0x9a5a2a));b.rotation.x=Math.PI/2;b.position.set(0,.68,.32);g.add(b);stick(g,[0,.9,.32],[-.3,1.5,.32],.04,0x6a3a1a)}
+ else if(name=='箜篌'){stick(g,[-.35,.35,.35],[-.35,1.4,.35],.05,0x8a4a1a);const arc=new T.Mesh(new T.TorusGeometry(.55,.04,6,16,Math.PI*.55),mc(0x8a4a1a));arc.position.set(-.35,.85,.35);arc.rotation.y=Math.PI/2;g.add(arc);
+  for(let i=0;i<7;i++)stick(g,[-.35,1.3-i*.12,.35+i*.06],[-.35,.4,.35+i*.07],.008,0xf0e0b0)}
+ else if(name=='橫笛')stick(g,[-.4,1.02,.22],[.35,1.05,.22],.03,0x6a3a1a);
+ else if(name=='腰鼓'){[-1,1].forEach(sx=>{const c=new T.Mesh(new T.CylinderGeometry(.2,.08,.36,14),mc(0xc0402a));c.rotation.z=sx*Math.PI/2;c.position.set(sx*.18,.62,.3);g.add(c)})}
+ else if(name=='鈸'){[-1,1].forEach(sx=>{const c=new T.Mesh(new T.CylinderGeometry(.2,.2,.03,18),GOLD);c.rotation.z=Math.PI/2;c.position.set(sx*.25,.82,.3);g.add(c)})}
+ else if(name=='笙'){ell(g,0x6a3a1a,[.13,.12,.13],[0,.82,.3]);for(let i=0;i<9;i++){const a=i/9*Math.PI*2;stick(g,[Math.cos(a)*.08,.86,.3+Math.sin(a)*.08],[Math.cos(a)*.08,1.15+Math.sin(i*1.7)*.12+.15,.3+Math.sin(a)*.08],.018,0xb88a3a)}}
+ return g}
+const players=[];[['琵琶','箜篌','橫笛','排簫'],['腰鼓','鈸','笙','阮咸']].forEach((L,si)=>{const sx=si?1:-1;L.forEach((nm,i)=>{const g=new T.Group();g.position.set(sx*(11.3+(i%2)*4.2),1.4,-24.5+Math.floor(i/2)*5);S.add(g);g.lookAt(0,1.4,-22);g.scale.setScalar(1.5);
+ const cu=new T.Mesh(new T.CylinderGeometry(.6,.65,.2,16),mc(0xd0402a));cu.position.y=.1;g.add(cu);ell(g,[0x2f6fb8,0x3f9a7a,0x9a4a2a,0xd0402a][i],[.55,.18,.36],[0,.28,.1]);
+ human(g,0,.35,0,1,nm=='排簫');instrument(nm,g);g.userData.ph=Math.random()*6;tagAll(g,'dance');players.push(g)})});
+const floaters=[];[['琵琶',-18,22,-30],['笙',18,23,-30],['腰鼓',-26,28,-46],['箜篌',26,27,-46],['排簫',-15,32,-66],['鈸',15,31,-66]].forEach(([nm,x,y,z],i)=>{
+ const g=new T.Group();g.position.set(x,y,z);g.scale.setScalar(2.6);S.add(g);const ins=instrument(nm=='排簫'?'笙':nm,g);ins.position.y=-.8;
+ if(nm=='排簫'){g.remove(ins);for(let k=0;k<8;k++)stick(g,[-.2+k*.06,0,0],[-.2+k*.06,.45-k*.035,0],.025,0x6a3a1a)}
+ ribbon(g,[0xd0402a,0x3fa07a,0x2f6fb8][i%3],1,1.6,1);ribbon(g,[0xf0c060,0xe0503a,0x3fa07a][i%3],-1,1.3,1);
+ const gl=new T.Sprite(new T.SpriteMaterial({map:glowT,color:0xfff0c0,transparent:true,opacity:.5,depthWrite:false,blending:T.AdditiveBlending,fog:false}));gl.scale.set(1.6,1.6,1);g.add(gl);
+ g.userData={y0:y,ph:i*1.1};tagAll(g,'dance');floaters.push(g)});
+if(kids[0]){const p=kids[0].parent.position;H.children.v=[p.x,1.6,p.z,.3,.3,9]}{const l=lotus.find(l=>l.userData.gl)||lotus[0];H.lotus.v=[l.position.x,1,l.position.z,.5,.42,12]}
 // 曼陀羅華
 const FN=520,fp=new Float32Array(FN*3),fc=new Float32Array(FN*3),fcs=[[1,1,1],[1,.75,.85],[1,.9,.55],[.8,.88,1]];
 for(let i=0;i<FN;i++){fp[i*3]=(Math.random()-.5)*90;fp[i*3+1]=Math.random()*40;fp[i*3+2]=(Math.random()-.5)*90;const c=fcs[i%4];fc.set(c,i*3)}
@@ -399,10 +506,10 @@ const fG=new T.BufferGeometry();fG.setAttribute('position',new T.BufferAttribute
 S.add(new T.Points(fG,new T.PointsMaterial({size:.7,map:petalT,vertexColors:true,transparent:true,alphaTest:.1,depthWrite:false})));
 // 念佛升起的光
 const rise=[];function spawnLight(){const s=new T.Sprite(new T.SpriteMaterial({map:glowT,color:LC[Math.floor(Math.random()*4)],transparent:true,blending:T.AdditiveBlending,depthWrite:false,fog:false}));
- s.position.set((Math.random()-.5)*PW*.8,1,(Math.random()-.5)*PD*.8);s.scale.set(2,2,1);s.userData.t=0;S.add(s);rise.push(s)}
+ let px,pz,k=0;do{px=(Math.random()-.5)*40;pz=-14+Math.random()*30}while(!inPoly(px,pz,POND)&&k++<50);s.position.set(px,1,pz);s.scale.set(2,2,1);s.userData.t=0;S.add(s);rise.push(s)}
 
 // ---------- 視角 ----------
-const O={x:0,y:14,z:-60,yaw:0,pitch:.13,dist:100};let fly=null,idle=0;
+const O={x:0,y:8,z:-30,yaw:0,pitch:.34,dist:92};let fly=null,idle=0;
 function place(){const cp=Math.cos(O.pitch);cam.position.set(O.x+O.dist*cp*Math.sin(O.yaw),O.y+O.dist*Math.sin(O.pitch),O.z+O.dist*cp*Math.cos(O.yaw));cam.lookAt(O.x,O.y,O.z)}
 function flyTo(v){const [x,y,z,yaw,pitch,dist]=v;let dy=yaw-O.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));fly={a:{...O},b:{x,y,z,yaw:O.yaw+dy,pitch,dist},t:0}}
 const ptr=new Map();let down=null,pinch=0;
@@ -451,14 +558,22 @@ function loop(){requestAnimationFrame(loop);const dt=Math.min(.05,clock.getDelta
  else if(ptr.size==0){idle+=dt;if(idle>6&&!reduce)O.yaw+=dt*.04}
  place();
  vo+=((cardEl.classList.contains('off')?0:.2)-vo)*Math.min(1,dt*4);cam.setViewOffset(innerWidth,innerHeight,0,innerHeight*vo,innerWidth,innerHeight);
- lotus.forEach(g=>{g.position.y=.62+Math.sin(t*.8+g.userData.ph)*.05;g.userData.gl.material.opacity=.32+Math.sin(t*1.3+g.userData.ph)*.12});
+ lotus.forEach(g=>{const u=g.userData;g.position.y=u.y0+Math.sin(t*.8+u.ph)*.05;if(u.gl)u.gl.material.opacity=.28+Math.sin(t*1.3+u.ph)*.1});
+ kids.forEach(c=>{const u=c.userData;c.rotation.y=Math.sin(t*.6+u.ph)*.5*mv;if(!u.pose)c.rotation.x=.25+Math.sin(t*1.2+u.ph)*.12*mv});
+ waterT.offset.set(t*.012*mv,t*.007*mv);
+ jewels.forEach(j=>{j.position.y=1+Math.sin(t*1.1+j.userData.ph)*.15;j.material.opacity=.7+Math.sin(t*2+j.userData.ph)*.3});
+ ducks.forEach(d=>{const u=d.userData,a=u.ph+t*u.sp*mv;d.position.set(u.cx+Math.cos(a)*u.r,.6,u.cz+Math.sin(a)*u.r);d.rotation.y=-a-(u.sp>0?0:Math.PI)});
+ dancers.forEach(g=>{g.rotation.y=g.userData.ph+Math.sin(t*.7)*1.1*mv+t*.4*mv;g.position.y=1.4+Math.abs(Math.sin(t*1.4+g.userData.ph))*.12*mv});
+ players.forEach(g=>{g.rotation.z=Math.sin(t*1.3+g.userData.ph)*.04*mv});
+ floaters.forEach(g=>{const u=g.userData;g.position.y=u.y0+Math.sin(t*.6+u.ph)*1.2*mv;g.rotation.y=Math.sin(t*.3+u.ph)*.6});
+ RIB.forEach(r=>updRib(r,t*mv));
  birds.forEach(b=>{const u=b.userData;if(u.perch){const f=-.25+Math.sin(t*.9+u.ph)*.35*mv;u.wl.rotation.set(0,-.35,f);u.wr.rotation.set(0,.35,-f);return}
-  const a=u.ph+t*u.sp*mv,x=Math.cos(a)*u.r,z=Math.sin(a)*u.r,y=u.h+Math.sin(t*.7+u.ph)*1.2;
+  const a=u.ph+t*u.sp*mv,x=Math.cos(a)*u.r,z=Math.sin(a)*u.r-20,y=u.h+Math.sin(t*.7+u.ph)*1.2;
   b.position.set(x,y,z);b.lookAt(x-Math.sin(a)*Math.sign(u.sp),y,z+Math.cos(a)*Math.sign(u.sp));const f=Math.sin(t*6*mv+u.ph)*.55;u.wl.rotation.z=f;u.wr.rotation.z=-f});
  for(let i=0;i<FN;i++){let y=fp[i*3+1]-dt*(.9+(i%5)*.15)*mv;fp[i*3]+=Math.sin(t+i)*dt*.3*mv;if(y<.1)y=38+Math.random()*4;fp[i*3+1]=y}fG.attributes.position.needsUpdate=true;
  beadM.size=.8+Math.sin(t*2)*.2;net.material.opacity=.55+Math.sin(t*1.5)*.2;
- rings.forEach((r,i)=>{r.rotation.z=t*.05*(i%2?1:-1);r.scale.setScalar(1+Math.sin(t*.6+i)*.03)});halo.material.opacity=.85+Math.sin(t*.5)*.1;
- water.material.emissiveIntensity=.15+Math.sin(t)*.05;
+ rings.forEach((r,i)=>{r.rotation.z=t*.05*(i%2?1:-1);r.scale.setScalar(1+Math.sin(t*.6+i)*.03)});halo.material.opacity=.62+Math.sin(t*.5)*.08;
+ water.material.emissiveIntensity=.12+Math.sin(t)*.04;
  skin.emissiveIntensity=.5+Math.sin(t*.8)*.1;hRing.scale.setScalar(1+Math.sin(t*1.2)*.04);mand.material.opacity=.65+Math.sin(t*.6)*.1;
  assembly.forEach(f=>{f.position.y+=Math.sin(t*.9+f.userData.ph)*.004*mv});
  if(preach){pAcc+=dt;if(pAcc>2.4){pAcc=0;emitWord()}}
