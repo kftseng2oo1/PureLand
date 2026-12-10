@@ -1,0 +1,16 @@
+{
+  "name": "極樂國土",
+  "short_name": "極樂國土",
+  "description": "依《佛說阿彌陀經》描繪的西方極樂世界 3D 場景，附經文與念佛計數",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#14275a",
+  "theme_color": "#14275a",
+  "lang": "zh-Hant",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>極樂國土</title>
+<meta name="claude:search" content="依《佛說阿彌陀經》經文描繪的西方極樂世界 3D 互動場景。可拖曳旋轉、縮放，點選七寶池、蓮花、七重行樹與羅網、欄楯、樓閣、眾鳥、天雨曼陀羅華與無量光，閱讀對應經文與白話說明。附有天樂音效、經文全段閱讀與念佛計數器。淨土、佛教、念佛、阿彌陀佛。">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#14275a">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="極樂國土">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 莊嚴、安靜、溫柔；少字多光
+   IDEA: 一幅會動的淨土變相圖——經文即圖說
+   PICTURE: 全螢幕 3D 國土：金地、七寶池、四色蓮、七重行樹、西方光柱
+   COLOUR and TYPE: 琉璃藍為底、黃金為主、蓮花四色作點綴；Noto Serif TC
+   LAYOUT: 場景滿版，上方題名，下方景點條與三個分頁，經文以底部抽屜呈現 */
+:root{color-scheme:dark;--lapis:#14275a;--deep:rgba(12,22,52,.82);--gold:#f3cf7a;--gold2:#ffe7b0;--ink:#fbf4e2;--mute:#c9c3d8}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--lapis);color:var(--ink);font:16px/1.6 "Noto Serif TC","Songti TC","PMingLiU",serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#3a4f9a,#14275a 70%);color:var(--gold2);font-size:20px;letter-spacing:.2em;z-index:20;transition:opacity 1s}
+#load small{display:block;text-align:center;font-size:14px;color:var(--mute);letter-spacing:.05em;margin-top:8px}
+.top{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:calc(env(safe-area-inset-top) + 12px) max(16px,env(safe-area-inset-right)) 24px max(16px,env(safe-area-inset-left));background:linear-gradient(rgba(12,22,52,.55),transparent);pointer-events:none;z-index:5}
+.top h1{margin:0;font-size:32px;line-height:1.05;color:var(--gold2);letter-spacing:.12em;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.top p{margin:4px 0 0;font-size:14px;color:var(--ink);text-shadow:0 1px 6px rgba(0,0,0,.6)}
+#shi{color:var(--gold)}
+.top button{pointer-events:auto;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid rgba(243,207,122,.6);background:var(--deep);font-size:15px}
+.top button[aria-pressed=true]{background:var(--gold);color:#3a2a06;border-color:var(--gold)}
+</style>
+<div id="load"><div>極樂國土<small>正在莊嚴國土…</small></div></div>
+<canvas id="c" aria-label="西方極樂世界 3D 場景，可拖曳旋轉、雙指縮放、點選景物"></canvas>
+<header class="top">
+  <div><h1>極樂國土</h1><p>依《佛說阿彌陀經》 · 現在<span id="shi">晨朝</span> · 天雨曼陀羅華</p></div>
+  <button id="mus" aria-pressed="false">天樂 ♪</button>
+</header>
+
+<style>
+#card{position:fixed;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:calc(env(safe-area-inset-bottom) + 124px);max-width:560px;margin:0 auto;background:var(--deep);border:1px solid rgba(243,207,122,.45);border-radius:18px;padding:18px 20px 14px;z-index:6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);max-height:52vh;overflow:auto;transition:opacity .35s,transform .35s}
+#card.off{opacity:0;transform:translateY(16px);pointer-events:none}
+#card h2{margin:0 0 8px;font-size:22px;color:var(--gold2);letter-spacing:.08em}
+#card blockquote{margin:0 0 10px;font-size:17px;line-height:1.85;color:var(--gold)}
+#card p{margin:0 0 12px;font-size:15px;color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid rgba(243,207,122,.55);background:transparent;font-size:15px}
+.btn.solid{background:var(--gold);color:#3a2a06;border-color:var(--gold)}
+#chips{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 64px);display:flex;gap:8px;overflow-x:auto;padding:6px max(12px,env(safe-area-inset-left));z-index:5;scrollbar-width:none;scroll-snap-type:x proximity}
+#chips::-webkit-scrollbar{display:none}
+#chips button{flex:none;scroll-snap-align:start;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid rgba(243,207,122,.4);background:rgba(12,22,52,.7);font-size:15px;white-space:nowrap}
+#chips button.on{background:var(--gold);color:#3a2a06}
+#tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:rgba(10,18,44,.92);border-top:1px solid rgba(243,207,122,.3);padding-bottom:env(safe-area-inset-bottom);z-index:7}
+#tabs button{min-height:58px;background:none;border:0;font-size:17px;letter-spacing:.2em;color:var(--mute)}
+#tabs button.on{color:var(--gold2)}
+</style>
+<div id="card" class="off" role="dialog" aria-live="polite">
+  <h2 id="cT"></h2><blockquote id="cS"></blockquote><p id="cP"></p>
+  <div class="row"><button class="btn solid" id="cRead">朗讀經文</button><button class="btn" id="cClose">關閉</button></div>
+</div>
+<nav id="chips" aria-label="國土景物"></nav>
+<nav id="tabs"><button data-t="tour" class="on">遊覽</button><button data-t="sutra">經文</button><button data-t="nf">念佛</button></nav>
+
+<style>
+.sheet{visibility:hidden;position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 58px);max-height:76vh;overflow:auto;background:rgba(10,18,44,.95);border-top:1px solid rgba(243,207,122,.4);border-radius:20px 20px 0 0;padding:22px max(20px,env(safe-area-inset-left)) 28px;z-index:8;transform:translateY(105%);transition:transform .4s,visibility .4s;-webkit-overflow-scrolling:touch}
+.sheet.open{transform:none;visibility:visible}
+.sheet .in{max-width:640px;margin:0 auto}
+.sheet h2{margin:0 0 4px;font-size:26px;color:var(--gold2);letter-spacing:.1em}
+.sheet .sub{margin:0 0 18px;font-size:14px;color:var(--mute)}
+.sec{margin:0 0 22px}
+.sec h3{margin:0 0 6px;font-size:17px;color:var(--gold);letter-spacing:.1em}
+.sec p{margin:0;font-size:17px;line-height:1.95}
+.sec .go{margin-top:8px;min-height:44px}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+#nfBtn{display:block;width:min(280px,80vw);aspect-ratio:1;margin:8px auto 16px;border-radius:50%;border:2px solid var(--gold);background:radial-gradient(circle at 50% 38%,#fff3c8,#f3cf7a 45%,#b8862a);color:#3a2306;font-size:30px;font-weight:700;letter-spacing:.12em;line-height:1.35;box-shadow:0 0 40px rgba(243,207,122,.45);transition:transform .12s}
+#nfBtn:active{transform:scale(.96)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center;margin-bottom:16px}
+.stats b{display:block;font-size:28px;color:var(--gold2);font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:var(--mute)}
+.bar{height:8px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden;margin:4px 0 4px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .2s}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:12px 0 18px;text-align:center;font-size:13px;color:var(--mute)}
+.days div{padding:8px 0;border-radius:10px;border:1px solid rgba(243,207,122,.3)}
+.days div.ok{background:var(--gold);color:#3a2306;border-color:var(--gold)}
+.verse{text-align:center;font-size:18px;line-height:2;color:var(--gold)}
+.tog{display:flex;align-items:center;gap:8px;font-size:15px;min-height:44px}
+.tog input{width:22px;height:22px;accent-color:#f3cf7a}
+</style>
+<section class="sheet" id="sutra" aria-label="經文"><div class="in">
+  <h2>佛說阿彌陀經</h2><p class="sub">姚秦三藏法師鳩摩羅什 譯 · 依正報莊嚴段落</p>
+  <div id="sutraBody"></div>
+  <p class="note">場景為依經文意象所作的示意，以光明代表阿彌陀佛，不作佛像造像。六方諸佛讚歎段及流通分從略。</p>
+</div></section>
+<section class="sheet" id="nf" aria-label="念佛"><div class="in">
+  <h2>執持名號</h2><p class="sub">若一日、若二日……若七日，一心不亂</p>
+  <button id="nfBtn">南無<br>阿彌陀佛</button>
+  <div class="stats"><div><b id="sToday">0</b><span>今日</span></div><div><b id="sMala">0</b><span>今日圈數（108）</span></div><div><b id="sTotal">0</b><span>累計</span></div></div>
+  <div class="bar"><i id="sBar"></i></div>
+  <div class="days" id="sDays"></div>
+  <label class="tog"><input type="checkbox" id="qing" checked> 每聲敲引磬</label>
+  <p class="verse">願生西方淨土中　九品蓮花為父母<br>花開見佛悟無生　不退菩薩為伴侶</p>
+  <div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="nfReset">今日歸零</button></div>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+// ---------- 經文與景點 ----------
+const H={
+ pond:{n:'七寶池',s:'極樂國土有七寶池，八功德水充滿其中，池底純以金沙布地。四邊階道，金、銀、琉璃、玻璃合成。',p:'寶池由七寶所成，池水具八種功德：澄淨、清冷、甘美、輕軟、潤澤、安和、除饑渴、長養諸根。池底鋪滿金沙，四面台階以四寶合成。',v:[0,.5,0,.35,.62,24]},
+ lotus:{n:'四色蓮花',s:'池中蓮花，大如車輪，青色青光，黃色黃光，赤色赤光，白色白光，微妙香潔。',p:'蓮花大如車輪，每一種顏色都放出同色光明，清香而潔淨。',v:[2,1,1,.5,.42,11]},
+ pav:{n:'寶池樓閣',s:'上有樓閣，亦以金、銀、琉璃、玻璃、硨磲、赤珠、瑪瑙而嚴飾之。',p:'池上的樓閣同樣以七寶莊嚴：金、銀、琉璃、玻璃、硨磲、赤珠、瑪瑙。',v:[0,5,-15,.55,.28,24]},
+ trees:{n:'七重行樹・羅網',s:'彼佛國土，微風吹動，諸寶行樹及寶羅網，出微妙音，譬如百千種樂同時俱作。',p:'一行行寶樹之間懸著寶網，微風吹過便發出妙音，像百千種樂器同時合奏；聽到的人，自然生起念佛、念法、念僧之心。',v:[0,4,-35,0,.22,16]},
+ rail:{n:'七重欄楯',s:'極樂國土，七重欄楯，七重羅網，七重行樹，皆是四寶周匝圍繞，是故彼國名為極樂。',p:'七層欄杆、七層寶網、七層行樹，都以金、銀、琉璃、玻璃四寶製成，層層環繞整個國土。',v:[21,1.2,21,.79,.35,12]},
+ birds:{n:'種種奇妙雜色之鳥',s:'彼國常有種種奇妙雜色之鳥：白鶴、孔雀、鸚鵡、舍利、迦陵頻伽、共命之鳥。是諸眾鳥，晝夜六時出和雅音。',p:'鳥聲演說五根、五力、七菩提分、八聖道分。彼土沒有三惡道，這些鳥都是阿彌陀佛為使法音宣流而變化所作。',v:[0,9,0,.2,.22,28]},
+ flower:{n:'天雨曼陀羅華',s:'彼佛國土，常作天樂，黃金為地，晝夜六時，天雨曼陀羅華。',p:'天樂常鳴，晝夜六時天降曼陀羅華。眾生每天清晨以衣祴盛花，供養他方十萬億佛，到用餐時便回到本國，飯食經行。',v:[0,10,4,-.3,.08,18]},
+ light:{n:'無量光・無量壽',s:'彼佛光明無量，照十方國無所障礙，是故號為阿彌陀。',p:'「阿彌陀」意為無量光、無量壽。佛的光明遍照十方，毫無障礙；佛與國中人民的壽命，無量無邊阿僧祇劫。成佛至今已經十劫。',v:[0,30,-80,0,.12,80]},
+ ground:{n:'黃金為地',s:'其國眾生，無有眾苦，但受諸樂，故名極樂。',p:'國土大地純以黃金鋪成。生在此土的眾生沒有種種苦，只受諸樂，所以名為「極樂」。',v:[0,0,12,-.4,.9,16]}
+};
+const SUTRA=[
+ ['緣起','如是我聞：一時，佛在舍衛國祇樹給孤獨園，與大比丘僧千二百五十人俱，皆是大阿羅漢，眾所知識。'],
+ ['極樂之名','爾時，佛告長老舍利弗：「從是西方，過十萬億佛土，有世界名曰極樂。其土有佛，號阿彌陀，今現在說法。舍利弗！彼土何故名為極樂？其國眾生，無有眾苦，但受諸樂，故名極樂。」','ground'],
+ ['七重莊嚴','又舍利弗！極樂國土，七重欄楯，七重羅網，七重行樹，皆是四寶周匝圍繞，是故彼國名為極樂。','rail'],
+ ['七寶池・蓮花','又舍利弗！極樂國土有七寶池，八功德水充滿其中，池底純以金沙布地。四邊階道，金、銀、琉璃、玻璃合成。上有樓閣，亦以金、銀、琉璃、玻璃、硨磲、赤珠、瑪瑙而嚴飾之。池中蓮花，大如車輪，青色青光，黃色黃光，赤色赤光，白色白光，微妙香潔。舍利弗！極樂國土成就如是功德莊嚴。','pond'],
+ ['天樂・雨華','又舍利弗！彼佛國土，常作天樂，黃金為地，晝夜六時，天雨曼陀羅華。其國眾生，常以清旦，各以衣祴，盛眾妙華，供養他方十萬億佛，即以食時，還到本國，飯食經行。舍利弗！極樂國土成就如是功德莊嚴。','flower'],
+ ['眾鳥說法','復次舍利弗！彼國常有種種奇妙雜色之鳥：白鶴、孔雀、鸚鵡、舍利、迦陵頻伽、共命之鳥。是諸眾鳥，晝夜六時出和雅音，其音演暢五根、五力、七菩提分、八聖道分，如是等法。其土眾生聞是音已，皆悉念佛、念法、念僧。舍利弗！汝勿謂此鳥實是罪報所生。所以者何？彼佛國土無三惡趣。舍利弗！其佛國土尚無惡道之名，何況有實？是諸眾鳥，皆是阿彌陀佛欲令法音宣流，變化所作。','birds'],
+ ['風樹妙音','舍利弗！彼佛國土，微風吹動，諸寶行樹及寶羅網，出微妙音，譬如百千種樂同時俱作。聞是音者，皆自然生念佛、念法、念僧之心。舍利弗！其佛國土成就如是功德莊嚴。','trees'],
+ ['名號之義','舍利弗！於汝意云何？彼佛何故號阿彌陀？舍利弗！彼佛光明無量，照十方國無所障礙，是故號為阿彌陀。又舍利弗！彼佛壽命及其人民，無量無邊阿僧祇劫，故名阿彌陀。舍利弗！阿彌陀佛成佛已來，於今十劫。又舍利弗！彼佛有無量無邊聲聞弟子，皆阿羅漢，非是算數之所能知；諸菩薩眾，亦復如是。舍利弗！彼佛國土成就如是功德莊嚴。','light'],
+ ['聖眾・發願','又舍利弗！極樂國土眾生生者，皆是阿鞞跋致，其中多有一生補處，其數甚多，非是算數所能知之，但可以無量無邊阿僧祇說。舍利弗！眾生聞者，應當發願，願生彼國。所以者何？得與如是諸上善人俱會一處。舍利弗！不可以少善根福德因緣得生彼國。'],
+ ['執持名號','舍利弗！若有善男子、善女人，聞說阿彌陀佛，執持名號，若一日、若二日、若三日、若四日、若五日、若六日、若七日，一心不亂，其人臨命終時，阿彌陀佛與諸聖眾現在其前。是人終時，心不顛倒，即得往生阿彌陀佛極樂國土。舍利弗！我見是利，故說此言。若有眾生聞是說者，應當發願，生彼國土。']
+];
+const $=id=>document.getElementById(id);
+$('sutraBody').innerHTML=SUTRA.map(([h,t,k])=>`<div class="sec"><h3>${h}</h3><p>${t}</p>${k?`<button class="btn go" data-k="${k}">到景中看看</button>`:''}</div>`).join('');
+const CH=['pond','lotus','pav','trees','rail','birds','flower','light','ground'];
+$('chips').innerHTML=CH.map(k=>`<button data-k="${k}">${H[k].n}</button>`).join('');
+
+// 晝夜六時
+function shi(){const h=new Date().getHours();return h>=6&&h<10?'晨朝':h>=10&&h<14?'日中':h>=14&&h<18?'日沒':h>=18&&h<22?'初夜':(h>=22||h<2)?'中夜':'後夜'}
+$('shi').textContent=shi();setInterval(()=>$('shi').textContent=shi(),60000);
+
+// ---------- 聲音 ----------
+let ac=null,out=null,music=false,mT=0;
+function audio(){
+ if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=.55;
+  const d=ac.createDelay(1),fb=ac.createGain(),wet=ac.createGain();d.delayTime.value=.37;fb.gain.value=.38;wet.gain.value=.35;
+  out.connect(ac.destination);out.connect(d);d.connect(fb);fb.connect(d);d.connect(wet);wet.connect(ac.destination);}catch(e){ac=null}}
+ if(ac&&ac.state==='suspended')ac.resume();return ac;
+}
+function bell(f,v,dur,when){if(!ac)return;const t=ac.currentTime+(when||0);
+ [[1,1],[2.76,.35],[5.4,.12]].forEach(([m,a])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*m;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur/m**.3);
+  o.connect(g);g.connect(out);o.start(t);o.stop(t+dur+.1)})}
+function chirp(){if(!ac)return;const t=ac.currentTime;for(let i=0;i<3;i++){const o=ac.createOscillator(),g=ac.createGain(),s=t+i*.12,f=2200+Math.random()*1400;
+ o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(f*1.4,s+.08);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.05,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.1);o.connect(g);g.connect(out);o.start(s);o.stop(s+.12)}}
+const PENTA=[261.6,293.7,329.6,392,440];
+function tick(){if(!music)return;const r=Math.random();
+ if(r<.18){[0,2,4].forEach((n,i)=>bell(PENTA[n]*2,.07,4,i*.09))}
+ else if(r<.3)chirp();
+ else bell(PENTA[Math.floor(Math.random()*5)]*(Math.random()<.5?2:4),.09,3.5);
+ if(r>.85)for(let i=0;i<5;i++)bell(PENTA[Math.floor(Math.random()*5)]*4,.04,2.2,i*.07);
+ mT=setTimeout(tick,500+Math.random()*1100)}
+$('mus').onclick=()=>{music=!music;$('mus').setAttribute('aria-pressed',music);if(music){audio();tick()}else clearTimeout(mT)};
+function qing(){if(audio())bell(1180,.28,4.5)}
+
+// ---------- 3D ----------
+const T=THREE,cv=$('c');
+const R=new T.WebGLRenderer({canvas:cv,antialias:true});
+R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.85;
+const S=new T.Scene(),cam=new T.PerspectiveCamera(55,1,.1,900);
+S.fog=new T.FogExp2(0xf6d48e,.0048);
+const skyMat=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:{},
+ vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:'varying vec3 p;void main(){float h=p.y;vec3 hz=vec3(1.,.86,.55),mid=vec3(.55,.6,.92),top=vec3(.12,.2,.48);vec3 c=h<.0?hz:mix(hz,mid,smoothstep(0.,.25,h));c=mix(c,top,smoothstep(.25,.9,h));float w=max(0.,-p.z);c+=vec3(1.,.85,.5)*pow(w,6.)*.35*(1.-smoothstep(.0,.6,h));gl_FragColor=vec4(c,1.);}'});
+const sky=new T.Mesh(new T.SphereGeometry(400,32,16),skyMat);S.add(sky);
+S.add(new T.HemisphereLight(0xfff6e0,0xb08030,.75));S.add(new T.AmbientLight(0xfff0d0,.15));
+const sun=new T.DirectionalLight(0xffe2a8,.9);sun.position.set(0,40,-60);S.add(sun);
+const front=new T.DirectionalLight(0xfff4dc,.85);front.position.set(20,50,60);S.add(front);
+const pl=new T.PointLight(0xffd27a,1.2,40);pl.position.set(0,4,0);S.add(pl);
+
+function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t}
+const glowT=canvasTex(64,64,(g,w)=>{const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.3,'rgba(255,255,255,.5)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64)});
+const petalT=canvasTex(64,64,g=>{g.translate(32,32);for(let i=0;i<5;i++){g.rotate(Math.PI*2/5);g.fillStyle='rgba(255,255,255,.95)';g.beginPath();g.ellipse(0,-13,7,13,0,0,Math.PI*2);g.fill()}g.fillStyle='#ffd35a';g.beginPath();g.arc(0,0,5,0,7);g.fill()});
+const goldT=canvasTex(128,128,(g)=>{g.fillStyle='#e8b94e';g.fillRect(0,0,128,128);g.strokeStyle='rgba(120,80,10,.35)';g.lineWidth=2;g.strokeRect(1,1,126,126);g.fillStyle='rgba(255,240,190,.25)';g.fillRect(8,8,52,52);g.fillRect(68,68,52,52)});
+goldT.wrapS=goldT.wrapT=T.RepeatWrapping;goldT.repeat.set(40,40);
+
+const HIT=[];function tag(o,k){o.userData.k=k;HIT.push(o);return o}
+const M=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,metalness:.35,roughness:.35},o||{}));
+const GOLD=M(0xf2c14e,{metalness:.6,roughness:.3,emissive:0x5a3a00,emissiveIntensity:.4}),SILV=M(0xe3e7ef,{metalness:.6,roughness:.25,emissive:0x303440,emissiveIntensity:.4}),LAPIS=M(0x2f5fd0,{metalness:.3,roughness:.15}),CRYS=M(0xc8f3ff,{metalness:.1,roughness:.05,transparent:true,opacity:.75});
+const FOUR=[GOLD,SILV,LAPIS,CRYS];
+const ground=new T.Mesh(new T.CircleGeometry(160,64),M(0xffffff,{map:goldT,metalness:.3,roughness:.45,emissive:0x3a2400,emissiveIntensity:.25}));ground.rotation.x=-Math.PI/2;S.add(tag(ground,'ground'));
+
+// 七寶池
+const PW=22,PD=14,pond=new T.Group();S.add(pond);
+const sevenC=[0xf2c14e,0xe3e7ef,0x2f5fd0,0xc8f3ff,0xf4efe4,0xc0272d,0x7a2f8f];
+for(let i=0;i<2*(PW+PD);i++){const side=i<PW?0:i<PW+PD?1:i<2*PW+PD?2:3,j=side==0?i:side==1?i-PW:side==2?i-PW-PD:i-2*PW-PD;
+ const b=new T.Mesh(new T.BoxGeometry(1,.8,1),M(sevenC[i%7],{metalness:.5,roughness:.2,emissive:sevenC[i%7],emissiveIntensity:.08}));
+ const x=side==0?-PW/2+j+.5:side==2?PW/2-j-.5:side==1?PW/2+.5:-PW/2-.5,z=side==0?PD/2+.5:side==2?-PD/2-.5:side==1?PD/2-j-.5:-PD/2+j+.5;
+ b.position.set(x,.4,z);pond.add(tag(b,'pond'))}
+const water=new T.Mesh(new T.PlaneGeometry(PW,PD),new T.MeshStandardMaterial({color:0x7fe3ee,metalness:.1,roughness:.05,transparent:true,opacity:.5,emissive:0x2aa6c0,emissiveIntensity:.15}));
+water.rotation.x=-Math.PI/2;water.position.y=.55;pond.add(tag(water,'pond'));
+const sand=new T.Points(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(Array.from({length:900},(_, i)=>i%3==0?(Math.random()-.5)*PW:i%3==1?.08:(Math.random()-.5)*PD),3)),new T.PointsMaterial({color:0xffe9a0,size:.12,map:glowT,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));pond.add(sand);
+[[0,PD/2+1,0],[PW/2+1,0,Math.PI/2],[0,-PD/2-1,Math.PI],[-PW/2-1,0,-Math.PI/2]].forEach(([x,z,r],si)=>{for(let s=0;s<4;s++){const st=new T.Mesh(new T.BoxGeometry(3,.2*(4-s),.7),FOUR[(s+si)%4]);
+ st.position.set(x+Math.sin(r)*s*.7,.1*(4-s),z+Math.cos(r)*s*.7);st.rotation.y=r;pond.add(tag(st,'pond'))}});
+// 蓮花
+const LC=[0x3d7bff,0xffd23f,0xff4a4a,0xfff8ea],pG=new T.SphereGeometry(1,10,8),pad=new T.CircleGeometry(1.3,20),padM=M(0x3f9a5a,{metalness:.1,roughness:.6}),lotus=[];
+for(let i=0;i<22;i++){const c=LC[i%4],g=new T.Group(),m=M(c,{metalness:.1,roughness:.35,emissive:c,emissiveIntensity:.35});
+ for(let L=0;L<2;L++)for(let p=0;p<8;p++){const pe=new T.Mesh(pG,m),a=p/8*Math.PI*2+L*.39,piv=new T.Group();pe.scale.set(.32,.08,.75);pe.position.z=.62-L*.12;piv.rotation.y=a;piv.rotation.order='YXZ';piv.rotation.x=-(.45+L*.5);piv.add(tag(pe,'lotus'));g.add(piv)}
+ const pd=new T.Mesh(pad,padM);pd.rotation.x=-Math.PI/2;pd.position.y=-.05;g.add(pd);
+ const gl=new T.Sprite(new T.SpriteMaterial({map:glowT,color:c,transparent:true,opacity:.4,blending:T.AdditiveBlending,depthWrite:false,fog:false}));gl.scale.set(3.4,3.4,1);gl.position.y=.3;g.add(gl);
+ g.position.set(-PW/2+2+(i%6)*3.6+(Math.floor(i/6)%2)*1.6,.62,-PD/2+2+Math.floor(i/6)*3.4);g.userData.ph=Math.random()*6;g.userData.gl=gl;pond.add(g);lotus.push(g)}
+// 樓閣
+const pav=new T.Group();pav.position.set(0,0,-15);S.add(pav);
+const plat=new T.Mesh(new T.BoxGeometry(12,1.2,9),M(0xf4efe4,{metalness:.2,roughness:.4}));plat.position.y=.6;pav.add(tag(plat,'pav'));
+const pill=M(0xc0272d,{metalness:.4,roughness:.3,emissive:0x400000});
+for(let i=0;i<8;i++){const a=i/8*Math.PI*2+Math.PI/8,p=new T.Mesh(new T.CylinderGeometry(.25,.25,5,10),pill);p.position.set(Math.cos(a)*4,3.7,Math.sin(a)*3.4);pav.add(tag(p,'pav'))}
+[[6.8,3,6.4,LAPIS],[5,2.6,9.3,GOLD],[3.4,2.4,11.7,LAPIS],[1.8,2.4,13.9,GOLD]].forEach(([r,h,y,mt])=>{const rf=new T.Mesh(new T.ConeGeometry(r,h,8),mt);rf.position.y=y;pav.add(tag(rf,'pav'))});
+const fin=new T.Mesh(new T.SphereGeometry(.6,16,12),M(0xfff6e0,{emissive:0xffe2a0,emissiveIntensity:.9}));fin.position.y=15.6;pav.add(tag(fin,'pav'));
+// 七重欄楯・行樹・羅網
+const gems=[0x46e0c8,0xff7aa8,0x7fa8ff,0xffd65a,0xb48cff,0x8cf07a,0xffffff].map(c=>new T.Color(c));
+const crownG=new T.IcosahedronGeometry(1.5,0),trunkG=new T.CylinderGeometry(.18,.28,3.4,6),postG=new T.BoxGeometry(.25,1.5,.25);
+const crownM=new T.MeshStandardMaterial({metalness:.2,roughness:.2,emissive:0x333333}),beadPos=[],beadCol=[],netPos=[];
+const dummy=new T.Object3D();
+for(let L=0;L<7;L++){const rr=30+L*5.5,mat=FOUR[L%4];
+ [.65,1.3].forEach(h=>{const t=new T.Mesh(new T.TorusGeometry(rr,.08,6,160),mat);t.rotation.x=Math.PI/2;t.position.y=h;S.add(tag(t,'rail'))});
+ const np=Math.floor(rr*Math.PI*2/2.4),posts=new T.InstancedMesh(postG,mat,np);
+ for(let i=0;i<np;i++){const a=i/np*Math.PI*2;dummy.position.set(Math.cos(a)*rr,.75,Math.sin(a)*rr);dummy.rotation.set(0,-a,0);dummy.updateMatrix();posts.setMatrixAt(i,dummy.matrix)}S.add(tag(posts,'rail'));
+ const tr=rr+2.6,nt=Math.floor(tr*Math.PI*2/3.4),trunks=new T.InstancedMesh(trunkG,GOLD,nt),crowns=new T.InstancedMesh(crownG,crownM,nt);
+ for(let i=0;i<nt;i++){const a=(i+L*.5)/nt*Math.PI*2,x=Math.cos(a)*tr,z=Math.sin(a)*tr;
+  dummy.position.set(x,1.7,z);dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);dummy.updateMatrix();trunks.setMatrixAt(i,dummy.matrix);
+  dummy.position.set(x,4.3,z);dummy.rotation.set(Math.random(),Math.random()*3,0);dummy.scale.set(1,1.25,1);dummy.updateMatrix();crowns.setMatrixAt(i,dummy.matrix);crowns.setColorAt(i,gems[(i+L)%7]);
+  const a2=(i+L*.5+1)/nt*Math.PI*2,am=(a+a2)/2,x2=Math.cos(a2)*tr,z2=Math.sin(a2)*tr,xm=Math.cos(am)*tr,zm=Math.sin(am)*tr;
+  netPos.push(x,6,z,xm,5,zm,xm,5,zm,x2,6,z2);beadPos.push(xm,4.85,zm);const bc=gems[(i*3+L)%7];beadCol.push(bc.r,bc.g,bc.b)}
+ S.add(tag(trunks,'trees'));S.add(tag(crowns,'trees'))}
+const net=new T.LineSegments(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(netPos,3)),new T.LineBasicMaterial({color:0xffe08a,transparent:true,opacity:.7}));S.add(net);
+const beadG=new T.BufferGeometry();beadG.setAttribute('position',new T.Float32BufferAttribute(beadPos,3));beadG.setAttribute('color',new T.Float32BufferAttribute(beadCol,3));
+const beadM=new T.PointsMaterial({size:.9,map:glowT,vertexColors:true,transparent:true,depthWrite:false,blending:T.AdditiveBlending});S.add(new T.Points(beadG,beadM));
+// 無量光
+const lightG=new T.Group();lightG.position.set(0,0,-80);S.add(lightG);
+const add=(c,o)=>new T.MeshBasicMaterial(Object.assign({color:c,transparent:true,blending:T.AdditiveBlending,depthWrite:false,fog:false,side:T.DoubleSide},o));
+const pillar=new T.Mesh(new T.CylinderGeometry(4,7,140,32,1,true),add(0xffe6a8,{opacity:.28}));pillar.position.y=70;lightG.add(pillar);
+const halo=new T.Sprite(new T.SpriteMaterial({map:glowT,color:0xfff0c0,transparent:true,opacity:.95,blending:T.AdditiveBlending,depthWrite:false,fog:false}));halo.scale.set(70,70,1);halo.position.y=32;lightG.add(halo);
+const rings=[];for(let i=0;i<4;i++){const r=new T.Mesh(new T.RingGeometry(10+i*7,10.6+i*7,96),add([0xffe28a,0x9fd0ff,0xffb0b0,0xffffff][i],{opacity:.5}));r.position.y=32;lightG.add(r);rings.push(r)}
+for(let i=0;i<24;i++){const ray=new T.Mesh(new T.PlaneGeometry(1.2,120),add(0xfff2c8,{opacity:.08}));ray.position.y=32;ray.rotation.z=i/24*Math.PI*2;ray.translateY(60);lightG.add(ray)}
+const lHit=new T.Mesh(new T.SphereGeometry(30,8,8),new T.MeshBasicMaterial({visible:false}));lHit.position.y=32;lightG.add(tag(lHit,'light'));
+// 眾鳥
+const BC=[0xffffff,0x1fa39a,0x3fbf4a,0xc9a46a,0xff9ec4,0xffcf5a],wingG=new T.BufferGeometry();
+wingG.setAttribute('position',new T.Float32BufferAttribute([0,0,-.4,0,0,.4,1.6,0,.1],3));wingG.computeVertexNormals();
+const birds=[];
+for(let i=0;i<18;i++){const c=BC[i%6],m=M(c,{metalness:.2,roughness:.5,side:T.DoubleSide,emissive:c,emissiveIntensity:i%6==4?.5:.12}),b=new T.Group();
+ const body=new T.Mesh(new T.SphereGeometry(.35,10,8),m);body.scale.set(.8,.7,1.7);b.add(body);
+ const hd=new T.Mesh(new T.SphereGeometry(.22,8,6),m);hd.position.set(0,.18,.6);b.add(hd);
+ if(i%6==5){const h2=hd.clone();h2.position.x=.2;hd.position.x=-.2;b.add(h2)}
+ const wl=new T.Mesh(wingG,m),wr=new T.Mesh(wingG,m);wr.scale.x=-1;b.add(wl,wr);
+ const hb=new T.Mesh(new T.SphereGeometry(1.6,6,6),new T.MeshBasicMaterial({visible:false}));b.add(tag(hb,'birds'));
+ b.scale.setScalar(i%6==1?1.5:1.2);b.userData={wl,wr,r:8+Math.random()*16,h:6+Math.random()*7,ph:Math.random()*6.28,sp:(.12+Math.random()*.1)*(i%2?1:-1)};S.add(b);birds.push(b)}
+// 曼陀羅華
+const FN=520,fp=new Float32Array(FN*3),fc=new Float32Array(FN*3),fcs=[[1,1,1],[1,.75,.85],[1,.9,.55],[.8,.88,1]];
+for(let i=0;i<FN;i++){fp[i*3]=(Math.random()-.5)*90;fp[i*3+1]=Math.random()*40;fp[i*3+2]=(Math.random()-.5)*90;const c=fcs[i%4];fc.set(c,i*3)}
+const fG=new T.BufferGeometry();fG.setAttribute('position',new T.BufferAttribute(fp,3));fG.setAttribute('color',new T.BufferAttribute(fc,3));
+S.add(new T.Points(fG,new T.PointsMaterial({size:.7,map:petalT,vertexColors:true,transparent:true,alphaTest:.1,depthWrite:false})));
+// 念佛升起的光
+const rise=[];function spawnLight(){const s=new T.Sprite(new T.SpriteMaterial({map:glowT,color:LC[Math.floor(Math.random()*4)],transparent:true,blending:T.AdditiveBlending,depthWrite:false,fog:false}));
+ s.position.set((Math.random()-.5)*PW*.8,1,(Math.random()-.5)*PD*.8);s.scale.set(2,2,1);s.userData.t=0;S.add(s);rise.push(s)}
+
+// ---------- 視角 ----------
+const O={x:0,y:2,z:-4,yaw:0,pitch:.42,dist:44};let fly=null,idle=0;
+function place(){const cp=Math.cos(O.pitch);cam.position.set(O.x+O.dist*cp*Math.sin(O.yaw),O.y+O.dist*Math.sin(O.pitch),O.z+O.dist*cp*Math.cos(O.yaw));cam.lookAt(O.x,O.y,O.z)}
+function flyTo(v){const [x,y,z,yaw,pitch,dist]=v;let dy=yaw-O.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));fly={a:{...O},b:{x,y,z,yaw:O.yaw+dy,pitch,dist},t:0}}
+const ptr=new Map();let down=null,pinch=0;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});down={x:e.clientX,y:e.clientY,t:performance.now(),m:0};idle=0;fly=null;if(ptr.size==2){const [a,b]=[...ptr.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y)}});
+cv.addEventListener('pointermove',e=>{const p=ptr.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;if(down)down.m+=Math.abs(dx)+Math.abs(dy);
+ if(ptr.size==1){O.yaw-=dx*.005;O.pitch=Math.min(1.35,Math.max(.03,O.pitch+dy*.004))}
+ else if(ptr.size==2){const [a,b]=[...ptr.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch)O.dist=Math.min(120,Math.max(6,O.dist*pinch/d));pinch=d}});
+const up=e=>{ptr.delete(e.pointerId);pinch=0;if(down&&ptr.size==0&&down.m<8&&performance.now()-down.t<400)pick(e.clientX,e.clientY);if(ptr.size==0)down=null};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{ptr.delete(e.pointerId);down=null});
+cv.addEventListener('wheel',e=>{e.preventDefault();O.dist=Math.min(120,Math.max(6,O.dist*(1+e.deltaY*.001)));idle=0},{passive:false});
+const ray=new T.Raycaster(),v2=new T.Vector2();
+function pick(x,y){v2.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCamera(v2,cam);const hit=ray.intersectObjects(HIT,false)[0];if(hit)show(hit.object.userData.k,false)}
+
+// ---------- 介面 ----------
+let cur=null;
+function show(k,go){cur=k;const h=H[k];$('cT').textContent=h.n;$('cS').textContent=h.s;$('cP').textContent=h.p;$('card').classList.remove('off');
+ document.querySelectorAll('#chips button').forEach(b=>b.classList.toggle('on',b.dataset.k==k));if(go!==false)flyTo(h.v);if(music)bell(PENTA[2]*2,.08,3)}
+$('cClose').onclick=()=>{$('card').classList.add('off');document.querySelectorAll('#chips button').forEach(b=>b.classList.remove('on'));if('speechSynthesis' in window)speechSynthesis.cancel()};
+$('cRead').onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(H[cur].s);u.lang='zh-TW';u.rate=.8;speechSynthesis.speak(u)}catch(e){}};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)};
+function tab(t){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));$('sutra').classList.toggle('open',t=='sutra');$('nf').classList.toggle('open',t=='nf')}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)};
+$('sutraBody').onclick=e=>{const b=e.target.closest('[data-k]');if(b){tab('tour');show(b.dataset.k)}};
+
+// 念佛計數
+const KEY='jile-nianfo';let st={date:'',today:0,total:0,days:[]};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function roll(){if(st.date!==today()){st.date=today();st.today=0}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function draw(){roll();$('sToday').textContent=st.today;$('sTotal').textContent=st.total;$('sMala').textContent=Math.floor(st.today/108);$('sBar').style.width=(st.today%108)/108*100+'%';
+ const last=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);last.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))}
+ $('sDays').innerHTML=last.map((d,i)=>`<div class="${st.days.includes(d)?'ok':''}">${i==6?'今日':['一','二','三','四','五','六','七'][i]+'日'}</div>`).join('')}
+$('nfBtn').onclick=()=>{roll();st.today++;st.total++;if(!st.days.includes(st.date))st.days=[...st.days,st.date].slice(-30);save();draw();spawnLight();if($('qing').checked)qing();if(navigator.vibrate)try{navigator.vibrate(8)}catch(e){}};
+$('nfReset').onclick=()=>{st.total=Math.max(0,st.total-st.today);st.today=0;save();draw()};
+draw();
+
+// ---------- 迴圈 ----------
+function resize(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const clock=new T.Clock();
+function loop(){requestAnimationFrame(loop);const dt=Math.min(.05,clock.getDelta()),t=clock.elapsedTime,mv=reduce?.2:1;
+ if(fly){fly.t=Math.min(1,fly.t+dt/1.6);const e=fly.t<.5?2*fly.t*fly.t:1-(-2*fly.t+2)**2/2;for(const k in fly.b)O[k]=fly.a[k]+(fly.b[k]-fly.a[k])*e;if(fly.t>=1)fly=null}
+ else if(ptr.size==0){idle+=dt;if(idle>6&&!reduce)O.yaw+=dt*.04}
+ place();
+ lotus.forEach(g=>{g.position.y=.62+Math.sin(t*.8+g.userData.ph)*.05;g.userData.gl.material.opacity=.32+Math.sin(t*1.3+g.userData.ph)*.12});
+ birds.forEach(b=>{const u=b.userData,a=u.ph+t*u.sp*mv,x=Math.cos(a)*u.r,z=Math.sin(a)*u.r,y=u.h+Math.sin(t*.7+u.ph)*1.2;
+  b.position.set(x,y,z);b.lookAt(x-Math.sin(a)*Math.sign(u.sp),y,z+Math.cos(a)*Math.sign(u.sp));const f=Math.sin(t*9*mv+u.ph)*.6;u.wl.rotation.z=f;u.wr.rotation.z=-f});
+ for(let i=0;i<FN;i++){let y=fp[i*3+1]-dt*(.9+(i%5)*.15)*mv;fp[i*3]+=Math.sin(t+i)*dt*.3*mv;if(y<.1)y=38+Math.random()*4;fp[i*3+1]=y}fG.attributes.position.needsUpdate=true;
+ beadM.size=.8+Math.sin(t*2)*.2;net.material.opacity=.55+Math.sin(t*1.5)*.2;
+ rings.forEach((r,i)=>{r.rotation.z=t*.05*(i%2?1:-1);r.scale.setScalar(1+Math.sin(t*.6+i)*.03)});halo.material.opacity=.85+Math.sin(t*.5)*.1;
+ water.material.emissiveIntensity=.15+Math.sin(t)*.05;
+ for(let i=rise.length-1;i>=0;i--){const s=rise[i];s.userData.t+=dt;s.position.y+=dt*4;s.material.opacity=Math.max(0,1-s.userData.t/4);if(s.userData.t>4){S.remove(s);s.material.dispose();rise.splice(i,1)}}
+ R.render(S,cam)}
+place();loop();
+setTimeout(()=>{$('load').style.opacity=0;setTimeout(()=>$('load').remove(),1000)},300);
+}
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}</script>
+</body>
+</html>
