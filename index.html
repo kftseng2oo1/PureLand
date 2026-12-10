@@ -99,7 +99,7 @@ button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 <section class="sheet" id="sutra" aria-label="經文"><div class="in">
   <h2>佛說阿彌陀經</h2><p class="sub">姚秦三藏法師鳩摩羅什 譯 · 依正報莊嚴段落</p>
   <div id="sutraBody"></div>
-  <p class="note">場景為依經文意象所作的示意。佛像、台座與兩側寶塔的造形參考佛陀紀念館。佛前流出的法音以三十七道品中的五根、五力、七菩提分、八聖道分呈現（經中為眾鳥所演法音）。六方諸佛讚歎段及流通分從略。</p>
+  <p class="note">場景為依經文意象所作的示意。佛像、台座與兩側寶塔的造形參考佛陀紀念館；眾鳥造形參考敦煌壁畫。佛前流出的法音以三十七道品中的五根、五力、七菩提分、八聖道分呈現（經中為眾鳥所演法音）。六方諸佛讚歎段及流通分從略。</p>
 </div></section>
 <section class="sheet" id="nf" aria-label="念佛"><div class="in">
   <h2>執持名號</h2><p class="sub">若一日、若二日……若七日，一心不亂</p>
@@ -117,14 +117,14 @@ button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 {
 // ---------- 經文與景點 ----------
 const H={
- amita:{n:'阿彌陀佛說法',s:'從是西方，過十萬億佛土，有世界名曰極樂。其土有佛，號阿彌陀，今現在說法。',p:'阿彌陀佛此刻正在極樂國土說法，無量聲聞弟子與諸菩薩圍繞聽聞。佛前流出的法音，以經中眾鳥所演的五根、五力、七菩提分、八聖道分示意。',v:[0,4,-76,0,.25,95]},
+ amita:{n:'阿彌陀佛說法',s:'從是西方，過十萬億佛土，有世界名曰極樂。其土有佛，號阿彌陀，今現在說法。',p:'阿彌陀佛此刻正在極樂國土說法，無量聲聞弟子與諸菩薩圍繞聽聞。佛前流出的法音，以經中眾鳥所演的五根、五力、七菩提分、八聖道分示意。',v:[0,20,-76,0,.25,95]},
  pagoda:{n:'七層寶塔',s:'上有樓閣，亦以金、銀、琉璃、玻璃、硨磲、赤珠、瑪瑙而嚴飾之。',p:'通往佛前的大道兩側各有四座七層寶塔，佛座兩旁另有白色覆缽塔。造形參考佛陀紀念館的八塔與塔剎；《阿彌陀經》並未記載佛塔，這裡是示意。',v:[-14,12,-44,-.7,.18,62]},
  pond:{n:'七寶池',s:'極樂國土有七寶池，八功德水充滿其中，池底純以金沙布地。四邊階道，金、銀、琉璃、玻璃合成。',p:'寶池由七寶所成，池水具八種功德：澄淨、清冷、甘美、輕軟、潤澤、安和、除饑渴、長養諸根。池底鋪滿金沙，四面台階以四寶合成。',v:[0,.5,0,.35,.62,24]},
  lotus:{n:'四色蓮花',s:'池中蓮花，大如車輪，青色青光，黃色黃光，赤色赤光，白色白光，微妙香潔。',p:'蓮花大如車輪，每一種顏色都放出同色光明，清香而潔淨。',v:[2,1,1,.5,.42,11]},
  pav:{n:'寶池樓閣',s:'上有樓閣，亦以金、銀、琉璃、玻璃、硨磲、赤珠、瑪瑙而嚴飾之。',p:'池上的樓閣同樣以七寶莊嚴：金、銀、琉璃、玻璃、硨磲、赤珠、瑪瑙。',v:[0,5,-15,.55,.28,24]},
  trees:{n:'七重行樹・羅網',s:'彼佛國土，微風吹動，諸寶行樹及寶羅網，出微妙音，譬如百千種樂同時俱作。',p:'一行行寶樹之間懸著寶網，微風吹過便發出妙音，像百千種樂器同時合奏；聽到的人，自然生起念佛、念法、念僧之心。',v:[0,4,-35,0,.22,16]},
  rail:{n:'七重欄楯',s:'極樂國土，七重欄楯，七重羅網，七重行樹，皆是四寶周匝圍繞，是故彼國名為極樂。',p:'七層欄杆、七層寶網、七層行樹，都以金、銀、琉璃、玻璃四寶製成，層層環繞整個國土。',v:[21,1.2,21,.79,.35,12]},
- birds:{n:'種種奇妙雜色之鳥',s:'彼國常有種種奇妙雜色之鳥：白鶴、孔雀、鸚鵡、舍利、迦陵頻伽、共命之鳥。是諸眾鳥，晝夜六時出和雅音。',p:'鳥聲演說五根、五力、七菩提分、八聖道分。彼土沒有三惡道，這些鳥都是阿彌陀佛為使法音宣流而變化所作。',v:[0,9,0,.2,.22,28]},
+ birds:{n:'種種奇妙雜色之鳥',s:'彼國常有種種奇妙雜色之鳥：白鶴、孔雀、鸚鵡、舍利、迦陵頻伽、共命之鳥。是諸眾鳥，晝夜六時出和雅音。',p:'鳥聲演說五根、五力、七菩提分、八聖道分。彼土沒有三惡道，這些鳥都是阿彌陀佛為使法音宣流而變化所作。',v:[-4.8,2.4,7.5,.15,.14,18]},
  flower:{n:'天雨曼陀羅華',s:'彼佛國土，常作天樂，黃金為地，晝夜六時，天雨曼陀羅華。',p:'天樂常鳴，晝夜六時天降曼陀羅華。眾生每天清晨以衣祴盛花，供養他方十萬億佛，到用餐時便回到本國，飯食經行。',v:[0,10,4,-.3,.08,18]},
  light:{n:'無量光・無量壽',s:'彼佛光明無量，照十方國無所障礙，是故號為阿彌陀。',p:'「阿彌陀」意為無量光、無量壽。佛的光明遍照十方，毫無障礙；佛與國中人民的壽命，無量無邊阿僧祇劫。成佛至今已經十劫。',v:[0,36,-80,0,.12,90]},
  ground:{n:'黃金為地',s:'其國眾生，無有眾苦，但受諸樂，故名極樂。',p:'國土大地純以黃金鋪成。生在此土的眾生沒有種種苦，只受諸樂，所以名為「極樂」。',v:[0,0,12,-.4,.9,16]}
@@ -336,17 +336,62 @@ function emitWord(){const it=SEQ[pi%SEQ.length];pi++;const sp=new T.Sprite(new T
  const f=$('cF');f.hidden=false;f.textContent=it.big?`${it.g}`:`${it.g}・${it.w}`;
  if(ac){if(it.big)[0,2,4].forEach((n,i)=>bell(PENTA[n],.12,5,i*.12));else bell(PENTA[pi%5]*2,.09,3.5)}}
 function setPreach(on){preach=on;$('cPreach').textContent=on?'暫停說法':'聽佛說法';if(on){audio();pAcc=9}}
-// 眾鳥
-const BC=[0xffffff,0x1fa39a,0x3fbf4a,0xc9a46a,0xff9ec4,0xffcf5a],wingG=new T.BufferGeometry();
-wingG.setAttribute('position',new T.Float32BufferAttribute([0,0,-.4,0,0,.4,1.6,0,.1],3));wingG.computeVertexNormals();
+// 眾鳥（造形參考敦煌壁畫）
+const MC={},mc=c=>MC[c]||(MC[c]=M(c,{metalness:.1,roughness:.6,side:T.DoubleSide,emissive:c,emissiveIntensity:.12}));
+const fG2=new T.SphereGeometry(1,10,5),SK=0xf6e8d8;
+const eyeT=canvasTex(64,64,g=>{[[30,'#d9b23a'],[22,'#2e9a5a'],[14,'#1e4fb8'],[7,'#101830']].forEach(([r,c])=>{g.fillStyle=c;g.beginPath();g.arc(32,32,r,0,7);g.fill()})});
+function ell(p,c,s,pos,rot){const m=new T.Mesh(fG2,mc(c));m.scale.set(...s);m.position.set(...pos);if(rot)m.rotation.set(...rot);p.add(m);return m}
+function wing(L,cols,tip){const g=new T.Group(),n=12;
+ for(let i=0;i<n;i++){const t=i/(n-1),a=.3-t*1.35,fl=L*(.62+.38*Math.sin(t*2.6+.4)),c=i<2&&tip!=null?tip:cols[t<.4?0:1];
+  const f=ell(g,c,[fl/2,.025,.11+.05*t],[Math.cos(a)*fl/2,0,Math.sin(a)*fl/2],[0,-a,0])}
+ for(let i=0;i<7;i++){const t=i/6,a=.15-t*1.1,fl=L*.42;ell(g,cols[2],[fl/2,.03,.13],[Math.cos(a)*fl/2,.03,Math.sin(a)*fl/2],[0,-a,0])}
+ return g}
+function neck(p,pts,r,c){const cv2=new T.CatmullRomCurve3(pts.map(q=>new T.Vector3(...q)));p.add(new T.Mesh(new T.TubeGeometry(cv2,14,r,7),mc(c)));return pts[pts.length-1]}
+function stick(p,a,b,r,c){const v1=new T.Vector3(...a),v2=new T.Vector3(...b),d=v2.clone().sub(v1),m=new T.Mesh(new T.CylinderGeometry(r,r,d.length(),6),mc(c));m.position.copy(v1).add(v2).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());p.add(m);return m}
+function legs(p,fly,top,len,c){[-1,1].forEach(sx=>{const x=sx*.13;if(fly)stick(p,[x,top,-.3],[x,top-.1,-.3-len],.03,c);else{stick(p,[x,top,0],[x,top-len,0],.035,c);[-.5,0,.5].forEach(a=>stick(p,[x,top-len,0],[x+Math.sin(a)*.25,top-len,Math.cos(a)*.25],.02,c));stick(p,[x,top-len,0],[x,top-len,-.15],.02,c)}})}
+function human(p,x,y,z,s,pipe){const h=new T.Group();h.position.set(x,y,z);h.scale.setScalar(s);p.add(h);
+ const tor=new T.Mesh(new T.CylinderGeometry(.17,.24,.62,12),mc(SK));tor.position.y=.31;h.add(tor);
+ const nk=new T.Mesh(new T.TorusGeometry(.15,.04,6,16),mc(0x8a2a1a));nk.position.y=.6;nk.rotation.x=Math.PI/2+.3;h.add(nk);
+ ell(h,SK,[.19,.22,.19],[0,.84,0]);ell(h,0x1a1410,[.2,.13,.2],[0,.98,-.03]);ell(h,0x1a1410,[.1,.1,.1],[0,1.12,-.06]);
+ [-.1,0,.1].forEach(dx=>stick(h,[dx,1.02,.02],[dx*1.3,1.22,.02],.025,0xe0b040));
+ [-1,1].forEach(sx=>{ell(h,0x2a1a10,[.035,.012,.01],[sx*.07,.86,.18]);stick(h,[sx*.2,.52,0],[sx*.14,.36,.22],.05,SK);stick(h,[sx*.14,.36,.22],[sx*.05,.44,.3],.045,SK);stick(h,[sx*.2,.47,.03],[sx*.21,.42,.05],.058,0x3a2a20)});
+ if(pipe)for(let i=0;i<7;i++)stick(h,[-.15+i*.05,.38,.33],[-.15+i*.05,.38+.34-i*.03,.33],.022,0x3a3028);
+ return h}
+const SPEC={
+ '白鶴':(fly)=>{const b=new T.Group();ell(b,0xf7f5ee,[.42,.38,.85],[0,0,0]);
+  const hp=neck(b,fly?[[0,.1,.6],[0,.15,1.2],[0,.16,1.8]]:[[0,.2,.55],[0,.85,.85],[0,1.45,.55],[0,1.85,.75]],.085,0xf7f5ee);
+  ell(b,0xf7f5ee,[.14,.13,.18],hp);ell(b,0xd8202a,[.08,.05,.08],[hp[0],hp[1]+.11,hp[2]]);ell(b,0x1a1a1a,[.09,.09,.08],[hp[0],hp[1]-.06,hp[2]-.1]);
+  const bk=new T.Mesh(new T.ConeGeometry(.04,.55,8),mc(0xb8a070));bk.rotation.x=Math.PI/2;bk.position.set(hp[0],hp[1]-.02,hp[2]+.36);b.add(bk);
+  for(let i=0;i<5;i++)ell(b,0x1e1e1e,[.08,.03,.45],[(i-2)*.08,-.02,-1.05],[.2,(i-2)*.18,0]);
+  legs(b,fly,-.25,fly?1.5:1.55,0x6a6a66);return[b,1.7,[0xffffff,0xf4f2ec,0xeae6dc],0x1e1e1e]},
+ '孔雀':(fly)=>{const b=new T.Group();ell(b,0x1f6fb0,[.38,.36,.78],[0,0,0]);const hp=neck(b,[[0,.15,.5],[0,.5,.78],[0,.82,.86]],.085,0x1a5fd0);
+  ell(b,0x1a5fd0,[.13,.13,.16],hp);const bk=new T.Mesh(new T.ConeGeometry(.04,.18,6),mc(0x8a8a80));bk.rotation.x=Math.PI/2;bk.position.set(hp[0],hp[1],hp[2]+.18);b.add(bk);
+  [-.06,0,.06].forEach(dx=>{stick(b,[hp[0]+dx,hp[1]+.1,hp[2]],[hp[0]+dx*2,hp[1]+.36,hp[2]-.04],.012,0x1a5fd0);ell(b,0x2fbf8a,[.04,.04,.04],[hp[0]+dx*2,hp[1]+.38,hp[2]-.04])});
+  for(let i=0;i<13;i++){const a=(i-6)*(fly?.06:.1),L=fly?2.4:2.1,f=new T.Group();f.rotation.y=a;f.rotation.x=fly?.05:-.08;f.position.set(0,.05,-.6);b.add(f);
+   ell(f,0x2f8a4a,[.15,.02,L/2],[0,0,-L/2]);const e=new T.Mesh(new T.CircleGeometry(.13,16),new T.MeshBasicMaterial({map:eyeT,side:T.DoubleSide}));e.rotation.x=-Math.PI/2;e.position.set(0,.025,-L+.2);f.add(e)}
+  legs(b,fly,-.25,.75,0x8a8a80);return[b,1.4,[0x9a5a2a,0x2a6a8a,0x3f9a6a]]},
+ '鸚鵡':(fly)=>{const b=new T.Group();ell(b,0x2fbf4a,[.3,.3,.6],[0,0,0]);ell(b,0x3fd05a,[.21,.2,.21],[0,.22,.5]);ell(b,0xf0e050,[.12,.1,.08],[0,.2,.66]);
+  const bk=new T.Mesh(new T.TorusGeometry(.09,.045,6,10,Math.PI),mc(0xd8303a));bk.position.set(0,.2,.72);bk.rotation.y=Math.PI/2;b.add(bk);
+  [-1,0,1].forEach(i=>ell(b,i?0x2a6ad8:0x2fbf4a,[.06,.02,.6],[i*.06,0,-1.05],[0,i*.12,0]));legs(b,fly,-.2,.45,0x5a5a50);return[b,1.2,[0x2a6ad8,0x2fbf4a,0x7fe06a]]},
+ '舍利':(fly)=>{const b=new T.Group();ell(b,0xb8864a,[.28,.26,.6],[0,0,0]);ell(b,0x3a2a1a,[.17,.17,.19],[0,.17,.52]);ell(b,0xf4ead0,[.06,.02,.12],[.12,.24,.56]);ell(b,0xf4ead0,[.06,.02,.12],[-.12,.24,.56]);
+  const bk=new T.Mesh(new T.ConeGeometry(.04,.2,6),mc(0xf0c040));bk.rotation.x=Math.PI/2;bk.position.set(0,.15,.75);b.add(bk);
+  for(let i=0;i<4;i++)ell(b,0x4a3420,[.06,.02,.55],[(i-1.5)*.05,.02,-.95],[.15,(i-1.5)*.1,0]);legs(b,fly,-.2,.45,0x6a5030);return[b,1.1,[0x4a3020,0x8a6034,0xc8a06a]]},
+ '迦陵頻伽':(fly)=>{const b=new T.Group();ell(b,0xf2ece0,[.32,.3,.62],[0,0,0]);
+  [[0x6fbf8a,.25],[0x9a2a1a,.1],[0x6fbf8a,-.05],[0xf2ece0,-.2]].forEach(([c,a],i)=>{const f=new T.Group();f.position.set(0,.05,-.5);f.rotation.set(-.35+i*.12,a,0);b.add(f);ell(f,c,[.1,.02,.6],[0,0,-.6])});
+  human(b,0,.18,.35,1,true);legs(b,fly,-.2,.75,0x7a7a72);return[b,1.5,[0x9a2a1a,0x6fbf8a,0xf2ece0]]},
+ '共命鳥':(fly)=>{const b=new T.Group();ell(b,0xf0c060,[.36,.32,.66],[0,0,0]);
+  for(let i=0;i<4;i++){const f=new T.Group();f.position.set(0,.05,-.5);f.rotation.set(-.3+i*.1,(i-1.5)*.15,0);b.add(f);ell(f,i%2?0xd87a2a:0x6fbf8a,[.1,.02,.6],[0,0,-.6])}
+  human(b,-.17,.16,.33,.82,false);human(b,.17,.16,.33,.82,false);legs(b,fly,-.2,.75,0x7a7a72);return[b,1.5,[0xd87a2a,0xf0c060,0x6fbf8a]]}};
+const BI={'白鶴':'通身潔白，頂上一點丹紅，頸與腳修長，尾羽帶黑。','孔雀':'頭有羽冠，尾羽修長，綴著一枚枚眼狀斑紋。','鸚鵡':'羽色翠綠，嘴紅而彎。','舍利':'一說即鶖鷺（百舌鳥），鳴聲婉轉。','迦陵頻伽':'意譯「妙音鳥」。敦煌壁畫中作人首鳥身，手持排簫等樂器演奏。','共命鳥':'一身兩頭。壁畫中多作兩個人首共一鳥身。'};
+function mkBird(name,fly){const [b,ws,cols,tip]=SPEC[name](fly),wl=wing(ws,cols,tip),wr=wing(ws,cols,tip);wl.position.set(.25,.12,.15);wr.position.set(-.25,.12,.15);wr.scale.x=-1;b.add(wl,wr);
+ const hb=new T.Mesh(new T.SphereGeometry(1.4,6,6),new T.MeshBasicMaterial({visible:false}));hb.userData.sp=name;b.add(tag(hb,'birds'));b.userData={wl,wr};return b}
 const birds=[];
-for(let i=0;i<18;i++){const c=BC[i%6],m=M(c,{metalness:.2,roughness:.5,side:T.DoubleSide,emissive:c,emissiveIntensity:i%6==4?.5:.12}),b=new T.Group();
- const body=new T.Mesh(new T.SphereGeometry(.35,10,8),m);body.scale.set(.8,.7,1.7);b.add(body);
- const hd=new T.Mesh(new T.SphereGeometry(.22,8,6),m);hd.position.set(0,.18,.6);b.add(hd);
- if(i%6==5){const h2=hd.clone();h2.position.x=.2;hd.position.x=-.2;b.add(h2)}
- const wl=new T.Mesh(wingG,m),wr=new T.Mesh(wingG,m);wr.scale.x=-1;b.add(wl,wr);
- const hb=new T.Mesh(new T.SphereGeometry(1.6,6,6),new T.MeshBasicMaterial({visible:false}));b.add(tag(hb,'birds'));
- b.scale.setScalar(i%6==1?1.5:1.2);b.userData={wl,wr,r:8+Math.random()*16,h:6+Math.random()*7,ph:Math.random()*6.28,sp:(.12+Math.random()*.1)*(i%2?1:-1)};S.add(b);birds.push(b)}
+[['白鶴',3],['孔雀',2],['鸚鵡',3],['舍利',3],['迦陵頻伽',2],['共命鳥',2]].forEach(([n,c])=>{for(let i=0;i<c;i++){const b=mkBird(n,true);b.scale.setScalar(1.5);
+ Object.assign(b.userData,{r:8+Math.random()*16,h:6+Math.random()*7,ph:Math.random()*6.28,sp:(.1+Math.random()*.08)*(i%2?1:-1)});S.add(b);birds.push(b)}});
+const crane=mkBird('白鶴',false);crane.scale.setScalar(1.6);crane.position.set(-6.2,.8+1.8*1.6,7.5);crane.rotation.y=.55;crane.userData.perch=1;crane.userData.ph=0;
+const kala=mkBird('迦陵頻伽',false);kala.scale.setScalar(1.9);kala.position.set(-3.4,.8+.95*1.9,7.5);kala.rotation.y=-.35;kala.userData.perch=1;kala.userData.ph=1.5;
+const pea=mkBird('孔雀',false);pea.scale.setScalar(1.5);pea.position.set(7,1.4,10.5);pea.rotation.y=-1.2;pea.userData.perch=1;pea.userData.ph=3;
+[crane,kala,pea].forEach(b=>{S.add(b);birds.push(b)});
 // 曼陀羅華
 const FN=520,fp=new Float32Array(FN*3),fc=new Float32Array(FN*3),fcs=[[1,1,1],[1,.75,.85],[1,.9,.55],[.8,.88,1]];
 for(let i=0;i<FN;i++){fp[i*3]=(Math.random()-.5)*90;fp[i*3+1]=Math.random()*40;fp[i*3+2]=(Math.random()-.5)*90;const c=fcs[i%4];fc.set(c,i*3)}
@@ -369,7 +414,7 @@ const up=e=>{ptr.delete(e.pointerId);pinch=0;if(down&&ptr.size==0&&down.m<8&&per
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{ptr.delete(e.pointerId);down=null});
 cv.addEventListener('wheel',e=>{e.preventDefault();O.dist=Math.min(120,Math.max(6,O.dist*(1+e.deltaY*.001)));idle=0},{passive:false});
 const ray=new T.Raycaster(),v2=new T.Vector2();
-function pick(x,y){v2.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCamera(v2,cam);const hit=ray.intersectObjects(HIT,false)[0];if(hit)show(hit.object.userData.k,false)}
+function pick(x,y){v2.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCamera(v2,cam);const hit=ray.intersectObjects(HIT,false)[0];if(!hit)return;const o=hit.object;show(o.userData.k,false);if(o.userData.sp){$('cT').textContent='眾鳥・'+o.userData.sp;$('cP').textContent=BI[o.userData.sp]+H.birds.p}}
 
 // ---------- 介面 ----------
 let cur=null;
@@ -399,14 +444,17 @@ draw();
 // ---------- 迴圈 ----------
 function resize(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
+let vo=0;const cardEl=$('card');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const clock=new T.Clock();
 function loop(){requestAnimationFrame(loop);const dt=Math.min(.05,clock.getDelta()),t=clock.elapsedTime,mv=reduce?.2:1;
  if(fly){fly.t=Math.min(1,fly.t+dt/1.6);const e=fly.t<.5?2*fly.t*fly.t:1-(-2*fly.t+2)**2/2;for(const k in fly.b)O[k]=fly.a[k]+(fly.b[k]-fly.a[k])*e;if(fly.t>=1)fly=null}
  else if(ptr.size==0){idle+=dt;if(idle>6&&!reduce)O.yaw+=dt*.04}
  place();
+ vo+=((cardEl.classList.contains('off')?0:.2)-vo)*Math.min(1,dt*4);cam.setViewOffset(innerWidth,innerHeight,0,innerHeight*vo,innerWidth,innerHeight);
  lotus.forEach(g=>{g.position.y=.62+Math.sin(t*.8+g.userData.ph)*.05;g.userData.gl.material.opacity=.32+Math.sin(t*1.3+g.userData.ph)*.12});
- birds.forEach(b=>{const u=b.userData,a=u.ph+t*u.sp*mv,x=Math.cos(a)*u.r,z=Math.sin(a)*u.r,y=u.h+Math.sin(t*.7+u.ph)*1.2;
-  b.position.set(x,y,z);b.lookAt(x-Math.sin(a)*Math.sign(u.sp),y,z+Math.cos(a)*Math.sign(u.sp));const f=Math.sin(t*9*mv+u.ph)*.6;u.wl.rotation.z=f;u.wr.rotation.z=-f});
+ birds.forEach(b=>{const u=b.userData;if(u.perch){const f=-.25+Math.sin(t*.9+u.ph)*.35*mv;u.wl.rotation.set(0,-.35,f);u.wr.rotation.set(0,.35,-f);return}
+  const a=u.ph+t*u.sp*mv,x=Math.cos(a)*u.r,z=Math.sin(a)*u.r,y=u.h+Math.sin(t*.7+u.ph)*1.2;
+  b.position.set(x,y,z);b.lookAt(x-Math.sin(a)*Math.sign(u.sp),y,z+Math.cos(a)*Math.sign(u.sp));const f=Math.sin(t*6*mv+u.ph)*.55;u.wl.rotation.z=f;u.wr.rotation.z=-f});
  for(let i=0;i<FN;i++){let y=fp[i*3+1]-dt*(.9+(i%5)*.15)*mv;fp[i*3]+=Math.sin(t+i)*dt*.3*mv;if(y<.1)y=38+Math.random()*4;fp[i*3+1]=y}fG.attributes.position.needsUpdate=true;
  beadM.size=.8+Math.sin(t*2)*.2;net.material.opacity=.55+Math.sin(t*1.5)*.2;
  rings.forEach((r,i)=>{r.rotation.z=t*.05*(i%2?1:-1);r.scale.setScalar(1+Math.sin(t*.6+i)*.03)});halo.material.opacity=.85+Math.sin(t*.5)*.1;
