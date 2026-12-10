@@ -126,7 +126,7 @@ const H={
  pav:{n:'亭台樓閣',s:'上有樓閣，亦以金、銀、琉璃、玻璃、硨磲、赤珠、瑪瑙而嚴飾之。',p:'左右對稱的廊廡、方亭與重樓，用唐代建築語彙：高台基、赤柱、斗拱、鴟尾屋脊、垂帳流蘇與石青石綠琉璃瓦；兩側迴廊向後收攏，引導視線聚向中央的阿彌陀佛。',v:[-36,6,-26,-.55,.22,42]},
  pagoda:{n:'七層寶塔',s:'上有樓閣，亦以金、銀、琉璃、玻璃、硨磲、赤珠、瑪瑙而嚴飾之。',p:'迴廊外兩側各有四座七層寶塔，造形參考佛陀紀念館的八塔；《阿彌陀經》並未記載佛塔，這裡是示意。',v:[-48,14,-31,-.5,.2,55]},
  birds:{n:'種種奇妙雜色之鳥',s:'彼國常有種種奇妙雜色之鳥：白鶴、孔雀、鸚鵡、舍利、迦陵頻伽、共命之鳥。是諸眾鳥，晝夜六時出和雅音。',p:'鳥聲演說五根、五力、七菩提分、八聖道分。彼土沒有三惡道，這些鳥都是阿彌陀佛為使法音宣流而變化所作。',v:[-11,2.4,21,.15,.14,18]},
- trees:{n:'七重行樹・羅網',s:'彼佛國土，微風吹動，諸寶行樹及寶羅網，出微妙音，譬如百千種樂同時俱作。',p:'一行行寶樹之間懸著寶網，微風吹過便發出妙音，像百千種樂器同時合奏；聽到的人，自然生起念佛、念法、念僧之心。',v:[90,4,0,1.57,.22,18]},
+ trees:{n:'七重行樹・羅網',s:'彼佛國土，微風吹動，諸寶行樹及寶羅網，出微妙音，譬如百千種樂同時俱作。',p:'寶樹以菩提樹的樣貌呈現：粗幹、伸展的枝椏與心形長尾葉（造形參考廣州光孝寺菩提樹）。一行行寶樹之間懸著寶網，微風吹過便發出妙音，像百千種樂器同時合奏；聽到的人，自然生起念佛、念法、念僧之心。',v:[91,8,0,-1.57,.08,38]},
  rail:{n:'七重欄楯',s:'極樂國土，七重欄楯，七重羅網，七重行樹，皆是四寶周匝圍繞，是故彼國名為極樂。',p:'七層欄杆、七層寶網、七層行樹，都以金、銀、琉璃、玻璃四寶製成，層層環繞整個國土。',v:[62.2,1.2,62.2,.79,.35,14]},
  flower:{n:'天雨曼陀羅華',s:'彼佛國土，常作天樂，黃金為地，晝夜六時，天雨曼陀羅華。',p:'天樂常鳴，晝夜六時天降曼陀羅華。眾生每天清晨以衣祴盛花，供養他方十萬億佛，到用餐時便回到本國，飯食經行。',v:[0,12,0,-.3,.08,20]},
  light:{n:'無量光・無量壽',s:'彼佛光明無量，照十方國無所障礙，是故號為阿彌陀。',p:'「阿彌陀」意為無量光、無量壽。佛的光明遍照十方，毫無障礙；佛與國中人民的壽命，無量無邊阿僧祇劫。成佛至今已經十劫。',v:[0,28,-62,0,.12,90]},
@@ -261,19 +261,31 @@ const ducks=[];for(let i=0;i<6;i++){const d=new T.Group(),mal=i%2;const P=(c,s,p
  d.scale.setScalar(1.5);d.userData={cx:(i<3?-1:1)*(13+(i%3)*3),cz:-6+(i%3)*5,r:2.4+(i%2)*.5,ph:Math.floor(i/2)*2.1+(i%2)*.5,sp:.18*(i<3?1:-1)};S.add(d);ducks.push(d)}
 // 七重欄楯・行樹・羅網（移至池外，環繞國土）
 const gems=[0x46e0c8,0xff7aa8,0x7fa8ff,0xffd65a,0xb48cff,0x8cf07a,0xffffff].map(c=>new T.Color(c));
-const crownG=new T.IcosahedronGeometry(1.5,0),trunkG=new T.CylinderGeometry(.18,.28,3.4,6),postG=new T.BoxGeometry(.25,1.5,.25);
-const crownM=new T.MeshStandardMaterial({metalness:.2,roughness:.2,emissive:0x333333}),beadPos=[],beadCol=[],netPos=[];
+// 菩提樹（心形長尾葉，參考光孝寺菩提樹）
+const leafT=canvasTex(256,256,g=>{g.fillStyle='#2f5a24';g.fillRect(0,0,256,256);
+ for(let i=0;i<150;i++){const x=Math.random()*256,y=Math.random()*256,s=7+Math.random()*9,r=Math.random()*6.28,c=['#4f8a34','#6aa83e','#3d7a2c','#8cc052','#5c9a3a'][i%5];
+  g.save();g.translate(x,y);g.rotate(r);g.fillStyle=c;g.beginPath();g.moveTo(0,-s*.55);g.bezierCurveTo(s*.75,-s*1.1,s*1.05,s*.1,0,s*.95);g.lineTo(0,s*1.6);g.lineTo(0,s*.95);g.bezierCurveTo(-s*1.05,s*.1,-s*.75,-s*1.1,0,-s*.55);g.fill();
+  g.strokeStyle='rgba(220,240,180,.35)';g.lineWidth=.8;g.beginPath();g.moveTo(0,-s*.5);g.lineTo(0,s*1.4);g.stroke();g.restore()}});
+const trunkG=new T.CylinderGeometry(.55,1,6.4,9),branchG=new T.CylinderGeometry(.16,.38,4.6,7),rootG=new T.CylinderGeometry(.05,.07,3.5,4),canG=new T.IcosahedronGeometry(1,1),postG=new T.BoxGeometry(.25,1.5,.25);
+const barkM=M(0x4e3c2e,{metalness:.05,roughness:.9,emissive:0x1a1008}),canM=new T.MeshStandardMaterial({map:leafT,roughness:.8,metalness:0}),beadPos=[],beadCol=[],netPos=[],TREES=[];
+const greens=[0xb8e09a,0xd0f0a8,0xa8d888,0xe0f4b8].map(c=>new T.Color(c));
 for(let L=0;L<7;L++){const rr=88+L*5,mat=FOUR[L%4];
  [.65,1.3].forEach(h=>{const t=new T.Mesh(new T.TorusGeometry(rr,.08,6,200),mat);t.rotation.x=Math.PI/2;t.position.y=h;S.add(tag(t,'rail'))});
  const np=Math.floor(rr*Math.PI*2/2.6),posts=new T.InstancedMesh(postG,mat,np);
  for(let i=0;i<np;i++){const a=i/np*Math.PI*2;dummy.position.set(Math.cos(a)*rr,.75,Math.sin(a)*rr);dummy.rotation.set(0,-a,0);dummy.scale.set(1,1,1);dummy.updateMatrix();posts.setMatrixAt(i,dummy.matrix)}S.add(tag(posts,'rail'));
- const tr=rr+2.5,nt=Math.floor(tr*Math.PI*2/3.6),trunks=new T.InstancedMesh(trunkG,GOLD,nt),crowns=new T.InstancedMesh(crownG,crownM,nt);
- for(let i=0;i<nt;i++){const a=(i+L*.5)/nt*Math.PI*2,x=Math.cos(a)*tr,z=Math.sin(a)*tr;
-  dummy.position.set(x,1.7,z);dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);dummy.updateMatrix();trunks.setMatrixAt(i,dummy.matrix);
-  dummy.position.set(x,4.3,z);dummy.rotation.set(Math.random(),Math.random()*3,0);dummy.scale.set(1,1.25,1);dummy.updateMatrix();crowns.setMatrixAt(i,dummy.matrix);crowns.setColorAt(i,gems[(i+L)%7]);
+ const tr=rr+2.5,nt=Math.floor(tr*Math.PI*2/8);
+ for(let i=0;i<nt;i++){const a=(i+L*.5)/nt*Math.PI*2,x=Math.cos(a)*tr,z=Math.sin(a)*tr;TREES.push([x,z,.85+Math.random()*.35,Math.random()*6.28]);
   const a2=(i+L*.5+1)/nt*Math.PI*2,am=(a+a2)/2,x2=Math.cos(a2)*tr,z2=Math.sin(a2)*tr,xm=Math.cos(am)*tr,zm=Math.sin(am)*tr;
-  netPos.push(x,6,z,xm,5,zm,xm,5,zm,x2,6,z2);beadPos.push(xm,4.85,zm);const bc=gems[(i*3+L)%7];beadCol.push(bc.r,bc.g,bc.b)}
- S.add(tag(trunks,'trees'));S.add(tag(crowns,'trees'))}
+  netPos.push(x,7.2,z,xm,6.2,zm,xm,6.2,zm,x2,7.2,z2);beadPos.push(xm,6,zm);const bc=gems[(i*3+L)%7];beadCol.push(bc.r,bc.g,bc.b)}}
+{const N=TREES.length,trI=new T.InstancedMesh(trunkG,barkM,N),brI=new T.InstancedMesh(branchG,barkM,N*3),rtI=new T.InstancedMesh(rootG,barkM,N*4),caI=new T.InstancedMesh(canG,canM,N*6);
+ const up=new T.Vector3(0,1,0),d=new T.Vector3(),q=new T.Quaternion();
+ TREES.forEach(([x,z,s,r],n)=>{dummy.quaternion.identity();dummy.position.set(x,3.2*s,z);dummy.scale.set(s,s,s);dummy.updateMatrix();trI.setMatrixAt(n,dummy.matrix);
+  for(let k=0;k<3;k++){const a=r+k*2.1,tl=.65+(k%2)*.2;d.set(Math.cos(a)*Math.sin(tl),Math.cos(tl),Math.sin(a)*Math.sin(tl));q.setFromUnitVectors(up,d);dummy.quaternion.copy(q);
+   dummy.position.set(x+d.x*2.3*s,(5.6+d.y*2.3)*s,z+d.z*2.3*s);dummy.scale.set(s,s,s);dummy.updateMatrix();brI.setMatrixAt(n*3+k,dummy.matrix)}
+  for(let k=0;k<4;k++){const a=r+k*1.57+.4;dummy.quaternion.identity();dummy.position.set(x+Math.cos(a)*1.6*s,6.2*s,z+Math.sin(a)*1.6*s);dummy.scale.set(s,s,s);dummy.updateMatrix();rtI.setMatrixAt(n*4+k,dummy.matrix)}
+  const C=[[0,10.6,0,4.6,2.8],[3.6,9,0,3.4,2.4],[-3.6,9.2,0,3.4,2.4],[0,9.1,3.6,3.3,2.3],[0,9,-3.6,3.4,2.4],[1.8,11.4,-1.2,2.6,1.9]];
+  C.forEach(([cx,cy,cz,w,h],k)=>{const ca=Math.cos(r),sa=Math.sin(r);dummy.quaternion.setFromEuler(new T.Euler(0,r+k,0));dummy.position.set(x+(cx*ca-cz*sa)*s,cy*s,z+(cx*sa+cz*ca)*s);dummy.scale.set(w*s,h*s,w*s);dummy.updateMatrix();caI.setMatrixAt(n*6+k,dummy.matrix);caI.setColorAt(n*6+k,greens[(n+k)%4])})});
+ [trI,brI,rtI,caI].forEach(m=>S.add(tag(m,'trees')))}
 const net=new T.LineSegments(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(netPos,3)),new T.LineBasicMaterial({color:0xffe08a,transparent:true,opacity:.7}));S.add(net);
 const beadG=new T.BufferGeometry();beadG.setAttribute('position',new T.Float32BufferAttribute(beadPos,3));beadG.setAttribute('color',new T.Float32BufferAttribute(beadCol,3));
 const beadM=new T.PointsMaterial({size:.9,map:glowT,vertexColors:true,transparent:true,depthWrite:false,blending:T.AdditiveBlending});S.add(new T.Points(beadG,beadM));
