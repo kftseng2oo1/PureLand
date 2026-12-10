@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>極樂國土</title>
-<meta name="claude:search" content="依《佛說阿彌陀經》經文描繪的西方極樂世界 3D 互動場景。可拖曳旋轉、縮放，點選七寶池、蓮花、七重行樹與羅網、欄楯、樓閣、眾鳥、天雨曼陀羅華與無量光，閱讀對應經文與白話說明。附有天樂音效、經文全段閱讀與念佛計數器。淨土、佛教、念佛、阿彌陀佛。">
+<meta name="claude:search" content="依《佛說阿彌陀經》經文描繪的西方極樂世界 3D 互動場景。可拖曳旋轉、縮放，點選阿彌陀佛說法、七寶池、蓮花、七重行樹與羅網、欄楯、樓閣、眾鳥、天雨曼陀羅華與無量光，閱讀對應經文與白話說明。附有天樂音效、經文全段閱讀與念佛計數器。淨土、佛教、念佛、阿彌陀佛。">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#14275a">
 <link rel="manifest" href="manifest.json">
@@ -52,6 +52,7 @@ button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 #card h2{margin:0 0 8px;font-size:22px;color:var(--gold2);letter-spacing:.08em}
 #card blockquote{margin:0 0 10px;font-size:17px;line-height:1.85;color:var(--gold)}
 #card p{margin:0 0 12px;font-size:15px;color:var(--ink)}
+#card .fa{font-size:20px;color:var(--gold2);letter-spacing:.15em;text-align:center;padding:6px 0;border-top:1px solid rgba(243,207,122,.3);border-bottom:1px solid rgba(243,207,122,.3)}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 .btn{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid rgba(243,207,122,.55);background:transparent;font-size:15px}
 .btn.solid{background:var(--gold);color:#3a2a06;border-color:var(--gold)}
@@ -64,8 +65,8 @@ button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 #tabs button.on{color:var(--gold2)}
 </style>
 <div id="card" class="off" role="dialog" aria-live="polite">
-  <h2 id="cT"></h2><blockquote id="cS"></blockquote><p id="cP"></p>
-  <div class="row"><button class="btn solid" id="cRead">朗讀經文</button><button class="btn" id="cClose">關閉</button></div>
+  <h2 id="cT"></h2><blockquote id="cS"></blockquote><p id="cP"></p><p id="cF" class="fa" hidden></p>
+  <div class="row"><button class="btn solid" id="cPreach" hidden>暫停說法</button><button class="btn solid" id="cRead">朗讀經文</button><button class="btn" id="cClose">關閉</button></div>
 </div>
 <nav id="chips" aria-label="國土景物"></nav>
 <nav id="tabs"><button data-t="tour" class="on">遊覽</button><button data-t="sutra">經文</button><button data-t="nf">念佛</button></nav>
@@ -98,7 +99,7 @@ button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 <section class="sheet" id="sutra" aria-label="經文"><div class="in">
   <h2>佛說阿彌陀經</h2><p class="sub">姚秦三藏法師鳩摩羅什 譯 · 依正報莊嚴段落</p>
   <div id="sutraBody"></div>
-  <p class="note">場景為依經文意象所作的示意，以光明代表阿彌陀佛，不作佛像造像。六方諸佛讚歎段及流通分從略。</p>
+  <p class="note">場景為依經文意象所作的示意。佛前流出的法音以三十七道品中的五根、五力、七菩提分、八聖道分呈現（經中為眾鳥所演法音）。六方諸佛讚歎段及流通分從略。</p>
 </div></section>
 <section class="sheet" id="nf" aria-label="念佛"><div class="in">
   <h2>執持名號</h2><p class="sub">若一日、若二日……若七日，一心不亂</p>
@@ -116,6 +117,7 @@ button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 {
 // ---------- 經文與景點 ----------
 const H={
+ amita:{n:'阿彌陀佛說法',s:'從是西方，過十萬億佛土，有世界名曰極樂。其土有佛，號阿彌陀，今現在說法。',p:'阿彌陀佛此刻正在極樂國土說法，無量聲聞弟子與諸菩薩圍繞聽聞。佛前流出的法音，以經中眾鳥所演的五根、五力、七菩提分、八聖道分示意。',v:[0,5,-76,.45,.1,76]},
  pond:{n:'七寶池',s:'極樂國土有七寶池，八功德水充滿其中，池底純以金沙布地。四邊階道，金、銀、琉璃、玻璃合成。',p:'寶池由七寶所成，池水具八種功德：澄淨、清冷、甘美、輕軟、潤澤、安和、除饑渴、長養諸根。池底鋪滿金沙，四面台階以四寶合成。',v:[0,.5,0,.35,.62,24]},
  lotus:{n:'四色蓮花',s:'池中蓮花，大如車輪，青色青光，黃色黃光，赤色赤光，白色白光，微妙香潔。',p:'蓮花大如車輪，每一種顏色都放出同色光明，清香而潔淨。',v:[2,1,1,.5,.42,11]},
  pav:{n:'寶池樓閣',s:'上有樓閣，亦以金、銀、琉璃、玻璃、硨磲、赤珠、瑪瑙而嚴飾之。',p:'池上的樓閣同樣以七寶莊嚴：金、銀、琉璃、玻璃、硨磲、赤珠、瑪瑙。',v:[0,5,-15,.55,.28,24]},
@@ -128,7 +130,7 @@ const H={
 };
 const SUTRA=[
  ['緣起','如是我聞：一時，佛在舍衛國祇樹給孤獨園，與大比丘僧千二百五十人俱，皆是大阿羅漢，眾所知識。'],
- ['極樂之名','爾時，佛告長老舍利弗：「從是西方，過十萬億佛土，有世界名曰極樂。其土有佛，號阿彌陀，今現在說法。舍利弗！彼土何故名為極樂？其國眾生，無有眾苦，但受諸樂，故名極樂。」','ground'],
+ ['極樂之名','爾時，佛告長老舍利弗：「從是西方，過十萬億佛土，有世界名曰極樂。其土有佛，號阿彌陀，今現在說法。舍利弗！彼土何故名為極樂？其國眾生，無有眾苦，但受諸樂，故名極樂。」','amita'],
  ['七重莊嚴','又舍利弗！極樂國土，七重欄楯，七重羅網，七重行樹，皆是四寶周匝圍繞，是故彼國名為極樂。','rail'],
  ['七寶池・蓮花','又舍利弗！極樂國土有七寶池，八功德水充滿其中，池底純以金沙布地。四邊階道，金、銀、琉璃、玻璃合成。上有樓閣，亦以金、銀、琉璃、玻璃、硨磲、赤珠、瑪瑙而嚴飾之。池中蓮花，大如車輪，青色青光，黃色黃光，赤色赤光，白色白光，微妙香潔。舍利弗！極樂國土成就如是功德莊嚴。','pond'],
  ['天樂・雨華','又舍利弗！彼佛國土，常作天樂，黃金為地，晝夜六時，天雨曼陀羅華。其國眾生，常以清旦，各以衣祴，盛眾妙華，供養他方十萬億佛，即以食時，還到本國，飯食經行。舍利弗！極樂國土成就如是功德莊嚴。','flower'],
@@ -140,7 +142,7 @@ const SUTRA=[
 ];
 const $=id=>document.getElementById(id);
 $('sutraBody').innerHTML=SUTRA.map(([h,t,k])=>`<div class="sec"><h3>${h}</h3><p>${t}</p>${k?`<button class="btn go" data-k="${k}">到景中看看</button>`:''}</div>`).join('');
-const CH=['pond','lotus','pav','trees','rail','birds','flower','light','ground'];
+const CH=['amita','pond','lotus','pav','trees','rail','birds','flower','light','ground'];
 $('chips').innerHTML=CH.map(k=>`<button data-k="${k}">${H[k].n}</button>`).join('');
 
 // 晝夜六時
@@ -244,13 +246,49 @@ const net=new T.LineSegments(new T.BufferGeometry().setAttribute('position',new 
 const beadG=new T.BufferGeometry();beadG.setAttribute('position',new T.Float32BufferAttribute(beadPos,3));beadG.setAttribute('color',new T.Float32BufferAttribute(beadCol,3));
 const beadM=new T.PointsMaterial({size:.9,map:glowT,vertexColors:true,transparent:true,depthWrite:false,blending:T.AdditiveBlending});S.add(new T.Points(beadG,beadM));
 // 無量光
+const assembly=[];
 const lightG=new T.Group();lightG.position.set(0,0,-80);S.add(lightG);
 const add=(c,o)=>new T.MeshBasicMaterial(Object.assign({color:c,transparent:true,blending:T.AdditiveBlending,depthWrite:false,fog:false,side:T.DoubleSide},o));
-const pillar=new T.Mesh(new T.CylinderGeometry(4,7,140,32,1,true),add(0xffe6a8,{opacity:.28}));pillar.position.y=70;lightG.add(pillar);
+const pillar=new T.Mesh(new T.CylinderGeometry(4,7,140,32,1,true),add(0xffe6a8,{opacity:.28}));pillar.position.set(0,70,-8);lightG.add(tag(pillar,'light'));
 const halo=new T.Sprite(new T.SpriteMaterial({map:glowT,color:0xfff0c0,transparent:true,opacity:.95,blending:T.AdditiveBlending,depthWrite:false,fog:false}));halo.scale.set(70,70,1);halo.position.y=32;lightG.add(halo);
-const rings=[];for(let i=0;i<4;i++){const r=new T.Mesh(new T.RingGeometry(10+i*7,10.6+i*7,96),add([0xffe28a,0x9fd0ff,0xffb0b0,0xffffff][i],{opacity:.5}));r.position.y=32;lightG.add(r);rings.push(r)}
+const rings=[];for(let i=0;i<4;i++){const r=new T.Mesh(new T.RingGeometry(10+i*7,10.6+i*7,96),add([0xffe28a,0x9fd0ff,0xffb0b0,0xffffff][i],{opacity:.5}));r.position.y=32;lightG.add(tag(r,'light'));rings.push(r)}
 for(let i=0;i<24;i++){const ray=new T.Mesh(new T.PlaneGeometry(1.2,120),add(0xfff2c8,{opacity:.08}));ray.position.y=32;ray.rotation.z=i/24*Math.PI*2;ray.translateY(60);lightG.add(ray)}
-const lHit=new T.Mesh(new T.SphereGeometry(30,8,8),new T.MeshBasicMaterial({visible:false}));lHit.position.y=32;lightG.add(tag(lHit,'light'));
+// 阿彌陀佛與聖眾
+const amita=new T.Group();amita.position.set(0,0,-76);amita.scale.setScalar(1.3);S.add(amita);
+const skin=M(0xf6c65a,{metalness:.55,roughness:.3,emissive:0x8a5a10,emissiveIntensity:.55}),robe=M(0xd2552a,{metalness:.25,roughness:.45,emissive:0x5a1a05,emissiveIntensity:.4}),hair=M(0x2a4aa8,{metalness:.3,roughness:.4,emissive:0x0a1a50,emissiveIntensity:.5});
+const A=(m,k)=>{amita.add(tag(m,k||'amita'));return m};
+A(new T.Mesh(new T.CylinderGeometry(7,8.5,5,8),GOLD)).position.y=2.5;
+const tp=M(0xffc4d2,{metalness:.1,roughness:.35,emissive:0xff8fb0,emissiveIntensity:.35});
+for(let L=0;L<3;L++)for(let i=0;i<16;i++){const piv=new T.Group(),pe=new T.Mesh(pG,tp);pe.scale.set(1.5,.35,2.6);pe.position.z=8.2-L*1.7;piv.position.y=5+L*.9;piv.rotation.order='YXZ';piv.rotation.y=i/16*Math.PI*2+L*.2;piv.rotation.x=-(.2+L*.32);piv.add(tag(pe,'amita'));amita.add(piv)}
+const prof=[[0,0],[9,0],[9.4,.9],[8.2,2.4],[5.6,3.1],[4.9,4.8],[5.2,7.8],[4.9,10.2],[3.8,11.8],[1.6,12.6],[0,12.7]].map(([x,y])=>new T.Vector2(x,y));
+const body=A(new T.Mesh(new T.LatheGeometry(prof,40),robe));body.position.y=7.5;body.scale.z=.85;
+const hands=A(new T.Mesh(new T.SphereGeometry(1,16,10),skin));hands.position.set(0,10.1,6.6);hands.scale.set(2.2,.7,1.2);
+A(new T.Mesh(new T.CylinderGeometry(1.2,1.4,1.6,16),skin)).position.y=20.8;
+const head=A(new T.Mesh(new T.SphereGeometry(2.5,28,20),skin));head.position.y=23.3;head.scale.y=1.12;
+const cap=A(new T.Mesh(new T.SphereGeometry(2.58,28,12,0,Math.PI*2,0,Math.PI*.4),hair));cap.position.y=23.5;cap.rotation.x=-.12;
+A(new T.Mesh(new T.SphereGeometry(1.3,20,14),hair)).position.y=26.2;
+[-1,1].forEach(sx=>{const e=A(new T.Mesh(new T.SphereGeometry(1,12,10),skin));e.position.set(sx*2.5,22.6,0);e.scale.set(.42,1.4,.6)});
+A(new T.Mesh(new T.SphereGeometry(.22,10,8),M(0xffffff,{emissive:0xffffff,emissiveIntensity:1}))).position.set(0,24.1,2.75);
+const hHalo=new T.Mesh(new T.PlaneGeometry(13,13),add(0xffe2a0,{map:glowT,opacity:.95}));hHalo.position.set(0,23.3,-3);amita.add(hHalo);
+const hRing=new T.Mesh(new T.RingGeometry(4.6,5,64),add(0xfff0c0,{opacity:.8}));hRing.position.set(0,23.3,-2.9);amita.add(hRing);
+const mand=new T.Mesh(new T.PlaneGeometry(30,38),add(0xffd890,{map:glowT,opacity:.75}));mand.position.set(0,15,-4.5);amita.add(mand);
+for(let r=0;r<3;r++){const n=12+r*4,rad=14+r*4.5;for(let i=0;i<n;i++){const a=-1.25+2.5*i/(n-1),f=new T.Group(),c=r==0?0xfff2d0:r==1?0xf0c060:0xd88a4a,mm=M(c,{metalness:.3,roughness:.4,emissive:c,emissiveIntensity:.3});
+ const bd=new T.Mesh(new T.ConeGeometry(.95,1.9,12),mm);bd.position.y=.95;f.add(tag(bd,'amita'));const hd2=new T.Mesh(new T.SphereGeometry(.45,12,8),mm);hd2.position.y=2.2;f.add(hd2);
+ const cl=new T.Sprite(new T.SpriteMaterial({map:glowT,color:0xffffff,transparent:true,opacity:.8,depthWrite:false,blending:T.AdditiveBlending,fog:false}));cl.scale.set(3.4,1.5,1);cl.position.y=.1;f.add(cl);
+ const hl=new T.Sprite(new T.SpriteMaterial({map:glowT,color:0xffe6a0,transparent:true,opacity:.6,depthWrite:false,blending:T.AdditiveBlending,fog:false}));hl.scale.set(1.8,1.8,1);hl.position.set(0,2.3,-.3);f.add(hl);
+ f.position.set(Math.sin(a)*rad,2+r*2.6,Math.cos(a)*rad*.8);f.lookAt(0,f.position.y,0);f.rotateY(Math.PI);f.rotation.y+=Math.PI;f.userData.ph=Math.random()*6;amita.add(f);assembly.push(f)}}
+// 說法：法音流出
+const DH=[['五根','信根','精進根','念根','定根','慧根'],['五力','信力','精進力','念力','定力','慧力'],['七菩提分','擇法覺分','精進覺分','喜覺分','輕安覺分','念覺分','定覺分','捨覺分'],['八聖道分','正見','正思惟','正語','正業','正命','正精進','正念','正定'],['三寶','念佛','念法','念僧']];
+const SEQ=[];DH.forEach(([g,...w])=>{SEQ.push({g,w:g,big:1});w.forEach(x=>SEQ.push({g,w:x}))});
+const txC={};function txt(w,big){const k=w+(big?1:0);if(txC[k])return txC[k];const c=document.createElement('canvas');c.width=512;c.height=128;const g=c.getContext('2d');
+ g.font=`700 ${big?76:62}px "Noto Serif TC",serif`;g.textAlign='center';g.textBaseline='middle';g.shadowColor='rgba(255,200,90,.95)';g.shadowBlur=22;g.fillStyle=big?'#fff6d8':'#ffe08a';g.fillText(w,256,66);g.fillText(w,256,66);
+ const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return txC[k]=t}
+const words=[];let preach=false,pi=0,pAcc=9;
+function emitWord(){const it=SEQ[pi%SEQ.length];pi++;const sp=new T.Sprite(new T.SpriteMaterial({map:txt(it.w,it.big),transparent:true,opacity:0,depthWrite:false,fog:false}));
+ sp.scale.set(it.big?15:12,(it.big?15:12)/4,1);sp.position.set(0,23,-64);sp.userData={t:0,vx:(Math.random()-.5)*2.4,vy:.9+Math.random()*.6};S.add(sp);words.push(sp);
+ const f=$('cF');f.hidden=false;f.textContent=it.big?`${it.g}`:`${it.g}・${it.w}`;
+ if(ac){if(it.big)[0,2,4].forEach((n,i)=>bell(PENTA[n],.12,5,i*.12));else bell(PENTA[pi%5]*2,.09,3.5)}}
+function setPreach(on){preach=on;$('cPreach').textContent=on?'暫停說法':'聽佛說法';if(on){audio();pAcc=9}}
 // 眾鳥
 const BC=[0xffffff,0x1fa39a,0x3fbf4a,0xc9a46a,0xff9ec4,0xffcf5a],wingG=new T.BufferGeometry();
 wingG.setAttribute('position',new T.Float32BufferAttribute([0,0,-.4,0,0,.4,1.6,0,.1],3));wingG.computeVertexNormals();
@@ -288,9 +326,10 @@ function pick(x,y){v2.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCame
 
 // ---------- 介面 ----------
 let cur=null;
-function show(k,go){cur=k;const h=H[k];$('cT').textContent=h.n;$('cS').textContent=h.s;$('cP').textContent=h.p;$('card').classList.remove('off');
+function show(k,go){cur=k;$('cP').hidden=k==='amita';$('cPreach').hidden=k!=='amita';if(k==='amita')setPreach(true);else{setPreach(false);$('cF').hidden=true}const h=H[k];$('cT').textContent=h.n;$('cS').textContent=h.s;$('cP').textContent=h.p;$('card').classList.remove('off');
  document.querySelectorAll('#chips button').forEach(b=>b.classList.toggle('on',b.dataset.k==k));if(go!==false)flyTo(h.v);if(music)bell(PENTA[2]*2,.08,3)}
-$('cClose').onclick=()=>{$('card').classList.add('off');document.querySelectorAll('#chips button').forEach(b=>b.classList.remove('on'));if('speechSynthesis' in window)speechSynthesis.cancel()};
+$('cPreach').onclick=()=>setPreach(!preach);
+$('cClose').onclick=()=>{setPreach(false);$('cF').hidden=true;$('card').classList.add('off');document.querySelectorAll('#chips button').forEach(b=>b.classList.remove('on'));if('speechSynthesis' in window)speechSynthesis.cancel()};
 $('cRead').onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(H[cur].s);u.lang='zh-TW';u.rate=.8;speechSynthesis.speak(u)}catch(e){}};
 $('chips').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)};
 function tab(t){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));$('sutra').classList.toggle('open',t=='sutra');$('nf').classList.toggle('open',t=='nf')}
@@ -325,6 +364,10 @@ function loop(){requestAnimationFrame(loop);const dt=Math.min(.05,clock.getDelta
  beadM.size=.8+Math.sin(t*2)*.2;net.material.opacity=.55+Math.sin(t*1.5)*.2;
  rings.forEach((r,i)=>{r.rotation.z=t*.05*(i%2?1:-1);r.scale.setScalar(1+Math.sin(t*.6+i)*.03)});halo.material.opacity=.85+Math.sin(t*.5)*.1;
  water.material.emissiveIntensity=.15+Math.sin(t)*.05;
+ skin.emissiveIntensity=.5+Math.sin(t*.8)*.1;hRing.scale.setScalar(1+Math.sin(t*1.2)*.04);mand.material.opacity=.65+Math.sin(t*.6)*.1;
+ assembly.forEach(f=>{f.position.y+=Math.sin(t*.9+f.userData.ph)*.004*mv});
+ if(preach){pAcc+=dt;if(pAcc>2.4){pAcc=0;emitWord()}}
+ for(let i=words.length-1;i>=0;i--){const w=words[i],u=w.userData;u.t+=dt;w.position.x+=u.vx*dt;w.position.y+=u.vy*dt;w.position.z+=5.5*dt;w.material.opacity=Math.min(1,u.t/.8)*Math.max(0,1-(u.t-4)/2.5);if(u.t>6.5){S.remove(w);w.material.dispose();words.splice(i,1)}}
  for(let i=rise.length-1;i>=0;i--){const s=rise[i];s.userData.t+=dt;s.position.y+=dt*4;s.material.opacity=Math.max(0,1-s.userData.t/4);if(s.userData.t>4){S.remove(s);s.material.dispose();rise.splice(i,1)}}
  R.render(S,cam)}
 place();loop();
