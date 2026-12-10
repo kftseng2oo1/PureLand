@@ -66,7 +66,7 @@ button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 </style>
 <div id="card" class="off" role="dialog" aria-live="polite">
   <h2 id="cT"></h2><blockquote id="cS"></blockquote><p id="cP"></p><p id="cF" class="fa" hidden></p>
-  <div class="row"><button class="btn solid" id="cPreach" hidden>暫停說法</button><button class="btn solid" id="cRead">朗讀經文</button><button class="btn" id="cClose">關閉</button></div>
+  <div class="row"><button class="btn solid" id="cPreach" hidden>暫停說法</button><button class="btn solid" id="cRead">朗讀</button><button class="btn" id="cVoice">聲音：曉臻</button><button class="btn" id="cClose">關閉</button></div>
 </div>
 <nav id="chips" aria-label="國土景物"></nav>
 <nav id="tabs"><button data-t="tour" class="on">遊覽</button><button data-t="sutra">經文</button><button data-t="nf">念佛</button></nav>
@@ -98,6 +98,7 @@ button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 </style>
 <section class="sheet" id="sutra" aria-label="經文"><div class="in">
   <h2>佛說阿彌陀經</h2><p class="sub">姚秦三藏法師鳩摩羅什 譯 · 依正報莊嚴段落</p>
+  <div class="row" style="margin:-6px 0 18px"><button class="btn" id="sVoice">聲音：曉臻</button></div>
   <div id="sutraBody"></div>
   <p class="note">場景為依經文意象所作的示意。整體構圖依敦煌淨土變：七寶池居中下方，主尊坐仰覆蓮座，兩側觀音、勢至與聖眾坐小蓮台，左右對稱唐風樓閣，佛前露台天樂歌舞，池中蓮花化生。觀音、勢至名號、「不鼓自鳴」與九品化生出自《觀無量壽佛經》。佛像與寶塔造形參考佛陀紀念館，眾鳥造形參考敦煌壁畫。佛前流出的法音以三十七道品中的五根、五力、七菩提分、八聖道分呈現（經中為眾鳥所演法音）。六方諸佛讚歎段及流通分從略。</p>
 </div></section>
@@ -109,6 +110,7 @@ button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
   <div class="days" id="sDays"></div>
   <label class="tog"><input type="checkbox" id="qing" checked> 每聲敲引磬</label>
   <p class="verse">願生西方淨土中　九品蓮花為父母<br>花開見佛悟無生　不退菩薩為伴侶</p>
+  <div class="row" style="justify-content:center"><button class="btn" data-say="verse" id="vSay">朗讀回向偈</button></div>
   <div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="nfReset">今日歸零</button></div>
 </div></section>
 
@@ -145,7 +147,7 @@ const SUTRA=[
  ['執持名號','舍利弗！若有善男子、善女人，聞說阿彌陀佛，執持名號，若一日、若二日、若三日、若四日、若五日、若六日、若七日，一心不亂，其人臨命終時，阿彌陀佛與諸聖眾現在其前。是人終時，心不顛倒，即得往生阿彌陀佛極樂國土。舍利弗！我見是利，故說此言。若有眾生聞是說者，應當發願，生彼國土。','children']
 ];
 const $=id=>document.getElementById(id);
-$('sutraBody').innerHTML=SUTRA.map(([h,t,k])=>`<div class="sec"><h3>${h}</h3><p>${t}</p>${k?`<button class="btn go" data-k="${k}">到景中看看</button>`:''}</div>`).join('');
+$('sutraBody').innerHTML=SUTRA.map(([h,t,k],i)=>`<div class="sec"><h3>${h}</h3><p>${t}</p><div class="row"><button class="btn go" data-say="s_${i}">朗讀</button>${k?`<button class="btn go" data-k="${k}">到景中看看</button>`:''}</div></div>`).join('');
 const CH=['amita','bodhi','dance','children','pond','lotus','pav','pagoda','birds','trees','rail','flower','light','ground'];
 $('chips').innerHTML=CH.map(k=>`<button data-k="${k}">${H[k].n}</button>`).join('');
 
@@ -582,15 +584,28 @@ function pick(x,y){v2.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCame
 
 // ---------- 介面 ----------
 let cur=null;
-function show(k,go){cur=k;$('cP').hidden=k==='amita';$('cPreach').hidden=k!=='amita';if(k==='amita')setPreach(true);else{setPreach(false);$('cF').hidden=true}const h=H[k];$('cT').textContent=h.n;$('cS').textContent=h.s;$('cP').textContent=h.p;$('card').classList.remove('off');
+function show(k,go){stopSay();cur=k;$('cP').hidden=k==='amita';$('cPreach').hidden=k!=='amita';if(k==='amita')setPreach(true);else{setPreach(false);$('cF').hidden=true}const h=H[k];$('cT').textContent=h.n;$('cS').textContent=h.s;$('cP').textContent=h.p;$('card').classList.remove('off');
  document.querySelectorAll('#chips button').forEach(b=>b.classList.toggle('on',b.dataset.k==k));if(go!==false)flyTo(h.v);if(music)bell(PENTA[2]*2,.08,3)}
 $('cPreach').onclick=()=>setPreach(!preach);
-$('cClose').onclick=()=>{setPreach(false);$('cF').hidden=true;$('card').classList.add('off');document.querySelectorAll('#chips button').forEach(b=>b.classList.remove('on'));if('speechSynthesis' in window)speechSynthesis.cancel()};
-$('cRead').onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(H[cur].s);u.lang='zh-TW';u.rate=.8;speechSynthesis.speak(u)}catch(e){}};
+$('cClose').onclick=()=>{stopSay();setPreach(false);$('cF').hidden=true;$('card').classList.add('off');document.querySelectorAll('#chips button').forEach(b=>b.classList.remove('on'));if('speechSynthesis' in window)speechSynthesis.cancel()};
+// 旁白：曉臻・曉雨（GitHub Actions 以 edge-tts 預錄；無檔時改用裝置語音）
+const VO={hsiaochen:'曉臻',hsiaoyu:'曉雨'};let voice='hsiaochen';try{voice=localStorage.getItem('jile-voice')||voice}catch(e){}
+let curAudio=null,curBtn=null;
+function stopSay(){if(curAudio){curAudio.onerror=null;curAudio.pause();curAudio=null}try{speechSynthesis.cancel()}catch(e){}if(curBtn){curBtn.textContent=curBtn.dataset.lbl;curBtn=null}}
+function webTTS(text,done){try{const u=new SpeechSynthesisUtterance(text),vs=speechSynthesis.getVoices(),re=voice=='hsiaoyu'?/HsiaoYu|曉雨/i:/HsiaoChen|曉臻/i;u.lang='zh-TW';u.rate=.85;u.voice=vs.find(v=>re.test(v.name))||vs.find(v=>/zh[-_]TW/i.test(v.lang))||null;u.onend=done;speechSynthesis.speak(u)}catch(e){done()}}
+function say(id,text,btn){const same=btn&&curBtn===btn;stopSay();if(same)return;
+ if(btn){btn.dataset.lbl=btn.dataset.lbl||btn.textContent;btn.textContent='停止';curBtn=btn}
+ const fin=()=>{if(!btn||curBtn===btn)stopSay()};let fell=false;const fb=()=>{if(fell)return;fell=true;curAudio=null;webTTS(text,fin)};
+ if(/^https?:/.test(location.protocol)){const a=new Audio('narration/'+voice+'/'+id+'.mp3');curAudio=a;a.onended=fin;a.onerror=fb;try{const pr=a.play();if(pr&&pr.catch)pr.catch(fb)}catch(e){fb()}}else fb()}
+function setVoice(v){voice=v;try{localStorage.setItem('jile-voice',v)}catch(e){}['cVoice','sVoice'].forEach(i=>$(i).textContent='聲音：'+VO[v]);stopSay()}
+setVoice(voice);
+['cVoice','sVoice'].forEach(i=>$(i).onclick=()=>setVoice(voice=='hsiaochen'?'hsiaoyu':'hsiaochen'));
+$('cRead').onclick=()=>{const h=H[cur];say('h_'+cur,h.n+'。'+h.s+h.p,$('cRead'))};
+$('vSay').onclick=()=>say('verse','願生西方淨土中，九品蓮花為父母，花開見佛悟無生，不退菩薩為伴侶。',$('vSay'));
 $('chips').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)};
 function tab(t){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));$('sutra').classList.toggle('open',t=='sutra');$('nf').classList.toggle('open',t=='nf')}
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)};
-$('sutraBody').onclick=e=>{const b=e.target.closest('[data-k]');if(b){tab('tour');show(b.dataset.k)}};
+$('sutraBody').onclick=e=>{const sb=e.target.closest('[data-say]');if(sb){const i=+sb.dataset.say.slice(2);say(sb.dataset.say,SUTRA[i][0]+'。'+SUTRA[i][1],sb);return}const b=e.target.closest('[data-k]');if(b){stopSay();tab('tour');show(b.dataset.k)}};
 
 // 念佛計數
 const KEY='jile-nianfo';let st={date:'',today:0,total:0,days:[]};

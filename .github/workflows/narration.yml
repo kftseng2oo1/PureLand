@@ -1,0 +1,30 @@
+name: 旁白錄音（曉臻・曉雨）
+on:
+  push:
+    branches: [main]
+    paths: ['narration/lines.json', 'narration/render.py', '.github/workflows/narration.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: narration
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install edge-tts
+      - run: python narration/render.py
+      - name: 提交錄音
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add narration
+          if git diff --cached --quiet; then echo "沒有變動"; exit 0; fi
+          git commit -m "旁白錄音更新（曉臻・曉雨）"
+          git push
+      - name: 觸發 Pages 重新部署
+        run: curl -s -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" https://api.github.com/repos/${{ github.repository }}/pages/builds || true
