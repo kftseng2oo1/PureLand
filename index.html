@@ -99,7 +99,7 @@ button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 <section class="sheet" id="sutra" aria-label="經文"><div class="in">
   <h2>佛說阿彌陀經</h2><p class="sub">姚秦三藏法師鳩摩羅什 譯 · 依正報莊嚴段落</p>
   <div id="sutraBody"></div>
-  <p class="note">場景為依經文意象所作的示意。佛前流出的法音以三十七道品中的五根、五力、七菩提分、八聖道分呈現（經中為眾鳥所演法音）。六方諸佛讚歎段及流通分從略。</p>
+  <p class="note">場景為依經文意象所作的示意。佛像、台座與兩側寶塔的造形參考佛陀紀念館。佛前流出的法音以三十七道品中的五根、五力、七菩提分、八聖道分呈現（經中為眾鳥所演法音）。六方諸佛讚歎段及流通分從略。</p>
 </div></section>
 <section class="sheet" id="nf" aria-label="念佛"><div class="in">
   <h2>執持名號</h2><p class="sub">若一日、若二日……若七日，一心不亂</p>
@@ -117,7 +117,8 @@ button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 {
 // ---------- 經文與景點 ----------
 const H={
- amita:{n:'阿彌陀佛說法',s:'從是西方，過十萬億佛土，有世界名曰極樂。其土有佛，號阿彌陀，今現在說法。',p:'阿彌陀佛此刻正在極樂國土說法，無量聲聞弟子與諸菩薩圍繞聽聞。佛前流出的法音，以經中眾鳥所演的五根、五力、七菩提分、八聖道分示意。',v:[0,5,-76,.45,.1,76]},
+ amita:{n:'阿彌陀佛說法',s:'從是西方，過十萬億佛土，有世界名曰極樂。其土有佛，號阿彌陀，今現在說法。',p:'阿彌陀佛此刻正在極樂國土說法，無量聲聞弟子與諸菩薩圍繞聽聞。佛前流出的法音，以經中眾鳥所演的五根、五力、七菩提分、八聖道分示意。',v:[0,4,-76,0,.25,95]},
+ pagoda:{n:'七層寶塔',s:'上有樓閣，亦以金、銀、琉璃、玻璃、硨磲、赤珠、瑪瑙而嚴飾之。',p:'通往佛前的大道兩側各有四座七層寶塔，佛座兩旁另有白色覆缽塔。造形參考佛陀紀念館的八塔與塔剎；《阿彌陀經》並未記載佛塔，這裡是示意。',v:[-14,12,-44,-.7,.18,62]},
  pond:{n:'七寶池',s:'極樂國土有七寶池，八功德水充滿其中，池底純以金沙布地。四邊階道，金、銀、琉璃、玻璃合成。',p:'寶池由七寶所成，池水具八種功德：澄淨、清冷、甘美、輕軟、潤澤、安和、除饑渴、長養諸根。池底鋪滿金沙，四面台階以四寶合成。',v:[0,.5,0,.35,.62,24]},
  lotus:{n:'四色蓮花',s:'池中蓮花，大如車輪，青色青光，黃色黃光，赤色赤光，白色白光，微妙香潔。',p:'蓮花大如車輪，每一種顏色都放出同色光明，清香而潔淨。',v:[2,1,1,.5,.42,11]},
  pav:{n:'寶池樓閣',s:'上有樓閣，亦以金、銀、琉璃、玻璃、硨磲、赤珠、瑪瑙而嚴飾之。',p:'池上的樓閣同樣以七寶莊嚴：金、銀、琉璃、玻璃、硨磲、赤珠、瑪瑙。',v:[0,5,-15,.55,.28,24]},
@@ -125,7 +126,7 @@ const H={
  rail:{n:'七重欄楯',s:'極樂國土，七重欄楯，七重羅網，七重行樹，皆是四寶周匝圍繞，是故彼國名為極樂。',p:'七層欄杆、七層寶網、七層行樹，都以金、銀、琉璃、玻璃四寶製成，層層環繞整個國土。',v:[21,1.2,21,.79,.35,12]},
  birds:{n:'種種奇妙雜色之鳥',s:'彼國常有種種奇妙雜色之鳥：白鶴、孔雀、鸚鵡、舍利、迦陵頻伽、共命之鳥。是諸眾鳥，晝夜六時出和雅音。',p:'鳥聲演說五根、五力、七菩提分、八聖道分。彼土沒有三惡道，這些鳥都是阿彌陀佛為使法音宣流而變化所作。',v:[0,9,0,.2,.22,28]},
  flower:{n:'天雨曼陀羅華',s:'彼佛國土，常作天樂，黃金為地，晝夜六時，天雨曼陀羅華。',p:'天樂常鳴，晝夜六時天降曼陀羅華。眾生每天清晨以衣祴盛花，供養他方十萬億佛，到用餐時便回到本國，飯食經行。',v:[0,10,4,-.3,.08,18]},
- light:{n:'無量光・無量壽',s:'彼佛光明無量，照十方國無所障礙，是故號為阿彌陀。',p:'「阿彌陀」意為無量光、無量壽。佛的光明遍照十方，毫無障礙；佛與國中人民的壽命，無量無邊阿僧祇劫。成佛至今已經十劫。',v:[0,30,-80,0,.12,80]},
+ light:{n:'無量光・無量壽',s:'彼佛光明無量，照十方國無所障礙，是故號為阿彌陀。',p:'「阿彌陀」意為無量光、無量壽。佛的光明遍照十方，毫無障礙；佛與國中人民的壽命，無量無邊阿僧祇劫。成佛至今已經十劫。',v:[0,36,-80,0,.12,90]},
  ground:{n:'黃金為地',s:'其國眾生，無有眾苦，但受諸樂，故名極樂。',p:'國土大地純以黃金鋪成。生在此土的眾生沒有種種苦，只受諸樂，所以名為「極樂」。',v:[0,0,12,-.4,.9,16]}
 };
 const SUTRA=[
@@ -142,7 +143,7 @@ const SUTRA=[
 ];
 const $=id=>document.getElementById(id);
 $('sutraBody').innerHTML=SUTRA.map(([h,t,k])=>`<div class="sec"><h3>${h}</h3><p>${t}</p>${k?`<button class="btn go" data-k="${k}">到景中看看</button>`:''}</div>`).join('');
-const CH=['amita','pond','lotus','pav','trees','rail','birds','flower','light','ground'];
+const CH=['amita','pagoda','pond','lotus','pav','trees','rail','birds','flower','light','ground'];
 $('chips').innerHTML=CH.map(k=>`<button data-k="${k}">${H[k].n}</button>`).join('');
 
 // 晝夜六時
@@ -231,16 +232,18 @@ const gems=[0x46e0c8,0xff7aa8,0x7fa8ff,0xffd65a,0xb48cff,0x8cf07a,0xffffff].map(
 const crownG=new T.IcosahedronGeometry(1.5,0),trunkG=new T.CylinderGeometry(.18,.28,3.4,6),postG=new T.BoxGeometry(.25,1.5,.25);
 const crownM=new T.MeshStandardMaterial({metalness:.2,roughness:.2,emissive:0x333333}),beadPos=[],beadCol=[],netPos=[];
 const dummy=new T.Object3D();
+const PAG=[];[-1,1].forEach(sx=>[-26,-38,-50].forEach((z,i)=>PAG.push([sx*(15+i*1.5),z])));PAG.push([-17,-62],[17,-62]);
+const AV=[...PAG.map(([x,z])=>[x,z,5]),[0,-76,0]];const hideAt=(x,z)=>AV.some(([ax,az,r])=>r?Math.hypot(x-ax,z-az)<r:(Math.abs(x)<22&&z<-57&&z>-95));
 for(let L=0;L<7;L++){const rr=30+L*5.5,mat=FOUR[L%4];
  [.65,1.3].forEach(h=>{const t=new T.Mesh(new T.TorusGeometry(rr,.08,6,160),mat);t.rotation.x=Math.PI/2;t.position.y=h;S.add(tag(t,'rail'))});
  const np=Math.floor(rr*Math.PI*2/2.4),posts=new T.InstancedMesh(postG,mat,np);
  for(let i=0;i<np;i++){const a=i/np*Math.PI*2;dummy.position.set(Math.cos(a)*rr,.75,Math.sin(a)*rr);dummy.rotation.set(0,-a,0);dummy.updateMatrix();posts.setMatrixAt(i,dummy.matrix)}S.add(tag(posts,'rail'));
  const tr=rr+2.6,nt=Math.floor(tr*Math.PI*2/3.4),trunks=new T.InstancedMesh(trunkG,GOLD,nt),crowns=new T.InstancedMesh(crownG,crownM,nt);
- for(let i=0;i<nt;i++){const a=(i+L*.5)/nt*Math.PI*2,x=Math.cos(a)*tr,z=Math.sin(a)*tr;
-  dummy.position.set(x,1.7,z);dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);dummy.updateMatrix();trunks.setMatrixAt(i,dummy.matrix);
-  dummy.position.set(x,4.3,z);dummy.rotation.set(Math.random(),Math.random()*3,0);dummy.scale.set(1,1.25,1);dummy.updateMatrix();crowns.setMatrixAt(i,dummy.matrix);crowns.setColorAt(i,gems[(i+L)%7]);
+ for(let i=0;i<nt;i++){const a=(i+L*.5)/nt*Math.PI*2,x=Math.cos(a)*tr,z=Math.sin(a)*tr,hd=hideAt(x,z),a3=(i+L*.5+1)/nt*Math.PI*2,hn=hideAt(Math.cos(a3)*tr,Math.sin(a3)*tr);
+  dummy.position.set(x,1.7,z);dummy.rotation.set(0,0,0);dummy.scale.setScalar(hd?0:1);dummy.updateMatrix();trunks.setMatrixAt(i,dummy.matrix);
+  dummy.position.set(x,4.3,z);dummy.rotation.set(Math.random(),Math.random()*3,0);dummy.scale.set(hd?0:1,hd?0:1.25,hd?0:1);dummy.updateMatrix();crowns.setMatrixAt(i,dummy.matrix);crowns.setColorAt(i,gems[(i+L)%7]);
   const a2=(i+L*.5+1)/nt*Math.PI*2,am=(a+a2)/2,x2=Math.cos(a2)*tr,z2=Math.sin(a2)*tr,xm=Math.cos(am)*tr,zm=Math.sin(am)*tr;
-  netPos.push(x,6,z,xm,5,zm,xm,5,zm,x2,6,z2);beadPos.push(xm,4.85,zm);const bc=gems[(i*3+L)%7];beadCol.push(bc.r,bc.g,bc.b)}
+  if(hd||hn)continue;netPos.push(x,6,z,xm,5,zm,xm,5,zm,x2,6,z2);beadPos.push(xm,4.85,zm);const bc=gems[(i*3+L)%7];beadCol.push(bc.r,bc.g,bc.b)}
  S.add(tag(trunks,'trees'));S.add(tag(crowns,'trees'))}
 const net=new T.LineSegments(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(netPos,3)),new T.LineBasicMaterial({color:0xffe08a,transparent:true,opacity:.7}));S.add(net);
 const beadG=new T.BufferGeometry();beadG.setAttribute('position',new T.Float32BufferAttribute(beadPos,3));beadG.setAttribute('color',new T.Float32BufferAttribute(beadCol,3));
@@ -250,33 +253,77 @@ const assembly=[];
 const lightG=new T.Group();lightG.position.set(0,0,-80);S.add(lightG);
 const add=(c,o)=>new T.MeshBasicMaterial(Object.assign({color:c,transparent:true,blending:T.AdditiveBlending,depthWrite:false,fog:false,side:T.DoubleSide},o));
 const pillar=new T.Mesh(new T.CylinderGeometry(4,7,140,32,1,true),add(0xffe6a8,{opacity:.28}));pillar.position.set(0,70,-8);lightG.add(tag(pillar,'light'));
-const halo=new T.Sprite(new T.SpriteMaterial({map:glowT,color:0xfff0c0,transparent:true,opacity:.95,blending:T.AdditiveBlending,depthWrite:false,fog:false}));halo.scale.set(70,70,1);halo.position.y=32;lightG.add(halo);
-const rings=[];for(let i=0;i<4;i++){const r=new T.Mesh(new T.RingGeometry(10+i*7,10.6+i*7,96),add([0xffe28a,0x9fd0ff,0xffb0b0,0xffffff][i],{opacity:.5}));r.position.y=32;lightG.add(tag(r,'light'));rings.push(r)}
-for(let i=0;i<24;i++){const ray=new T.Mesh(new T.PlaneGeometry(1.2,120),add(0xfff2c8,{opacity:.08}));ray.position.y=32;ray.rotation.z=i/24*Math.PI*2;ray.translateY(60);lightG.add(ray)}
+const halo=new T.Sprite(new T.SpriteMaterial({map:glowT,color:0xfff0c0,transparent:true,opacity:.95,blending:T.AdditiveBlending,depthWrite:false,fog:false}));halo.scale.set(80,80,1);halo.position.y=35;lightG.add(halo);
+const rings=[];for(let i=0;i<4;i++){const r=new T.Mesh(new T.RingGeometry(10+i*7,10.6+i*7,96),add([0xffe28a,0x9fd0ff,0xffb0b0,0xffffff][i],{opacity:.5}));r.position.y=35;lightG.add(tag(r,'light'));rings.push(r)}
+for(let i=0;i<24;i++){const ray=new T.Mesh(new T.PlaneGeometry(1.2,120),add(0xfff2c8,{opacity:.08}));ray.position.y=35;ray.rotation.z=i/24*Math.PI*2;ray.translateY(60);lightG.add(ray)}
 // 阿彌陀佛與聖眾
-const amita=new T.Group();amita.position.set(0,0,-76);amita.scale.setScalar(1.3);S.add(amita);
-const skin=M(0xf6c65a,{metalness:.55,roughness:.3,emissive:0x8a5a10,emissiveIntensity:.55}),robe=M(0xd2552a,{metalness:.25,roughness:.45,emissive:0x5a1a05,emissiveIntensity:.4}),hair=M(0x2a4aa8,{metalness:.3,roughness:.4,emissive:0x0a1a50,emissiveIntensity:.5});
+const amita=new T.Group();amita.position.set(0,0,-76);amita.scale.setScalar(1.15);S.add(amita);
 const A=(m,k)=>{amita.add(tag(m,k||'amita'));return m};
-A(new T.Mesh(new T.CylinderGeometry(7,8.5,5,8),GOLD)).position.y=2.5;
-const tp=M(0xffc4d2,{metalness:.1,roughness:.35,emissive:0xff8fb0,emissiveIntensity:.35});
-for(let L=0;L<3;L++)for(let i=0;i<16;i++){const piv=new T.Group(),pe=new T.Mesh(pG,tp);pe.scale.set(1.5,.35,2.6);pe.position.z=8.2-L*1.7;piv.position.y=5+L*.9;piv.rotation.order='YXZ';piv.rotation.y=i/16*Math.PI*2+L*.2;piv.rotation.x=-(.2+L*.32);piv.add(tag(pe,'amita'));amita.add(piv)}
-const prof=[[0,0],[9,0],[9.4,.9],[8.2,2.4],[5.6,3.1],[4.9,4.8],[5.2,7.8],[4.9,10.2],[3.8,11.8],[1.6,12.6],[0,12.7]].map(([x,y])=>new T.Vector2(x,y));
-const body=A(new T.Mesh(new T.LatheGeometry(prof,40),robe));body.position.y=7.5;body.scale.z=.85;
-const hands=A(new T.Mesh(new T.SphereGeometry(1,16,10),skin));hands.position.set(0,10.1,6.6);hands.scale.set(2.2,.7,1.2);
-A(new T.Mesh(new T.CylinderGeometry(1.2,1.4,1.6,16),skin)).position.y=20.8;
-const head=A(new T.Mesh(new T.SphereGeometry(2.5,28,20),skin));head.position.y=23.3;head.scale.y=1.12;
-const cap=A(new T.Mesh(new T.SphereGeometry(2.58,28,12,0,Math.PI*2,0,Math.PI*.4),hair));cap.position.y=23.5;cap.rotation.x=-.12;
-A(new T.Mesh(new T.SphereGeometry(1.3,20,14),hair)).position.y=26.2;
-[-1,1].forEach(sx=>{const e=A(new T.Mesh(new T.SphereGeometry(1,12,10),skin));e.position.set(sx*2.5,22.6,0);e.scale.set(.42,1.4,.6)});
-A(new T.Mesh(new T.SphereGeometry(.22,10,8),M(0xffffff,{emissive:0xffffff,emissiveIntensity:1}))).position.set(0,24.1,2.75);
-const hHalo=new T.Mesh(new T.PlaneGeometry(13,13),add(0xffe2a0,{map:glowT,opacity:.95}));hHalo.position.set(0,23.3,-3);amita.add(hHalo);
-const hRing=new T.Mesh(new T.RingGeometry(4.6,5,64),add(0xfff0c0,{opacity:.8}));hRing.position.set(0,23.3,-2.9);amita.add(hRing);
-const mand=new T.Mesh(new T.PlaneGeometry(30,38),add(0xffd890,{map:glowT,opacity:.75}));mand.position.set(0,15,-4.5);amita.add(mand);
+const stone=M(0xd9c8a6,{metalness:.05,roughness:.75}),dark=M(0x18223a,{metalness:.3,roughness:.4});
+const lath=(pts,m,seg)=>new T.Mesh(new T.LatheGeometry(pts.map(([x,y])=>new T.Vector2(x,y)),seg||48),m);
+// 石台（參考佛館大佛台座）
+A(new T.Mesh(new T.BoxGeometry(30,4,24),stone)).position.y=2;
+A(new T.Mesh(new T.BoxGeometry(30.4,.5,24.4),M(0xeee3cc,{roughness:.6}))).position.y=4.25;
+const band=A(new T.Mesh(new T.BoxGeometry(30.2,1.6,24.2),dark));band.position.y=2;
+A(new T.Mesh(new T.BoxGeometry(21,4,17),stone)).position.y=6.5;
+const band2=A(new T.Mesh(new T.BoxGeometry(21.2,1.2,17.2),dark));band2.position.y=6.6;
+const bowl=A(lath([[0,8.5],[7.5,8.5],[8,9.4],[11.5,10.6],[12.6,11.6],[12.4,12.3],[0,12.3]],stone));bowl.scale.z=.82;
+// 深藍亮面寶座
+const thr=A(lath([[0,12.3],[9.4,12.3],[10.3,12.8],[10.4,13.7],[9.6,14.3],[0,14.3]],M(0x16244a,{metalness:.7,roughness:.12,emissive:0x050a1a})));thr.scale.z=.8;
+// 金身
+const B0=14.3,G1=M(0xdcaa48,{metalness:.75,roughness:.32,emissive:0x5a3a08,emissiveIntensity:.5}),skin=M(0xe8bb55,{metalness:.7,roughness:.28,emissive:0x7a5010,emissiveIntensity:.55});
+const robe=G1;
+const body=A(lath([[0,0],[9,0],[9.4,.9],[8.2,2.4],[5.6,3.1],[4.9,4.8],[5.2,7.8],[4.9,10.2],[3.8,11.8],[1.6,12.6],[0,12.7]],G1,40));body.position.y=B0;body.scale.z=.85;
+const sash=A(new T.Mesh(new T.TorusGeometry(4.6,.28,8,48),G1));sash.position.set(0,B0+8,0);sash.rotation.set(Math.PI/2,.55,0);sash.scale.y=.85;
+const swT=canvasTex(128,128,g=>{g.fillStyle='#8a5a12';g.font='700 100px serif';g.textAlign='center';g.textBaseline='middle';g.fillText('卍',64,70)});
+const sw=new T.Mesh(new T.PlaneGeometry(1.7,1.7),new T.MeshBasicMaterial({map:swT,transparent:true}));sw.position.set(0,B0+8.6,4.45);amita.add(sw);
+const limb=(p1,p2,r,m)=>{const v1=new T.Vector3(...p1),v2=new T.Vector3(...p2),d=v2.clone().sub(v1),c=A(new T.Mesh(new T.CylinderGeometry(r,r*1.1,d.length(),12),m));c.position.copy(v1).add(v2).multiplyScalar(.5);c.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());const j=A(new T.Mesh(new T.SphereGeometry(r*1.1,12,8),m));j.position.copy(v1);return c};
+// 右手施無畏（舉起）
+limb([-4.4,B0+11,0],[-6.3,B0+6.6,1.6],1.1,G1);limb([-6.3,B0+6.6,1.6],[-5.7,B0+11.2,3.4],.85,G1);
+const palmR=A(new T.Mesh(new T.SphereGeometry(1,14,10),skin));palmR.position.set(-5.6,B0+12.1,3.6);palmR.scale.set(.75,1.05,.32);
+[-.45,-.15,.15,.45].forEach((dx,i)=>{const f=A(new T.Mesh(new T.CylinderGeometry(.14,.16,1.1-Math.abs(i-1.5)*.15,8),skin));f.position.set(-5.6+dx,B0+13.5,3.6)});
+const thumb=A(new T.Mesh(new T.CylinderGeometry(.15,.17,.8,8),skin));thumb.position.set(-4.85,B0+12.2,3.7);thumb.rotation.z=-.7;
+// 左手仰掌置膝
+limb([4.4,B0+11,0],[6.2,B0+6.4,1],1.1,G1);limb([6.2,B0+6.4,1],[6.3,B0+2.9,5],.85,G1);
+const palmL=A(new T.Mesh(new T.SphereGeometry(1,14,10),skin));palmL.position.set(6.3,B0+2.9,5.9);palmL.scale.set(1.25,.4,1);
+const pearl=A(new T.Mesh(new T.SphereGeometry(.45,14,10),M(0xfff6e0,{emissive:0xffe2a0,emissiveIntensity:.9})));pearl.position.set(6.3,B0+3.45,5.9);
+A(new T.Mesh(new T.CylinderGeometry(1.25,1.45,1.6,16),skin)).position.y=B0+13.4;
+const HY=B0+16,head=A(new T.Mesh(new T.SphereGeometry(2.5,28,20),skin));head.position.y=HY;head.scale.y=1.12;
+const hair=M(0x3b2c14,{metalness:.5,roughness:.45}),curlG=new T.SphereGeometry(.3,8,6),curlP=[];
+for(let i=0;i<260;i++){const y=1-i/259*.62,r=Math.sqrt(1-y*y),th=i*2.39996;if(y<.38&&Math.cos(th)>.35)continue;curlP.push([Math.cos(th)*r*2.6,HY+.35+y*2.75,Math.sin(th)*r*2.6])}
+for(let i=0;i<60;i++){const y=1-i/59*.9,r=Math.sqrt(1-y*y),th=i*2.39996;curlP.push([Math.cos(th)*r*1.45,HY+3.05+y*1.35,Math.sin(th)*r*1.45])}
+const curls=new T.InstancedMesh(curlG,hair,curlP.length);curlP.forEach((q,i)=>{dummy.position.set(...q);dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);dummy.updateMatrix();curls.setMatrixAt(i,dummy.matrix)});A(curls);
+A(new T.Mesh(new T.SphereGeometry(1.35,20,14),hair)).position.y=HY+3.05;
+[-1,1].forEach(sx=>{const e=A(new T.Mesh(new T.SphereGeometry(1,12,10),skin));e.position.set(sx*2.5,HY-.9,0);e.scale.set(.42,1.6,.6)});
+A(new T.Mesh(new T.SphereGeometry(.2,10,8),M(0xffffff,{emissive:0xffffff,emissiveIntensity:1}))).position.set(0,HY+.8,2.72);
+const faceM=M(0x4a2e0a,{metalness:.3,roughness:.5});[-1,1].forEach(sx=>{const e=A(new T.Mesh(new T.SphereGeometry(1,10,6),faceM));e.position.set(sx*.85,HY+.15,2.5);e.scale.set(.5,.07,.12);e.rotation.z=sx*.12;const br=A(new T.Mesh(new T.TorusGeometry(.6,.05,6,16,Math.PI*.8),faceM));br.position.set(sx*.85,HY+.35,2.55);br.rotation.z=Math.PI*.1});
+const nose=A(new T.Mesh(new T.ConeGeometry(.28,.8,8),skin));nose.position.set(0,HY-.35,2.75);nose.rotation.x=.25;
+const mouth=A(new T.Mesh(new T.SphereGeometry(1,10,6),M(0x8a3a1a,{roughness:.5})));mouth.position.set(0,HY-1.15,2.42);mouth.scale.set(.42,.07,.1);
+const hHalo=new T.Mesh(new T.PlaneGeometry(14,14),add(0xffe2a0,{map:glowT,opacity:.9}));hHalo.position.set(0,HY,-3);amita.add(hHalo);
+const hRing=new T.Mesh(new T.RingGeometry(4.8,5.2,64),add(0xfff0c0,{opacity:.7}));hRing.position.set(0,HY,-2.9);amita.add(hRing);
+const mand=new T.Mesh(new T.PlaneGeometry(32,40),add(0xffd890,{map:glowT,opacity:.6}));mand.position.set(0,B0+9,-4.5);amita.add(mand);
+// 兩側白色覆缽塔
+[-1,1].forEach(sx=>{const st=new T.Group();st.position.set(sx*19,0,4);amita.add(st);const w=M(0xf2ede2,{roughness:.6});
+ const sb=new T.Mesh(new T.BoxGeometry(4,2.4,4),w);sb.position.y=1.2;st.add(tag(sb,'pagoda'));const sb2=new T.Mesh(new T.CylinderGeometry(1.8,2,1.6,16),w);sb2.position.y=3.2;st.add(tag(sb2,'pagoda'));
+ const dm=new T.Mesh(new T.SphereGeometry(1.9,20,14,0,Math.PI*2,0,Math.PI/2),w);dm.position.y=4;st.add(tag(dm,'pagoda'));
+ for(let k=0;k<7;k++){const ring=new T.Mesh(new T.CylinderGeometry(.75-k*.08,.8-k*.08,.32,14),GOLD);ring.position.y=6.1+k*.4;st.add(ring)}
+ const tip=new T.Mesh(new T.SphereGeometry(.35,12,8),GOLD);tip.position.y=9.1;st.add(tip)});
 for(let r=0;r<3;r++){const n=12+r*4,rad=14+r*4.5;for(let i=0;i<n;i++){const a=-1.25+2.5*i/(n-1),f=new T.Group(),c=r==0?0xfff2d0:r==1?0xf0c060:0xd88a4a,mm=M(c,{metalness:.3,roughness:.4,emissive:c,emissiveIntensity:.3});
  const bd=new T.Mesh(new T.ConeGeometry(.95,1.9,12),mm);bd.position.y=.95;f.add(tag(bd,'amita'));const hd2=new T.Mesh(new T.SphereGeometry(.45,12,8),mm);hd2.position.y=2.2;f.add(hd2);
  const cl=new T.Sprite(new T.SpriteMaterial({map:glowT,color:0xffffff,transparent:true,opacity:.8,depthWrite:false,blending:T.AdditiveBlending,fog:false}));cl.scale.set(3.4,1.5,1);cl.position.y=.1;f.add(cl);
  const hl=new T.Sprite(new T.SpriteMaterial({map:glowT,color:0xffe6a0,transparent:true,opacity:.6,depthWrite:false,blending:T.AdditiveBlending,fog:false}));hl.scale.set(1.8,1.8,1);hl.position.set(0,2.3,-.3);f.add(hl);
- f.position.set(Math.sin(a)*rad,2+r*2.6,Math.cos(a)*rad*.8);f.lookAt(0,f.position.y,0);f.rotateY(Math.PI);f.rotation.y+=Math.PI;f.userData.ph=Math.random()*6;amita.add(f);assembly.push(f)}}
+ f.position.set(Math.sin(a)*(rad+6),6+r*2.6,Math.cos(a)*(rad+6)*.75+4);f.lookAt(0,f.position.y,0);f.rotateY(Math.PI);f.rotation.y+=Math.PI;f.userData.ph=Math.random()*6;amita.add(f);assembly.push(f)}}
+// 七層寶塔
+const wallM=M(0xdcc9a2,{metalness:.05,roughness:.7}),roofM=M(0x9a3a16,{metalness:.1,roughness:.6}),winM=M(0x2a2218,{roughness:.6}),railM=M(0xf3ead6,{roughness:.6});
+function pagoda(){const g=new T.Group(),P=(geo,m,y)=>{const o=new T.Mesh(geo,m);o.position.y=y;g.add(tag(o,'pagoda'));return o};
+ P(new T.BoxGeometry(7,1.2,7),railM,.6);let y=1.2;
+ for(let i=0;i<7;i++){const w=5.4-i*.38,h=2.3;P(new T.BoxGeometry(w*.8,h,w*.8),wallM,y+h/2);P(new T.BoxGeometry(w*.82,.45,w*.82),winM,y+h*.55);
+  P(new T.BoxGeometry(w*.92,.18,w*.92),railM,y+.15);
+  const e=P(new T.CylinderGeometry(w*.42,w*.78,.75,4,1),roofM,y+h+.2);e.rotation.y=Math.PI/4;y+=h+.55}
+ const top=P(new T.ConeGeometry(2.4,2.4,4),roofM,y+1.1);top.rotation.y=Math.PI/4;
+ [[.55,y+2.6],[.4,y+3.3],[.3,y+3.9]].forEach(([r,yy])=>P(new T.SphereGeometry(r,12,8),GOLD,yy));P(new T.CylinderGeometry(.08,.12,1.6,6),GOLD,y+4.6);
+ return g}
+PAG.forEach(([x,z])=>{const g=pagoda();g.position.set(x,0,z);g.scale.setScalar(1.25);S.add(g)});
 // 說法：法音流出
 const DH=[['五根','信根','精進根','念根','定根','慧根'],['五力','信力','精進力','念力','定力','慧力'],['七菩提分','擇法覺分','精進覺分','喜覺分','輕安覺分','念覺分','定覺分','捨覺分'],['八聖道分','正見','正思惟','正語','正業','正命','正精進','正念','正定'],['三寶','念佛','念法','念僧']];
 const SEQ=[];DH.forEach(([g,...w])=>{SEQ.push({g,w:g,big:1});w.forEach(x=>SEQ.push({g,w:x}))});
@@ -285,7 +332,7 @@ const txC={};function txt(w,big){const k=w+(big?1:0);if(txC[k])return txC[k];con
  const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return txC[k]=t}
 const words=[];let preach=false,pi=0,pAcc=9;
 function emitWord(){const it=SEQ[pi%SEQ.length];pi++;const sp=new T.Sprite(new T.SpriteMaterial({map:txt(it.w,it.big),transparent:true,opacity:0,depthWrite:false,fog:false}));
- sp.scale.set(it.big?15:12,(it.big?15:12)/4,1);sp.position.set(0,23,-64);sp.userData={t:0,vx:(Math.random()-.5)*2.4,vy:.9+Math.random()*.6};S.add(sp);words.push(sp);
+ sp.scale.set(it.big?15:12,(it.big?15:12)/4,1);sp.position.set(0,32,-67);sp.userData={t:0,vx:(Math.random()-.5)*2.4,vy:.9+Math.random()*.6};S.add(sp);words.push(sp);
  const f=$('cF');f.hidden=false;f.textContent=it.big?`${it.g}`:`${it.g}・${it.w}`;
  if(ac){if(it.big)[0,2,4].forEach((n,i)=>bell(PENTA[n],.12,5,i*.12));else bell(PENTA[pi%5]*2,.09,3.5)}}
 function setPreach(on){preach=on;$('cPreach').textContent=on?'暫停說法':'聽佛說法';if(on){audio();pAcc=9}}
@@ -310,7 +357,7 @@ const rise=[];function spawnLight(){const s=new T.Sprite(new T.SpriteMaterial({m
  s.position.set((Math.random()-.5)*PW*.8,1,(Math.random()-.5)*PD*.8);s.scale.set(2,2,1);s.userData.t=0;S.add(s);rise.push(s)}
 
 // ---------- 視角 ----------
-const O={x:0,y:2,z:-4,yaw:0,pitch:.42,dist:44};let fly=null,idle=0;
+const O={x:0,y:14,z:-60,yaw:0,pitch:.13,dist:100};let fly=null,idle=0;
 function place(){const cp=Math.cos(O.pitch);cam.position.set(O.x+O.dist*cp*Math.sin(O.yaw),O.y+O.dist*Math.sin(O.pitch),O.z+O.dist*cp*Math.cos(O.yaw));cam.lookAt(O.x,O.y,O.z)}
 function flyTo(v){const [x,y,z,yaw,pitch,dist]=v;let dy=yaw-O.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));fly={a:{...O},b:{x,y,z,yaw:O.yaw+dy,pitch,dist},t:0}}
 const ptr=new Map();let down=null,pinch=0;
