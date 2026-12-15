@@ -53,6 +53,8 @@ button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 #card .x{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:30px;line-height:1}
 #card .more{background:none;border:0;color:var(--gold);font-size:14px;min-height:36px;padding:0;text-decoration:underline;margin:-6px 0 8px}
 #card .row .btn{padding:0 15px}
+#card .row .btn[aria-pressed=true]{background:var(--gold);color:#3a2a06;border-color:var(--gold)}
+#card blockquote{margin-top:6px}#card h2:has(+ blockquote[hidden]){margin-bottom:12px}
 @media (max-width:480px){#card{padding:14px 16px 12px}#card blockquote{font-size:16px;line-height:1.75}#card .fa{font-size:18px}}
 #card blockquote{margin:0 0 10px;font-size:17px;line-height:1.85;color:var(--gold)}
 #card p{margin:0 0 12px;font-size:15px;color:var(--ink)}
@@ -69,8 +71,8 @@ button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 #tabs button.on{color:var(--gold2)}
 </style>
 <div id="card" class="off" role="dialog" aria-live="polite">
-  <button id="cClose" class="x" aria-label="關閉">×</button><h2 id="cT"></h2><blockquote id="cS"></blockquote><button id="cMore" class="more" hidden>看說明</button><p id="cP"></p><p id="cF" class="fa" hidden></p>
-  <div class="row"><button class="btn solid" id="cPreach" hidden>暫停說法</button><button class="btn solid" id="cRead">朗讀</button><button class="btn" id="cVoice">聲音：曉臻</button></div>
+  <button id="cClose" class="x" aria-label="關閉">×</button><h2 id="cT"></h2><blockquote id="cS" hidden></blockquote><p id="cP" hidden></p><p id="cF" class="fa" hidden></p>
+  <div class="row"><button class="btn" id="cBtnS" aria-pressed="false">經文</button><button class="btn" id="cBtnP" aria-pressed="false">說明</button><button class="btn solid" id="cPreach" hidden>暫停說法</button><button class="btn" id="cRead">朗讀</button><button class="btn" id="cVoice">聲音：曉臻</button></div>
 </div>
 <nav id="chips" aria-label="國土景物"></nav>
 <nav id="tabs"><button data-t="tour" class="on">遊覽</button><button data-t="sutra">經文</button><button data-t="nf">念佛</button></nav>
@@ -624,10 +626,11 @@ function pick(x,y){v2.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCame
 
 // ---------- 介面 ----------
 let cur=null;
-function show(k,go){stopSay();cur=k;const compact=k==='amita'||k==='huafo';$('cP').hidden=compact;$('cMore').hidden=!compact;const pk=k==='amita'||k==='huafo';$('cPreach').hidden=!pk;if(pk)setPreach(true);else{setPreach(false);$('cF').hidden=true}const h=H[k];$('cT').textContent=h.n;$('cS').textContent=h.s;$('cP').textContent=h.p;$('card').classList.remove('off');
+function show(k,go){stopSay();cur=k;togCard('cS',false);togCard('cP',false);const pk=k==='amita'||k==='huafo';$('cPreach').hidden=!pk;if(pk)setPreach(true);else{setPreach(false);$('cF').hidden=true}const h=H[k];$('cT').textContent=h.n;$('cS').textContent=h.s;$('cP').textContent=h.p;$('card').classList.remove('off');
  document.querySelectorAll('#chips button').forEach(b=>b.classList.toggle('on',b.dataset.k==k));if(go!==false)flyTo(h.v);if(music)bell(PENTA[2]*2,.08,3)}
 $('cPreach').onclick=()=>setPreach(!preach);
-$('cMore').onclick=()=>{$('cP').hidden=false;$('cMore').hidden=true};
+function togCard(id,on){const el=$(id),b=$(id=='cS'?'cBtnS':'cBtnP');if(on===undefined)on=el.hidden;el.hidden=!on;b.setAttribute('aria-pressed',on)}
+$('cBtnS').onclick=()=>togCard('cS');$('cBtnP').onclick=()=>togCard('cP');
 $('cClose').onclick=()=>{stopSay();setPreach(false);$('cF').hidden=true;$('card').classList.add('off');document.querySelectorAll('#chips button').forEach(b=>b.classList.remove('on'));if('speechSynthesis' in window)speechSynthesis.cancel()};
 // 旁白：曉臻・曉雨（GitHub Actions 以 edge-tts 預錄；無檔時改用裝置語音）
 const VO={hsiaochen:'曉臻',hsiaoyu:'曉雨'};let voice='hsiaochen';try{voice=localStorage.getItem('jile-voice')||voice}catch(e){}
