@@ -32,7 +32,7 @@ button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 #c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
 #load{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#3a4f9a,#14275a 70%);color:var(--gold2);font-size:20px;letter-spacing:.2em;z-index:20;transition:opacity 1s}
 #load small{display:block;text-align:center;font-size:14px;color:var(--mute);letter-spacing:.05em;margin-top:8px}
-.top{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:calc(env(safe-area-inset-top) + 12px) max(16px,env(safe-area-inset-right)) 24px max(16px,env(safe-area-inset-left));background:linear-gradient(rgba(12,22,52,.55),transparent);pointer-events:none;z-index:5}
+.top{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:calc(env(safe-area-inset-top) + 12px) max(16px,env(safe-area-inset-right)) 24px max(16px,env(safe-area-inset-left));background:linear-gradient(rgba(12,22,52,.82),rgba(12,22,52,.45) 60%,transparent);pointer-events:none;z-index:5}
 .top h1{margin:0;font-size:32px;line-height:1.05;color:var(--gold2);letter-spacing:.12em;text-shadow:0 2px 12px rgba(0,0,0,.45)}
 .top p{margin:4px 0 0;font-size:14px;color:var(--ink);text-shadow:0 1px 6px rgba(0,0,0,.6)}
 #shi{color:var(--gold)}
@@ -49,7 +49,11 @@ button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 <style>
 #card{position:fixed;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:calc(env(safe-area-inset-bottom) + 124px);max-width:560px;margin:0 auto;background:var(--deep);border:1px solid rgba(243,207,122,.45);border-radius:18px;padding:18px 20px 14px;z-index:6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);max-height:52vh;overflow:auto;transition:opacity .35s,transform .35s}
 #card.off{opacity:0;transform:translateY(16px);pointer-events:none}
-#card h2{margin:0 0 8px;font-size:22px;color:var(--gold2);letter-spacing:.08em}
+#card h2{margin:0 40px 8px 0;font-size:22px;color:var(--gold2);letter-spacing:.08em}
+#card .x{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:30px;line-height:1}
+#card .more{background:none;border:0;color:var(--gold);font-size:14px;min-height:36px;padding:0;text-decoration:underline;margin:-6px 0 8px}
+#card .row .btn{padding:0 15px}
+@media (max-width:480px){#card{padding:14px 16px 12px}#card blockquote{font-size:16px;line-height:1.75}#card .fa{font-size:18px}}
 #card blockquote{margin:0 0 10px;font-size:17px;line-height:1.85;color:var(--gold)}
 #card p{margin:0 0 12px;font-size:15px;color:var(--ink)}
 #card .fa{font-size:20px;color:var(--gold2);letter-spacing:.15em;text-align:center;padding:6px 0;border-top:1px solid rgba(243,207,122,.3);border-bottom:1px solid rgba(243,207,122,.3)}
@@ -65,8 +69,8 @@ button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 #tabs button.on{color:var(--gold2)}
 </style>
 <div id="card" class="off" role="dialog" aria-live="polite">
-  <h2 id="cT"></h2><blockquote id="cS"></blockquote><p id="cP"></p><p id="cF" class="fa" hidden></p>
-  <div class="row"><button class="btn solid" id="cPreach" hidden>暫停說法</button><button class="btn solid" id="cRead">朗讀</button><button class="btn" id="cVoice">聲音：曉臻</button><button class="btn" id="cClose">關閉</button></div>
+  <button id="cClose" class="x" aria-label="關閉">×</button><h2 id="cT"></h2><blockquote id="cS"></blockquote><button id="cMore" class="more" hidden>看說明</button><p id="cP"></p><p id="cF" class="fa" hidden></p>
+  <div class="row"><button class="btn solid" id="cPreach" hidden>暫停說法</button><button class="btn solid" id="cRead">朗讀</button><button class="btn" id="cVoice">聲音：曉臻</button></div>
 </div>
 <nav id="chips" aria-label="國土景物"></nav>
 <nav id="tabs"><button data-t="tour" class="on">遊覽</button><button data-t="sutra">經文</button><button data-t="nf">念佛</button></nav>
@@ -455,20 +459,21 @@ const hfG=new T.BufferGeometry();hfG.setAttribute('position',new T.Float32Buffer
 const hfM=new T.PointsMaterial({size:1.6,map:hfT,transparent:true,depthWrite:false,fog:false,opacity:.95});
 const hfP=new T.Points(hfG,hfM);const hfGrp=new T.Group();hfGrp.position.set(...HC);hfGrp.add(hfP);S.add(hfGrp);
 // 近處立體化佛（坐蓮・頭光）與化菩薩
-const miniBody=new T.LatheGeometry([[0,0],[.75,0],[.8,.12],[.55,.3],[.42,.45],[.45,.8],[.3,1.05],[0,1.1]].map(([x,y])=>new T.Vector2(x,y)),12),miniHead=new T.SphereGeometry(.24,10,8),miniHalo=new T.CircleGeometry(.75,20),miniSeat=new T.CylinderGeometry(.85,.55,.22,10);
-const MP=[];for(let k=0;k<6;k++){const r=8.5+k*1.75,n=Math.floor(r*Math.PI*2/1.75);for(let i=0;i<n;i++){const a=i/n*Math.PI*2+k*.2,y=HC[1]+Math.sin(a)*r*.85;if(y<3)continue;MP.push([HC[0]+Math.cos(a)*r,y,HC[2]+.6,k/5])}}
-const mN=MP.length,mB=new T.InstancedMesh(miniBody,M(0xe8b84e,{metalness:.6,roughness:.3,emissive:0x8a5a10,emissiveIntensity:.6}),mN),mH=new T.InstancedMesh(miniHead,M(0xf0c860,{metalness:.6,roughness:.3,emissive:0x8a5a10,emissiveIntensity:.6}),mN),
- mL=new T.InstancedMesh(miniHalo,new T.MeshBasicMaterial({map:glowT,color:0xfff0c0,transparent:true,blending:T.AdditiveBlending,depthWrite:false,fog:false}),mN),mS=new T.InstancedMesh(miniSeat,M(0xff9ec0,{roughness:.4,emissive:0xff7aa0,emissiveIntensity:.35}),mN);
-[mB,mH,mL,mS].forEach(m=>{m.frustumCulled=false;S.add(tag(m,'huafo'))});
+
+const MP=[];for(let k=0;k<6;k++){const r=9+k*2.05,n=Math.floor(r*Math.PI*2/2.1);for(let i=0;i<n;i++){const a=i/n*Math.PI*2+k*.2,y=HC[1]+Math.sin(a)*r*.85;if(y<3)continue;MP.push([HC[0]+Math.cos(a)*r,y,HC[2]+.6,k/5])}}
+const mN=MP.length,bake=(g,sx,sy,sz,x,y,z)=>{g.scale(sx,sy,sz);g.translate(x,y,z);return g};
+const goldM=M(0xe8b84e,{metalness:.6,roughness:.3,emissive:0x8a5a10,emissiveIntensity:.6}),hairM=M(0x2a3f90,{roughness:.4,emissive:0x0a1440,emissiveIntensity:.5}),
+ haloM=new T.MeshBasicMaterial({map:glowT,color:0xfff2c0,transparent:true,blending:T.AdditiveBlending,depthWrite:false,fog:false}),mandM=new T.MeshBasicMaterial({map:glowT,color:0xffd890,transparent:true,opacity:.5,blending:T.AdditiveBlending,depthWrite:false,fog:false}),seatM=M(0xff9ec0,{roughness:.4,emissive:0xff7aa0,emissiveIntensity:.35}),robeM=M(0xffffff,{roughness:.5,metalness:.1,emissive:0x221810,emissiveIntensity:.4}),ringM=new T.MeshBasicMaterial({color:0xd8962a,side:T.DoubleSide,fog:false});
+const MINI=[[bake(new T.CylinderGeometry(1,.7,1,14),.75,.18,.55,0,.09,0),seatM],[bake(new T.SphereGeometry(1,14,8),.62,.24,.42,0,.3,.05),robeM],[bake(new T.CylinderGeometry(.33,.4,.58,12),1,1,.75,0,.76,0),robeM],[bake(new T.CylinderGeometry(.09,.11,.14,8),1,1,1,0,1.1,0),goldM],
+ [bake(new T.SphereGeometry(.21,12,10),1,1.08,1,0,1.3,0),goldM],[bake(new T.SphereGeometry(.225,12,6,0,Math.PI*2,0,Math.PI*.45),1,1,1,0,1.33,-.01),hairM],[bake(new T.SphereGeometry(.1,8,6),1,1,1,0,1.55,-.02),hairM],
+ [bake(new T.CircleGeometry(.45,20),1,1,1,0,1.3,-.22),haloM],[bake(new T.CircleGeometry(.72,20),1,1.25,1,0,.8,-.3),mandM],[bake(new T.RingGeometry(.38,.44,24),1,1,1,0,1.3,-.2),ringM],[bake(new T.RingGeometry(.66,.72,28),1,1.25,1,0,.8,-.28),ringM]].map(([g,m])=>{const im=new T.InstancedMesh(g,m,mN);im.frustumCulled=false;S.add(tag(im,'huafo'));return im});
+const mL=MINI[7];{const RC=[0xc0402a,0x3f9a7a,0x2f6fb8,0xd8a040].map(c=>new T.Color(c));for(let i=0;i<mN;i++){MINI[1].setColorAt(i,RC[i%4]);MINI[2].setColorAt(i,RC[i%4])}}
 const atP=[];MP.forEach(([x,y,z])=>{atP.push(x-.9,y+.25,z+.1,x+.9,y+.25,z+.1)});
 const atG=new T.BufferGeometry();atG.setAttribute('position',new T.Float32BufferAttribute(atP,3));atG.setDrawRange(0,0);
 const atM=new T.PointsMaterial({size:.55,map:glowT,color:0xdff0ff,transparent:true,depthWrite:false,blending:T.AdditiveBlending,fog:false});S.add(new T.Points(atG,atM));
 let hf=0,hfLast=-1,mAcc=0;
-function setMini(){let shown=0;MP.forEach(([x,y,z,t],i)=>{const s=Math.max(0,Math.min(1,(hf*1.5-t)*3.5));if(s>.95)shown=i+1;
- dummy.quaternion.identity();dummy.scale.setScalar(s||1e-4);dummy.position.set(x,y-.35*s,z);dummy.updateMatrix();mS.setMatrixAt(i,dummy.matrix);
- dummy.position.set(x,y-.25*s,z);dummy.updateMatrix();mB.setMatrixAt(i,dummy.matrix);dummy.position.set(x,y+1.05*s,z);dummy.updateMatrix();mH.setMatrixAt(i,dummy.matrix);
- dummy.position.set(x,y+.9*s,z-.15);dummy.updateMatrix();mL.setMatrixAt(i,dummy.matrix)});
- [mB,mH,mL,mS].forEach(m=>m.instanceMatrix.needsUpdate=true);atG.setDrawRange(0,shown*2);hfG.setDrawRange(0,Math.floor(HN*Math.max(0,hf*1.25-.25)))}
+function setMini(){let shown=0;MP.forEach(([x,y,z,t],i)=>{const s=Math.max(0,Math.min(1,(hf*1.5-t)*3.5));if(s>.95)shown=i+1;dummy.quaternion.identity();dummy.scale.setScalar((s||1e-4)*1.15);dummy.position.set(x,y-.5,z);dummy.updateMatrix();MINI.forEach(m=>m.setMatrixAt(i,dummy.matrix))});
+ MINI.forEach(m=>m.instanceMatrix.needsUpdate=true);atG.setDrawRange(0,shown*2);hfG.setDrawRange(0,Math.floor(HN*Math.max(0,hf*1.25-.25)))}
 setMini();
 function miniWord(){const i=Math.floor(Math.random()*MP.length),[x,y,z,t]=MP[i];if(hf*1.5-t<.3)return;const it=SEQ[Math.floor(Math.random()*SEQ.length)];
  const sp=new T.Sprite(new T.SpriteMaterial({map:txt(it.w,it.big),transparent:true,opacity:0,depthWrite:false,fog:false}));sp.scale.set(3.6,.9,1);sp.position.set(x,y+1.6,z+.5);sp.userData={t:0,vx:(Math.random()-.5)*.6,vy:.5};S.add(sp);words.push(sp)}
@@ -619,9 +624,10 @@ function pick(x,y){v2.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCame
 
 // ---------- 介面 ----------
 let cur=null;
-function show(k,go){stopSay();cur=k;$('cP').hidden=k==='amita';const pk=k==='amita'||k==='huafo';$('cPreach').hidden=!pk;if(pk)setPreach(true);else{setPreach(false);$('cF').hidden=true}const h=H[k];$('cT').textContent=h.n;$('cS').textContent=h.s;$('cP').textContent=h.p;$('card').classList.remove('off');
+function show(k,go){stopSay();cur=k;const compact=k==='amita'||k==='huafo';$('cP').hidden=compact;$('cMore').hidden=!compact;const pk=k==='amita'||k==='huafo';$('cPreach').hidden=!pk;if(pk)setPreach(true);else{setPreach(false);$('cF').hidden=true}const h=H[k];$('cT').textContent=h.n;$('cS').textContent=h.s;$('cP').textContent=h.p;$('card').classList.remove('off');
  document.querySelectorAll('#chips button').forEach(b=>b.classList.toggle('on',b.dataset.k==k));if(go!==false)flyTo(h.v);if(music)bell(PENTA[2]*2,.08,3)}
 $('cPreach').onclick=()=>setPreach(!preach);
+$('cMore').onclick=()=>{$('cP').hidden=false;$('cMore').hidden=true};
 $('cClose').onclick=()=>{stopSay();setPreach(false);$('cF').hidden=true;$('card').classList.add('off');document.querySelectorAll('#chips button').forEach(b=>b.classList.remove('on'));if('speechSynthesis' in window)speechSynthesis.cancel()};
 // 旁白：曉臻・曉雨（GitHub Actions 以 edge-tts 預錄；無檔時改用裝置語音）
 const VO={hsiaochen:'曉臻',hsiaoyu:'曉雨'};let voice='hsiaochen';try{voice=localStorage.getItem('jile-voice')||voice}catch(e){}
@@ -664,7 +670,7 @@ function loop(){requestAnimationFrame(loop);const dt=Math.min(.05,clock.getDelta
  if(fly){fly.t=Math.min(1,fly.t+dt/1.6);const e=fly.t<.5?2*fly.t*fly.t:1-(-2*fly.t+2)**2/2;for(const k in fly.b)O[k]=fly.a[k]+(fly.b[k]-fly.a[k])*e;if(fly.t>=1)fly=null}
  else if(ptr.size==0){idle+=dt;if(idle>6&&!reduce)O.yaw+=dt*.04}
  place();
- vo+=((cardEl.classList.contains('off')?0:.2)-vo)*Math.min(1,dt*4);cam.setViewOffset(innerWidth,innerHeight,0,innerHeight*vo,innerWidth,innerHeight);
+ let wv=0;if(!cardEl.classList.contains('off')){const tp=cardEl.getBoundingClientRect().top;wv=Math.max(0,Math.min(.42,(innerHeight/2-(90+tp)/2)/innerHeight))}vo+=(wv-vo)*Math.min(1,dt*4);cam.setViewOffset(innerWidth,innerHeight,0,innerHeight*vo,innerWidth,innerHeight);
  lotus.forEach(g=>{const u=g.userData;g.position.y=u.y0+Math.sin(t*.8+u.ph)*.05;if(u.gl)u.gl.material.opacity=.28+Math.sin(t*1.3+u.ph)*.1});
  kids.forEach(c=>{const u=c.userData;c.rotation.y=Math.sin(t*.6+u.ph)*.5*mv;if(!u.pose)c.rotation.x=.25+Math.sin(t*1.2+u.ph)*.12*mv});
  waterT.offset.set(t*.012*mv,t*.007*mv);
