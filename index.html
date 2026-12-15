@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>極樂國土</title>
-<meta name="claude:search" content="依《佛說阿彌陀經》經文描繪的西方極樂世界 3D 互動場景。可拖曳旋轉、縮放，點選阿彌陀佛說法、觀音勢至、天樂歌舞（反彈琵琶舞伎與樂隊）、蓮花化生童子、唐風樓閣、七寶池、蓮花、七重行樹與羅網、欄楯、樓閣、眾鳥、天雨曼陀羅華與無量光，閱讀對應經文與白話說明。附有天樂音效、經文全段閱讀與念佛計數器。淨土、佛教、念佛、阿彌陀佛。">
+<meta name="claude:search" content="依《佛說阿彌陀經》經文描繪的西方極樂世界 3D 互動場景。可拖曳旋轉、縮放，點選阿彌陀佛說法（圓光中湧現無數化佛）、觀音勢至、天樂歌舞（反彈琵琶舞伎與樂隊）、蓮花化生童子、唐風樓閣、七寶池、蓮花、七重行樹與羅網、欄楯、樓閣、眾鳥、天雨曼陀羅華與無量光，閱讀對應經文與白話說明。附有天樂音效、經文全段閱讀與念佛計數器。淨土、佛教、念佛、阿彌陀佛。">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#14275a">
 <link rel="manifest" href="manifest.json">
@@ -119,7 +119,8 @@ button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 {
 // ---------- 經文與景點 ----------
 const H={
- amita:{n:'阿彌陀佛說法',s:'從是西方，過十萬億佛土，有世界名曰極樂。其土有佛，號阿彌陀，今現在說法。',p:'阿彌陀佛坐在池中高台的仰覆蓮座上說法，蓮瓣以石青、石綠、朱砂、土紅交錯。佛前流出的法音，以經中眾鳥所演的五根、五力、七菩提分、八聖道分示意。',v:[0,15,-52,0,.18,60]},
+ amita:{n:'阿彌陀佛說法',s:'從是西方，過十萬億佛土，有世界名曰極樂。其土有佛，號阿彌陀，今現在說法。',p:'阿彌陀佛坐在池中高台的仰覆蓮座上說法，蓮瓣以石青、石綠、朱砂、土紅交錯。說法時，圓光中湧現無數化佛，一一化佛亦演說法音。佛前流出的法音，以經中眾鳥所演的五根、五力、七菩提分、八聖道分示意。',v:[0,15,-52,0,.18,60]},
+ huafo:{n:'光中化佛',s:'彼佛圓光，如百億三千大千世界。於圓光中，有百萬億那由他恆河沙化佛；一一化佛，亦有眾多無數化菩薩，以為侍者。',p:'阿彌陀佛說法時，圓光中現出無數化佛，由內向外一圈圈湧現，每尊化佛坐在蓮座上，有頭光，兩旁有化菩薩隨侍；一一化佛也在光中演說法音。經文出自《觀無量壽佛經》第九觀；《阿彌陀經》說彼佛光明無量，照十方國無所障礙。',v:[0,20,-58,0,.1,95]},
  bodhi:{n:'觀音勢至・聖眾',s:'彼佛有無量無邊聲聞弟子，皆阿羅漢，非是算數之所能知；諸菩薩眾，亦復如是。',p:'主尊兩側是觀世音菩薩與大勢至菩薩，各坐小蓮台；左右台上諸大菩薩與聲聞弟子依遠近錯落排列，都坐在小蓮座上。兩位菩薩的名號見《觀無量壽佛經》。',v:[13.5,6,-50,.55,.14,24]},
  dance:{n:'天樂歌舞',s:'彼佛國土，常作天樂。',p:'佛前水中露台上，兩位舞伎披帛飛舞，一作反彈琵琶，一作舉臂旋身；兩側樂隊奏琵琶、箜篌、橫笛、排簫、腰鼓、鈸、笙、阮咸；空中繫著飄帶的樂器不鼓自鳴（語出《觀無量壽佛經》）。點觸舞伎與每件樂器，可聽見各自的聲音。',v:[0,3,-22,.3,.3,26]},
  children:{n:'蓮花化生',s:'若有眾生聞是說者，應當發願，生彼國土。',p:'池面的蓮花有含苞、半開與盛開，花中坐著化生童子，有的合掌禮佛，有的探身嬉戲，表現往生者在蓮花中化生。九品往生之說見《觀無量壽佛經》。',v:[0,1.5,0,.3,.35,11]},
@@ -148,7 +149,7 @@ const SUTRA=[
 ];
 const $=id=>document.getElementById(id);
 $('sutraBody').innerHTML=SUTRA.map(([h,t,k],i)=>`<div class="sec"><h3>${h}</h3><p>${t}</p><div class="row"><button class="btn go" data-say="s_${i}">朗讀</button>${k?`<button class="btn go" data-k="${k}">到景中看看</button>`:''}</div></div>`).join('');
-const CH=['amita','bodhi','dance','children','pond','lotus','pav','pagoda','birds','trees','rail','flower','light','ground'];
+const CH=['amita','huafo','bodhi','dance','children','pond','lotus','pav','pagoda','birds','trees','rail','flower','light','ground'];
 $('chips').innerHTML=CH.map(k=>`<button data-k="${k}">${H[k].n}</button>`).join('');
 
 // 晝夜六時
@@ -442,6 +443,40 @@ function emitWord(){const it=SEQ[pi%SEQ.length];pi++;const sp=new T.Sprite(new T
  const f=$('cF');f.hidden=false;f.textContent=it.big?`${it.g}`:`${it.g}・${it.w}`;
  if(ac){if(it.big)[0,2,4].forEach((n,i)=>bell(PENTA[n],.12,5,i*.12));else bell(PENTA[pi%5]*2,.09,3.5)}}
 function setPreach(on){preach=on;$('cPreach').textContent=on?'暫停說法':'聽佛說法';if(on){audio();pAcc=9}}
+// 光中化佛：說法時圓光中湧現無數化佛，一一化佛亦演法音，化菩薩隨侍
+const HC=[0,22,-61];
+const hfT=canvasTex(64,64,g=>{const r=g.createRadialGradient(32,30,0,32,30,30);r.addColorStop(0,'rgba(255,240,190,.55)');r.addColorStop(1,'rgba(255,220,140,0)');g.fillStyle=r;g.fillRect(0,0,64,64);
+ g.fillStyle='#ffd25a';g.beginPath();g.ellipse(32,48,15,8,0,0,7);g.fill();g.beginPath();g.moveTo(22,46);g.quadraticCurveTo(32,20,42,46);g.fill();
+ g.fillStyle='#ffe28a';g.beginPath();g.arc(32,24,6.5,0,7);g.fill();g.fillStyle='#3a4fa0';g.beginPath();g.arc(32,20,4.5,Math.PI,0);g.fill();g.beginPath();g.arc(32,16,2.6,0,7);g.fill()});
+const HN=2600,hp=[],hr=[];
+for(let i=0;i<HN;i++){const r=17+Math.pow(Math.random(),.8)*26,a=Math.random()*Math.PI*2;hr.push([r,Math.cos(a)*r,Math.sin(a)*r*.55,-Math.random()*6])}
+hr.sort((a,b)=>a[0]-b[0]).forEach(([r,x,y,z])=>hp.push(x,y,z));
+const hfG=new T.BufferGeometry();hfG.setAttribute('position',new T.Float32BufferAttribute(hp,3));hfG.setDrawRange(0,0);
+const hfM=new T.PointsMaterial({size:1.6,map:hfT,transparent:true,depthWrite:false,fog:false,opacity:.95});
+const hfP=new T.Points(hfG,hfM);const hfGrp=new T.Group();hfGrp.position.set(...HC);hfGrp.add(hfP);S.add(hfGrp);
+// 近處立體化佛（坐蓮・頭光）與化菩薩
+const miniBody=new T.LatheGeometry([[0,0],[.75,0],[.8,.12],[.55,.3],[.42,.45],[.45,.8],[.3,1.05],[0,1.1]].map(([x,y])=>new T.Vector2(x,y)),12),miniHead=new T.SphereGeometry(.24,10,8),miniHalo=new T.CircleGeometry(.75,20),miniSeat=new T.CylinderGeometry(.85,.55,.22,10);
+const MP=[];for(let k=0;k<6;k++){const r=8.5+k*1.75,n=Math.floor(r*Math.PI*2/1.75);for(let i=0;i<n;i++){const a=i/n*Math.PI*2+k*.2,y=HC[1]+Math.sin(a)*r*.85;if(y<3)continue;MP.push([HC[0]+Math.cos(a)*r,y,HC[2]+.6,k/5])}}
+const mN=MP.length,mB=new T.InstancedMesh(miniBody,M(0xe8b84e,{metalness:.6,roughness:.3,emissive:0x8a5a10,emissiveIntensity:.6}),mN),mH=new T.InstancedMesh(miniHead,M(0xf0c860,{metalness:.6,roughness:.3,emissive:0x8a5a10,emissiveIntensity:.6}),mN),
+ mL=new T.InstancedMesh(miniHalo,new T.MeshBasicMaterial({map:glowT,color:0xfff0c0,transparent:true,blending:T.AdditiveBlending,depthWrite:false,fog:false}),mN),mS=new T.InstancedMesh(miniSeat,M(0xff9ec0,{roughness:.4,emissive:0xff7aa0,emissiveIntensity:.35}),mN);
+[mB,mH,mL,mS].forEach(m=>{m.frustumCulled=false;S.add(tag(m,'huafo'))});
+const atP=[];MP.forEach(([x,y,z])=>{atP.push(x-.9,y+.25,z+.1,x+.9,y+.25,z+.1)});
+const atG=new T.BufferGeometry();atG.setAttribute('position',new T.Float32BufferAttribute(atP,3));atG.setDrawRange(0,0);
+const atM=new T.PointsMaterial({size:.55,map:glowT,color:0xdff0ff,transparent:true,depthWrite:false,blending:T.AdditiveBlending,fog:false});S.add(new T.Points(atG,atM));
+let hf=0,hfLast=-1,mAcc=0;
+function setMini(){let shown=0;MP.forEach(([x,y,z,t],i)=>{const s=Math.max(0,Math.min(1,(hf*1.5-t)*3.5));if(s>.95)shown=i+1;
+ dummy.quaternion.identity();dummy.scale.setScalar(s||1e-4);dummy.position.set(x,y-.35*s,z);dummy.updateMatrix();mS.setMatrixAt(i,dummy.matrix);
+ dummy.position.set(x,y-.25*s,z);dummy.updateMatrix();mB.setMatrixAt(i,dummy.matrix);dummy.position.set(x,y+1.05*s,z);dummy.updateMatrix();mH.setMatrixAt(i,dummy.matrix);
+ dummy.position.set(x,y+.9*s,z-.15);dummy.updateMatrix();mL.setMatrixAt(i,dummy.matrix)});
+ [mB,mH,mL,mS].forEach(m=>m.instanceMatrix.needsUpdate=true);atG.setDrawRange(0,shown*2);hfG.setDrawRange(0,Math.floor(HN*Math.max(0,hf*1.25-.25)))}
+setMini();
+function miniWord(){const i=Math.floor(Math.random()*MP.length),[x,y,z,t]=MP[i];if(hf*1.5-t<.3)return;const it=SEQ[Math.floor(Math.random()*SEQ.length)];
+ const sp=new T.Sprite(new T.SpriteMaterial({map:txt(it.w,it.big),transparent:true,opacity:0,depthWrite:false,fog:false}));sp.scale.set(3.6,.9,1);sp.position.set(x,y+1.6,z+.5);sp.userData={t:0,vx:(Math.random()-.5)*.6,vy:.5};S.add(sp);words.push(sp)}
+function updHuafo(dt,t){const want=preach?1:0;if(Math.abs(want-hf)>.001){hf+=Math.sign(want-hf)*Math.min(Math.abs(want-hf),dt*(want?.28:.6))}
+ if(Math.abs(hf-hfLast)>.002){setMini();hfLast=hf}
+ hfGrp.rotation.z=t*.015;hfM.opacity=.85+Math.sin(t*1.7)*.1;mL.material.opacity=.75+Math.sin(t*2.1)*.2;atM.size=.5+Math.sin(t*2.6)*.08;
+ if(preach&&hf>.4){mAcc+=dt;if(mAcc>.55){mAcc=0;miniWord()}}}
+
 // 眾鳥（造形參考敦煌壁畫）
 const MC={},mc=c=>MC[c]||(MC[c]=M(c,{metalness:.1,roughness:.6,side:T.DoubleSide,emissive:c,emissiveIntensity:.12}));
 const fG2=new T.SphereGeometry(1,10,5),SK=0xf6e8d8;
@@ -584,7 +619,7 @@ function pick(x,y){v2.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCame
 
 // ---------- 介面 ----------
 let cur=null;
-function show(k,go){stopSay();cur=k;$('cP').hidden=k==='amita';$('cPreach').hidden=k!=='amita';if(k==='amita')setPreach(true);else{setPreach(false);$('cF').hidden=true}const h=H[k];$('cT').textContent=h.n;$('cS').textContent=h.s;$('cP').textContent=h.p;$('card').classList.remove('off');
+function show(k,go){stopSay();cur=k;$('cP').hidden=k==='amita';const pk=k==='amita'||k==='huafo';$('cPreach').hidden=!pk;if(pk)setPreach(true);else{setPreach(false);$('cF').hidden=true}const h=H[k];$('cT').textContent=h.n;$('cS').textContent=h.s;$('cP').textContent=h.p;$('card').classList.remove('off');
  document.querySelectorAll('#chips button').forEach(b=>b.classList.toggle('on',b.dataset.k==k));if(go!==false)flyTo(h.v);if(music)bell(PENTA[2]*2,.08,3)}
 $('cPreach').onclick=()=>setPreach(!preach);
 $('cClose').onclick=()=>{stopSay();setPreach(false);$('cF').hidden=true;$('card').classList.add('off');document.querySelectorAll('#chips button').forEach(b=>b.classList.remove('on'));if('speechSynthesis' in window)speechSynthesis.cancel()};
@@ -648,6 +683,7 @@ function loop(){requestAnimationFrame(loop);const dt=Math.min(.05,clock.getDelta
  water.material.emissiveIntensity=.12+Math.sin(t)*.04;
  skin.emissiveIntensity=.5+Math.sin(t*.8)*.1;hRing.scale.setScalar(1+Math.sin(t*1.2)*.04);mand.material.opacity=.65+Math.sin(t*.6)*.1;
  assembly.forEach(f=>{f.position.y+=Math.sin(t*.9+f.userData.ph)*.004*mv});
+ updHuafo(dt,t);
  if(preach){pAcc+=dt;if(pAcc>2.4){pAcc=0;emitWord()}}
  for(let i=words.length-1;i>=0;i--){const w=words[i],u=w.userData;u.t+=dt;w.position.x+=u.vx*dt;w.position.y+=u.vy*dt;w.position.z+=5.5*dt;w.material.opacity=Math.min(1,u.t/.8)*Math.max(0,1-(u.t-4)/2.5);if(u.t>6.5){S.remove(w);w.material.dispose();words.splice(i,1)}}
  for(let i=rise.length-1;i>=0;i--){const s=rise[i];s.userData.t+=dt;if(s.userData.t>0)s.position.y+=dt*4;s.material.opacity=Math.max(0,Math.min(1,1-s.userData.t/4));if(s.userData.t>4){S.remove(s);s.material.dispose();rise.splice(i,1)}}
